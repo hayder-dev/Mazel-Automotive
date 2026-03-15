@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 220">
+  <defs>
+    <linearGradient id="chrome" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#e5e5e5"/>
+      <stop offset="50%" stop-color="#9e9e9e"/>
+      <stop offset="75%" stop-color="#f5f5f5"/>
+      <stop offset="100%" stop-color="#6f6f6f"/>
+    </linearGradient>
+
+    <linearGradient id="red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff3b3b"/>
+      <stop offset="55%" stop-color="#e10600"/>
+      <stop offset="100%" stop-color="#8f0000"/>
+    </linearGradient>
+
+    <filter id="redGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="10" result="blur1"/>
+      <feColorMatrix
+        in="blur1"
+        type="matrix"
+        values="
+          1 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0 0
+          0 0 0 0.9 0" result="redBlur"/>
+      <feMerge>
+        <feMergeNode in="redBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <text x="0" y="140"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="120"
+        font-weight="700"
+        fill="url(#chrome)"
+        letter-spacing="6">
+    MAZEL
+  </text>
+
+  <g transform="translate(470,50)" filter="url(#redGlow)">
+    <rect x="0" y="0" width="60" height="120" rx="6" fill="url(#red)" transform="skewX(-20)"/>
+    <rect x="80" y="0" width="60" height="120" rx="6" fill="url(#red)" transform="skewX(-20)"/>
+    <rect x="160" y="0" width="60" height="120" rx="6" fill="url(#red)" transform="skewX(-20)"/>
+  </g>
+
+  <text x="700" y="140"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="80"
+        font-weight="600"
+        fill="url(#chrome)"
+        letter-spacing="5">
+    AUTOMOTIVE
+  </text>
+</svg>
