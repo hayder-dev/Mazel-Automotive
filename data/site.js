@@ -19,9 +19,9 @@ export const site = {
   },
 
   // bijv. ['Ma–vr 09:00–18:00', 'Za 10:00–16:00', 'Zo op afspraak']
-  openingstijden: ['Ma–vr 08:00–17:00', 'Za–zo op afspraak'],
+  openingstijden: ['Ma–vr 09:00–17:00', 'Za–zo op afspraak'],
   // Zelfde tijden in het formaat dat Google begrijpt
-  openingstijdenGoogle: ['Mo-Fr 08:00-17:00'],
+  openingstijdenGoogle: ['Mo-Fr 09:00-17:00'],
 
   kvk: '99538733',
 
