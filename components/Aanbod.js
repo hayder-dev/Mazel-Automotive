@@ -69,7 +69,7 @@ export default function Aanbod({ autos, filters = true, max }) {
   // Eerste auto groot; de laatste auto vult de onderste rij op, zodat er geen gaten in het raster vallen.
   const metGroot = !actief && lijst.length >= 3;
   const rest = (lijst.length - (metGroot ? 3 : 0)) % 3;
-  const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 0 : 0;
+  const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 2 : 0;
 
   const wis = () => {
     setMerk('');

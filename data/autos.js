@@ -54,15 +54,14 @@ const lijst = [
     transmissie: 'Automaat',
     kleur: 'Zwart',
     prijs: 39745,
-    fotos: ['/images/tesla-model-y-2024/01.jpg', '/images/tesla-model-y-2024/02.jpg', '/images/tesla-model-y-2024/03.jpg', '/images/tesla-model-y-2024/04.jpg', '/images/tesla-model-y-2024/05.jpg', '/images/tesla-model-y-2024/06.jpg', '/images/tesla-model-y-2024/07.jpg', '/images/tesla-model-y-2024/08.jpg', '/images/tesla-model-y-2024/09.jpg', '/images/tesla-model-y-2024/10.jpg', '/images/tesla-model-y-2024/11.jpg', '/images/tesla-model-y-2024/12.jpg', '/images/tesla-model-y-2024/13.jpg', '/images/tesla-model-y-2024/14.jpg', '/images/tesla-model-y-2024/15.jpg', '/images/tesla-model-y-2024/16.jpg', '/images/tesla-model-y-2024/17.jpg', '/images/tesla-model-y-2024/18.jpg', '/images/tesla-model-y-2024/19.jpg', '/images/tesla-model-y-2024/20.jpg', '/images/tesla-model-y-2024/21.jpg', '/images/tesla-model-y-2024/22.jpg', '/images/tesla-model-y-2024/23.jpg'],
+    fotos: ['/images/tesla-model-y-2024/01.jpg', '/images/tesla-model-y-2024/02.jpg', '/images/tesla-model-y-2024/03.jpg', '/images/tesla-model-y-2024/04.jpg', '/images/tesla-model-y-2024/05.jpg', '/images/tesla-model-y-2024/06.jpg', '/images/tesla-model-y-2024/07.jpg', '/images/tesla-model-y-2024/08.jpg', '/images/tesla-model-y-2024/09.jpg', '/images/tesla-model-y-2024/11.jpg', '/images/tesla-model-y-2024/12.jpg', '/images/tesla-model-y-2024/13.jpg', '/images/tesla-model-y-2024/14.jpg', '/images/tesla-model-y-2024/15.jpg', '/images/tesla-model-y-2024/16.jpg', '/images/tesla-model-y-2024/17.jpg', '/images/tesla-model-y-2024/18.jpg', '/images/tesla-model-y-2024/19.jpg', '/images/tesla-model-y-2024/20.jpg', '/images/tesla-model-y-2024/23.jpg'],
     ondertitel: 'Dual Motor AWD · Enhanced Autopilot · 21-inch Überturbine',
     omschrijving:
-      'Tesla Model Y Performance uit 2024 in het zwart: de sportieve topuitvoering van de Model Y. Met Dual Motor vierwielaandrijving, verlaagd onderstel, Performance-remmen en 21-inch Überturbine-velgen combineert deze elektrische SUV indrukwekkende prestaties met veel ruimte en dagelijks comfort.\n\nDeze auto heeft het Enhanced Autopilot-pakket, met uitgebreidere rijhulpfuncties dan de standaard Autopilot. Een waardevolle optie die vooral lange ritten een stuk aangenamer maakt.\n\nInclusief laadkabels en een extra set velgen met banden. Kilometerstand en verdere details op aanvraag. Neem contact op voor een bezichtiging of proefrit in Zaandam.',
+      'Tesla Model Y Performance uit 2024 in het zwart: de sportieve topuitvoering van de Model Y. Met Dual Motor vierwielaandrijving, verlaagd onderstel, Performance-remmen en 21-inch Überturbine-velgen combineert deze elektrische SUV indrukwekkende prestaties met veel ruimte en dagelijks comfort.\n\nDeze auto heeft het Enhanced Autopilot-pakket, met uitgebreidere rijhulpfuncties dan de standaard Autopilot. Een waardevolle optie die vooral lange ritten een stuk aangenamer maakt.\n\nInclusief laadkabels. Op zoek naar winterbanden? Een passende winterwielset staat ook in onze voorraad. Kilometerstand en verdere details op aanvraag. Neem contact op voor een bezichtiging of proefrit in Zaandam.',
     opties: [
       'Enhanced Autopilot',
       'Dual Motor vierwielaandrijving',
       '21-inch Überturbine-velgen',
-      'Extra set velgen met banden',
       'Performance-remsysteem en verlaagd onderstel',
       'Panoramisch glazen dak',
       'Stoelverwarming voor en achter, stuurverwarming',
@@ -70,6 +69,25 @@ const lijst = [
       'Premium audiosysteem',
       'Elektrisch bedienbare achterklep',
       'Laadkabels aanwezig',
+    ],
+  },
+  {
+    slug: 'tesla-model-y-winterwielset-19-inch',
+    soort: 'set',
+    merk: 'Tesla Model Y',
+    model: 'Winterwielset 19 inch',
+    prijs: 1450,
+    fotos: ['/images/tesla-model-y-winterwielset/01.jpg', '/images/tesla-model-y-winterwielset/02.jpg', '/images/tesla-model-y-winterwielset/03.jpg'],
+    ondertitel: 'Autec-velgen met Continental WinterContact 255/45 R19',
+    omschrijving:
+      'Complete winterwielset voor de Tesla Model Y: vier zwarte 19-inch Autec-velgen met Continental WinterContact winterbanden in de maat 255/45 R19 (XL, met sneeuwvlok-keurmerk).\n\nDirect klaar om te monteren, zodat je de winter veilig en zorgeloos doorkomt. Ophalen in Zaandam; neem contact op voor de profieldiepte of een afspraak.',
+    opties: [
+      '4 velgen met banden',
+      '19-inch Autec-velgen, zwart',
+      'Continental WinterContact winterbanden',
+      'Maat 255/45 R19 XL',
+      'Sneeuwvlok-keurmerk (3PMSF)',
+      'Geschikt voor Tesla Model Y',
     ],
   },
   {

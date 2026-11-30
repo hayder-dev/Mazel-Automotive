@@ -51,7 +51,7 @@ export default function CarCard({ auto, index = 0, groot = false, breed = 0 }) {
       <div className="kaart-info">
         <p className="kaart-merk">{auto.merk}</p>
         <h3 className="kaart-titel">{auto.model}</h3>
-        <p className="kaart-specs">{specs(auto, groot ? 5 : 3)}</p>
+        <p className="kaart-specs">{specs(auto, groot ? 5 : 3) || auto.ondertitel}</p>
         <span className="kaart-meer">
           Bekijk {auto.soort || 'auto'} <IconArrow />
         </span>

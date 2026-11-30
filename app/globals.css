@@ -1534,6 +1534,9 @@ img.slide-foto {
   grid-column: 1 / -1;
   min-height: 420px;
 }
+.kaart.breed-2 {
+  grid-column: span 2;
+}
 .kaart-beeld {
   position: absolute;
   inset: 0;
@@ -3029,7 +3032,8 @@ select.veld {
     grid-row: auto;
     min-height: 520px;
   }
-  .kaart.breed-3 {
+  .kaart.breed-3,
+  .kaart.breed-2 {
     grid-column: auto;
     min-height: 340px;
   }
