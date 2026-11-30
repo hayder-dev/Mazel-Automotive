@@ -1,0 +1,29 @@
+// ─────────────────────────────────────────────────────────────
+//  BEDRIJFSGEGEVENS — pas hier alles aan, de hele site past zich aan.
+//  Lege velden ('' of []) worden op de site automatisch verborgen.
+// ─────────────────────────────────────────────────────────────
+
+export const site = {
+  naam: 'Mazel Automotives',
+  url: 'https://mazelautomotive.nl',
+
+  telefoon: '06 84 49 13 76',
+  telefoonLink: 'tel:+31684491376',
+  whatsappNummer: '31684491376', // zonder + en zonder 0 aan het begin
+  email: 'info@mazelautomotive.nl',
+
+  adres: {
+    straat: '', // bijv. 'Industrieweg 12'
+    postcodePlaats: '', // bijv. '1234 AB Amsterdam'
+  },
+
+  // bijv. ['Ma–vr 09:00–18:00', 'Za 10:00–16:00', 'Zo op afspraak']
+  openingstijden: [],
+
+  kvk: '', // bijv. '12345678'
+};
+
+export function whatsappLink(tekst) {
+  const basis = `https://wa.me/${site.whatsappNummer}`;
+  return tekst ? `${basis}?text=${encodeURIComponent(tekst)}` : basis;
+}

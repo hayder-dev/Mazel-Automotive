@@ -1,41 +1,50 @@
-<<<<<<< HEAD
-# Mazel-Automotive
-Mazel Automotive &amp; Import module platform
-=======
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mazel Automotives — website
 
-## Getting Started
+Next.js 16. De site wordt omgezet naar gewone HTML-, CSS- en JS-bestanden, zodat hij op elk Cloud86-pakket draait.
 
-First, run the development server:
+## Wat zit erin
+
+- **Intro-animatie** met het logo (alleen bij het eerste bezoek)
+- **Eigen cursor**: een rode stip met een ring die meezweeft en "Bekijk" laat zien op auto's
+- **Rode gloed** die met je muis meebeweegt, en **schuine glazen blokken** die "ademen"
+- **Hero-slideshow** met je auto's: 3D-kanteling, automatisch doorschuiven en swipen op mobiel
+- **Kruisende banden** die sneller gaan en van richting wisselen als je scrolt
+- **Autokaarten** met 3D-kanteling en een lichtvlek
+- **Voorraad** met filters op merk, brandstof en prijs, en sorteren
+- **Pagina per auto** met fotogalerij, vergroot-weergave, specificaties en een WhatsApp-knop met kant-en-klaar bericht
+- **Inruilen**: formulier in 3 stappen met een Nederlandse kentekenplaat. Het kenteken wordt automatisch opgezocht bij de **RDW**
+- **Import op maat**: aanvraagformulier in 3 stappen
+- **Recent verkocht**: een strook om te slepen
+- **Contact**: het telefoonnummer "rolt" als een teller, en "MAZEL" gloeit op onder je muis
+- **SEO**: titels, beschrijvingen en Google-gegevens (AutoDealer en Car)
+- **Rekening met bezoekers**: werkt met toetsenbord en houdt rekening met "minder beweging"
+
+## Op je Mac starten
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open daarna http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Auto's toevoegen of verkopen
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Alles staat in **`data/autos.js`**. Daar staat bovenin uitgelegd hoe het werkt.
 
-## Learn More
+- Foto's zet je in **`public/images/`** (voor de huidige auto's: `car-1.jpg`, `car-2.jpg` en `car-3.jpg`).
+- Is een auto verkocht? Zet `verkocht: true`. Hij verhuist dan naar "Recent verkocht".
+- De auto's met `voorbeeld: true` zijn nep. Je ziet ze alleen tijdens `npm run dev`, nooit op de live site.
 
-To learn more about Next.js, take a look at the following resources:
+Bedrijfsgegevens zoals telefoon, adres, openingstijden en KvK staan in **`data/site.js`**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Live zetten op Cloud86
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. `npm run build`. Er komt een map **`out`**.
+2. Log in bij **Mijn Cloud86** en ga naar **Plesk** › **Bestanden** › map **`httpdocs`**.
+3. Maak een back-up van wat er nu staat, of verplaats het naar een map `oud`.
+4. Upload de **inhoud** van `out` naar `httpdocs`. Je kunt ook de inhoud zippen, uploaden en in Plesk uitpakken. Uploaden met FTP (bijvoorbeeld FileZilla) kan ook.
+5. Ga in Plesk naar **Hosting en DNS** › **Hostinginstellingen**, zet **SSL/TLS** aan (Let's Encrypt) en vink de **301-omleiding van HTTP naar HTTPS** aan.
+6. Zorg dat de mailbox **info@mazelautomotive.nl** bestaat. Daar komen de formulieren binnen.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
->>>>>>> 18d6788 (Eerste versie Mazel Automotive)
+> De formulieren gebruiken `public/api/aanvraag.php`. PHP draait niet bij `npm run dev`, dus test de formulieren op de live site.
