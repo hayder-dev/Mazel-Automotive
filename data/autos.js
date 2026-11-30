@@ -110,7 +110,7 @@ const lijst = [
     brandstof: 'Elektrisch',
     transmissie: 'Automaat',
     kleur: 'Zwart',
-    prijs: null,
+    prijs: 37945,
     opBestelling: true,
     fotos: ['/images/tesla-model-y-long-range-2023-b/01.jpg', '/images/tesla-model-y-long-range-2023-b/02.jpg', '/images/tesla-model-y-long-range-2023-b/03.jpg', '/images/tesla-model-y-long-range-2023-b/04.jpg', '/images/tesla-model-y-long-range-2023-b/05.jpg', '/images/tesla-model-y-long-range-2023-b/06.jpg', '/images/tesla-model-y-long-range-2023-b/07.jpg', '/images/tesla-model-y-long-range-2023-b/08.jpg', '/images/tesla-model-y-long-range-2023-b/09.jpg', '/images/tesla-model-y-long-range-2023-b/10.jpg', '/images/tesla-model-y-long-range-2023-b/11.jpg', '/images/tesla-model-y-long-range-2023-b/12.jpg', '/images/tesla-model-y-long-range-2023-b/13.jpg', '/images/tesla-model-y-long-range-2023-b/14.jpg', '/images/tesla-model-y-long-range-2023-b/15.jpg', '/images/tesla-model-y-long-range-2023-b/16.jpg', '/images/tesla-model-y-long-range-2023-b/17.jpg', '/images/tesla-model-y-long-range-2023-b/18.jpg', '/images/tesla-model-y-long-range-2023-b/19.jpg', '/images/tesla-model-y-long-range-2023-b/20.jpg', '/images/tesla-model-y-long-range-2023-b/21.jpg', '/images/tesla-model-y-long-range-2023-b/22.jpg'],
     ondertitel: 'Import · op bestelling · Dual Motor AWD',
