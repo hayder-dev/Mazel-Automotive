@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
   if (!auto) return { title: 'Niet gevonden' };
   return {
     title: titel(auto),
-    description: `${titel(auto)} · ${specs(auto)} · ${prijs(auto.prijs)}. Bekijk deze auto bij Mazel Automotives.`,
+    description: `${titel(auto)} · ${specs(auto)} · ${prijs(auto.prijs)}. Bekijk deze ${auto.soort || 'auto'} bij Mazel Automotives.`,
     openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]] } : undefined,
   };
 }
@@ -33,6 +33,7 @@ export default async function AutoPagina({ params }) {
   const auto = teKoop.find((a) => a.slug === slug);
   if (!auto) notFound();
 
+  const soort = auto.soort || 'auto';
   const anderen = teKoop.filter((a) => a.slug !== slug).slice(0, 3);
   const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar?`;
   const rijen = [
@@ -47,7 +48,7 @@ export default async function AutoPagina({ params }) {
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Car',
+    '@type': auto.soort === 'boot' ? 'Product' : auto.soort === 'motor' ? 'Motorcycle' : 'Car',
     name: titel(auto),
     brand: { '@type': 'Brand', name: auto.merk },
     model: auto.model,
@@ -119,7 +120,7 @@ export default async function AutoPagina({ params }) {
             </dl>
             <Magneet className="vol-breed">
               <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
-                <IconChat /> App over deze auto
+                <IconChat /> App over deze {soort}
               </a>
             </Magneet>
             <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">

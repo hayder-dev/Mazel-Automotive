@@ -24,6 +24,13 @@ export const site = {
   openingstijdenGoogle: ['Mo-Fr 08:00-17:00'],
 
   kvk: '99538733',
+
+  // Beoordeling op Marktplaats (werk dit af en toe bij)
+  marktplaats: {
+    url: 'https://www.marktplaats.nl/u/mazel-automotives/17781105/',
+    score: '4,9',
+    ervaringen: 19,
+  },
 };
 
 export function whatsappLink(tekst) {

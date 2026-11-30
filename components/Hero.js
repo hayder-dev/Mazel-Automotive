@@ -116,6 +116,12 @@ export default function Hero({ slides = [] }) {
           <p className="hero-contact hero-in" style={{ '--d': '0.7s' }}>
             <span className="live-stip" aria-hidden="true" /> Bel of app: <a href={site.telefoonLink}>{site.telefoon}</a>
           </p>
+          {site.marktplaats && (
+            <a href={site.marktplaats.url} className="mp-badge hero-in" style={{ '--d': '0.8s' }} target="_blank" rel="noopener">
+              <span className="mp-sterren" aria-hidden="true">★★★★★</span>
+              <strong>{site.marktplaats.score}</strong> op Marktplaats · {site.marktplaats.ervaringen} ervaringen
+            </a>
+          )}
         </div>
 
         <div

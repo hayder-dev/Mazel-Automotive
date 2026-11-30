@@ -9,69 +9,87 @@
 //  verkocht: true   → de auto verhuist naar "Recent verkocht"
 //  uitgelicht: true → de auto staat groot bovenaan het aanbod
 //
-//  De 3 auto's hieronder komen uit je oude project (data/cars.ts).
-//  Foto's: public/images/car-1.jpg, car-2.jpg, car-3.jpg. Ontbreekt een foto,
-//  dan toont de site automatisch een getekende auto.
+//  prijs: null → "Prijs op aanvraag"
+//  soort: 'motor' of 'boot' → teksten zeggen "deze motor" / "deze boot" i.p.v. "deze auto"
+//  Ontbreekt een foto, dan toont de site automatisch een getekende auto.
 //
-//  Auto's met voorbeeld: true (de verkochte hieronder) zijn nep-auto's om het
-//  ontwerp te laten zien. Ze verschijnen ALLEEN tijdens "npm run dev" en NOOIT
-//  op de live site. Zet je eigen verkochte auto's erin en gooi ze weg.
+//  voorbeeld: true → alleen zichtbaar tijdens "npm run dev", nooit op de live site.
 // ─────────────────────────────────────────────────────────────
 
 const lijst = [
   {
-    slug: 'audi-rs6-avant',
-    merk: 'Audi',
-    model: 'RS6 Avant',
-    bouwjaar: 2020,
-    km: 89214,
+    slug: 'volkswagen-golf-7-gti-2016',
+    merk: 'Volkswagen',
+    model: 'Golf 7 GTI 2.0 TSI',
+    bouwjaar: 2016,
+    km: 225343,
     brandstof: 'Benzine',
-    transmissie: 'Automaat',
-    vermogen: 600,
-    kleur: 'Zwart',
-    prijs: 64950,
-    fotos: ['/images/car-1.jpg'],
-    ondertitel: 'Sportief, luxe en direct leverbaar',
-    omschrijving: 'Zeer nette Audi RS6 Avant met sportieve uitstraling, krachtige motorisering en een rijke uitvoering.',
+    transmissie: 'Handgeschakeld (6)',
+    vermogen: 220,
+    kleur: 'Lichtbruin / beige',
+    apk: '1 februari 2027',
+    prijs: 10745,
+    fotos: ['/images/volkswagen-golf-7-gti-2016/01.jpg', '/images/volkswagen-golf-7-gti-2016/02.jpg', '/images/volkswagen-golf-7-gti-2016/03.jpg', '/images/volkswagen-golf-7-gti-2016/04.jpg', '/images/volkswagen-golf-7-gti-2016/05.jpg', '/images/volkswagen-golf-7-gti-2016/06.jpg', '/images/volkswagen-golf-7-gti-2016/07.jpg', '/images/volkswagen-golf-7-gti-2016/08.jpg', '/images/volkswagen-golf-7-gti-2016/09.jpg', '/images/volkswagen-golf-7-gti-2016/10.jpg', '/images/volkswagen-golf-7-gti-2016/11.jpg', '/images/volkswagen-golf-7-gti-2016/12.jpg', '/images/volkswagen-golf-7-gti-2016/13.jpg', '/images/volkswagen-golf-7-gti-2016/14.jpg'],
+    ondertitel: '220 pk · 19-inch R-velgen · dealer onderhouden',
+    omschrijving:
+      'Waanzinnig dikke Volkswagen Golf 7 2.0 TSI GTI uit 2016, in een unieke en chique lichtbruin/beige tint die deze GTI een onderscheidende uitstraling geeft.\n\nDeze 5-deurs Golf is volledig dealer onderhouden, de originele onderhoudsboekjes zijn aanwezig. Hij staat op strakke 19-inch R-velgen met 4 gloednieuwe banden. Met 162 kW (220 pk) en opties als Apple CarPlay, ACC en stoelverwarming is dit een GTI voor de echte liefhebber.\n\nBij aflevering: volle tank, nieuwe APK, complete detailing- en poetsbeurt en alle onderhoudsdocumentatie. Inruil en export zijn mogelijk.',
+    opties: [
+      '19-inch originele R-velgen met 4 nieuwe banden',
+      'Apple CarPlay & Android Auto',
+      'Adaptive Cruise Control (ACC)',
+      'Stoelverwarming',
+      'Climate control',
+      'GTI-styling interieur en exterieur',
+      'Volledig dealer onderhouden',
+    ],
     uitgelicht: true,
   },
   {
-    slug: 'bmw-x5-m-sport',
-    merk: 'BMW',
-    model: 'X5 M Sport',
+    slug: 'ktm-790-duke-2019',
+    soort: 'motor',
+    merk: 'KTM',
+    model: '790 Duke',
     bouwjaar: 2019,
-    km: 112883,
-    brandstof: 'Hybride',
-    transmissie: 'Automaat',
-    vermogen: 394,
-    kleur: 'Grijs',
-    prijs: 48950,
-    fotos: ['/images/car-2.jpg'],
-    ondertitel: 'Ruim, sterk en nette uitvoering',
-    omschrijving: 'BMW X5 M Sport in nette staat, ruim uitgevoerd en geschikt voor wie comfort en uitstraling wil combineren.',
+    km: 2123,
+    brandstof: 'Benzine',
+    transmissie: 'Handgeschakeld + Quickshifter+',
+    vermogen: 105,
+    kleur: 'Zwart / grijs / oranje',
+    prijs: 8745,
+    fotos: ['/images/ktm-790-duke-2019/01.jpg', '/images/ktm-790-duke-2019/02.jpg', '/images/ktm-790-duke-2019/03.jpg', '/images/ktm-790-duke-2019/04.jpg', '/images/ktm-790-duke-2019/05.jpg', '/images/ktm-790-duke-2019/06.jpg', '/images/ktm-790-duke-2019/07.jpg', '/images/ktm-790-duke-2019/08.jpg', '/images/ktm-790-duke-2019/09.jpg', '/images/ktm-790-duke-2019/10.jpg', '/images/ktm-790-duke-2019/11.jpg'],
+    ondertitel: '1e eigenaar · 2.123 km · Akrapovič',
+    omschrijving:
+      'KTM 790 Duke in absolute nieuwstaat, in de sportieve zwart/grijs/oranje kleurstelling met originele MotoProWorks-stickerset (Diamond Gloss) en op Nederlands kenteken.\n\nAfkomstig van de eerste eigenaar (eind 2019), aantoonbaar slechts ca. 2.123 km gereden. Altijd verwarmd binnen gestald, uitsluitend op Euro 98 gereden. Eerste onderhoud bij 1.000 km uitgevoerd bij een officiële KTM-dealer; originele aankoopfactuur en onderhoudshistorie aanwezig.\n\nGeleverd met originele KTM-map, alle boekjes, twee sleutels, KTM Key Card en mobiliteitskaart, een volle tank Euro 98 en een complete detailing- en poetsbeurt.',
+    opties: [
+      'Akrapovič-uitlaat',
+      'Volledig KTM Powerparts-pakket',
+      'WP-vering en stuurdemper',
+      'Track Pack: Track-modus, Launch Control, Anti-Wheelie',
+      'Quickshifter+',
+      'ABS en Motorcycle Traction Control',
+      'Rijmodi: Track, Sport, Street en Rain',
+      'Duopassagier met voetsteunen',
+    ],
   },
   {
-    slug: 'mercedes-gle',
-    merk: 'Mercedes-Benz',
-    model: 'GLE',
+    slug: 'lago-amore-555-tender-2021',
+    soort: 'boot',
+    merk: 'Lago Amore',
+    model: '555 Tender',
     bouwjaar: 2021,
-    km: 76441,
-    brandstof: 'Diesel',
-    transmissie: 'Automaat',
-    vermogen: 330,
-    kleur: 'Zwart',
-    prijs: 52950,
-    fotos: ['/images/car-3.jpg'],
-    ondertitel: 'Comfort en uitstraling in één',
-    omschrijving: 'Strakke Mercedes GLE met luxe uitstraling, fijne rijeigenschappen en een sterke uitvoering.',
+    brandstof: 'Benzine',
+    prijs: null,
+    fotos: ['/images/lago-amore-555-tender-2021/01.jpg', '/images/lago-amore-555-tender-2021/02.jpg', '/images/lago-amore-555-tender-2021/03.jpg', '/images/lago-amore-555-tender-2021/04.jpg', '/images/lago-amore-555-tender-2021/05.jpg', '/images/lago-amore-555-tender-2021/06.jpg', '/images/lago-amore-555-tender-2021/07.jpg', '/images/lago-amore-555-tender-2021/08.jpg', '/images/lago-amore-555-tender-2021/09.jpg', '/images/lago-amore-555-tender-2021/10.jpg', '/images/lago-amore-555-tender-2021/11.jpg', '/images/lago-amore-555-tender-2021/12.jpg'],
+    ondertitel: 'Sloep met Suzuki-buitenboordmotor',
+    omschrijving:
+      'Lago Amore 555 Tender uit 2021, met Suzuki-buitenboordmotor, luxe gestikte zitkussens, teakdeck, kap en audio-installatie.\n\nNeem contact op voor de prijs, een bezichtiging of meer informatie.',
   },
 
   // ── Verkocht ──
-  { slug: 'voorbeeld-verkocht-1', merk: 'Volkswagen', model: 'Polo GTI', bouwjaar: 2018, km: 71000, verkocht: true, fotos: [], voorbeeld: true },
-  { slug: 'voorbeeld-verkocht-2', merk: 'Ford', model: 'Focus ST-Line', bouwjaar: 2019, km: 88000, verkocht: true, fotos: [], voorbeeld: true },
-  { slug: 'voorbeeld-verkocht-3', merk: 'Kia', model: 'Ceed 1.0 T-GDi', bouwjaar: 2020, km: 54000, verkocht: true, fotos: [], voorbeeld: true },
-  { slug: 'voorbeeld-verkocht-4', merk: 'Opel', model: 'Astra 1.4 Turbo', bouwjaar: 2017, km: 112000, verkocht: true, fotos: [], voorbeeld: true },
-  { slug: 'voorbeeld-verkocht-5', merk: 'Renault', model: 'Clio 0.9 TCe', bouwjaar: 2019, km: 63000, verkocht: true, fotos: [], voorbeeld: true },
+  { slug: 'verkocht-peugeot-308-sw-2017', merk: 'Peugeot', model: '308 SW', bouwjaar: 2017, verkocht: true, fotos: ['/images/verkocht-peugeot-308-sw-2017/01.jpg'] },
+  { slug: 'verkocht-honda-civic-2013', merk: 'Honda', model: 'Civic', bouwjaar: 2013, verkocht: true, fotos: ['/images/verkocht-honda-civic-2013/01.jpg'] },
+  { slug: 'verkocht-hyundai-i10-2011-zwart', merk: 'Hyundai', model: 'i10', bouwjaar: 2011, verkocht: true, fotos: ['/images/verkocht-hyundai-i10-2011-zwart/01.jpg'] },
+  { slug: 'verkocht-hyundai-i10-2011', merk: 'Hyundai', model: 'i10', bouwjaar: 2011, verkocht: true, fotos: [] },
 ];
 
 const toonVoorbeelden = process.env.NODE_ENV !== 'production';

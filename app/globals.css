@@ -909,6 +909,32 @@ html.klaar .regel > span {
   box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
   animation: puls 2s infinite;
 }
+.mp-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--lijn2);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 14px;
+  color: #d8d8dc;
+  transition: border-color 0.3s, background 0.3s;
+}
+.mp-badge strong {
+  color: #fff;
+}
+.mp-badge:hover {
+  border-color: #f5c518;
+  background: rgba(245, 197, 24, 0.08);
+  color: #fff;
+}
+.mp-sterren {
+  color: #f5c518;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
 @keyframes puls {
   70% {
     box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
@@ -1522,7 +1548,7 @@ img.slide-foto {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 5, 5, 0) 35%, rgba(5, 5, 5, 0.92));
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 22%, rgba(5, 5, 5, 0) 38%, rgba(5, 5, 5, 0.92));
 }
 .kaart-glans {
   position: absolute;
