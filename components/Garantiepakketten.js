@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import Stripes from './Stripes';
-import { pakketten } from '@/data/garantie';
+import { pakketten, garantieVanaf } from '@/data/garantie';
 import { whatsappLink } from '@/data/site';
 import { prijs as fmtPrijs } from '@/lib/format';
 import { IconArrow, IconChat } from './icons';
@@ -61,10 +61,24 @@ export default function Garantiepakketten({ auto, kop = true, compact = false })
                 <li key={t}>{t}</li>
               ))}
             </ul>
+            {p.keuze && (
+              <div className="pakket-keuze">
+                <p className="pakket-keuze-titel">{p.keuze.titel}</p>
+                <div className="pakket-keuze-opties">
+                  {p.keuze.opties.map(([t, o], j) => (
+                    <div key={t} className="pakket-keuze-optie">
+                      <strong>{t}</strong>
+                      <span>{o}</span>
+                      {j === 0 && <em aria-hidden="true">of</em>}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             <p className="pakket-prijs">{p.prijs ? fmtPrijs(p.prijs) : 'Prijs op aanvraag'}</p>
             <a
               href={whatsappLink(
-                `Hoi! Ik heb interesse in het ${p.naam}-garantiepakket${autoNaam ? ` bij de ${autoNaam}` : ''}. Kunnen jullie me meer vertellen?`
+                `Hoi! Ik heb interesse in het ${p.naam}-garantiepakket${p.keuze ? ' (exterieur of interieur)' : ''}${autoNaam ? ` bij de ${autoNaam}` : ''}. Kunnen jullie me meer vertellen?`
               )}
               className="knop knop-glas knop-vol pakket-knop"
               target="_blank"
@@ -77,7 +91,7 @@ export default function Garantiepakketten({ auto, kop = true, compact = false })
         ))}
       </div>
       <p className="pakket-noot" data-reveal>
-        Een garantiepakket kies je bij aankoop van een auto en komt bovenop je wettelijke rechten als koper. Bij elektrische
+        Garantiepakketten zijn beschikbaar bij auto&rsquo;s vanaf {fmtPrijs(garantieVanaf).replace(',-', '')}. Een garantiepakket kies je bij aankoop en komt bovenop je wettelijke rechten als koper. Bij elektrische
         auto&rsquo;s geldt de garantie voor de elektromotor en de aandrijving. Vraag gerust naar de voorwaarden.
       </p>
     </section>

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Garantiepakketten from '@/components/Garantiepakketten';
+import { garantieVanaf } from '@/data/garantie';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
 import CarCard from '@/components/CarCard';
@@ -107,7 +108,7 @@ export default async function AutoPagina({ params }) {
               </ul>
             </div>
           )}
-          {(!auto.soort || auto.soort === 'motor') && (
+          {(!auto.soort || auto.soort === 'motor') && (auto.prijs == null || auto.prijs >= garantieVanaf) && (
             <div className="detail-blok detail-garantie" data-reveal>
               <h2 className="kop">Garantiepakket erbij?</h2>
               <Garantiepakketten auto={auto} kop={false} compact />

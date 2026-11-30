@@ -1,4 +1,6 @@
 // Garantiepakketten. prijs: null → "Prijs op aanvraag".
+// Alleen bij auto's vanaf deze verkoopprijs (null = prijs op aanvraag telt mee).
+export const garantieVanaf = 6000;
 export const pakketten = [
   {
     id: 'brons',
@@ -12,7 +14,14 @@ export const pakketten = [
     naam: 'Zilver',
     maanden: 6,
     prijs: null,
-    punten: ['6 maanden garantie op motor en versnellingsbak', 'Polijstbeurt: lak gepolijst voor extra glans'],
+    punten: ['6 maanden garantie op motor en versnellingsbak'],
+    keuze: {
+      titel: 'Kies je pakket',
+      opties: [
+        ['Exterieur', '3-staps polijsten van de lak'],
+        ['Interieur', 'Dieptereiniging van het interieur'],
+      ],
+    },
   },
   {
     id: 'goud',
@@ -22,7 +31,7 @@ export const pakketten = [
     populair: true,
     punten: [
       '12 maanden garantie op motor en versnellingsbak',
-      'Compleet detailingpakket, binnen en buiten',
+      'Volledige detailing, binnen en buiten',
       'Afgeleverd met een volle tank of volle accu',
     ],
   },
