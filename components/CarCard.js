@@ -44,7 +44,7 @@ export default function CarCard({ auto, index = 0, groot = false, breed = 0 }) {
       </div>
       <div className="kaart-glans" aria-hidden="true" />
       <span className="kaart-nr">
-        {groot && <span className="kaart-uitgelicht">Uitgelicht ·</span>} {nr(index)}
+        {groot && <span className="kaart-uitgelicht">Uitgelicht ·</span>}{!groot && auto.opBestelling && <span className="kaart-uitgelicht">Op bestelling ·</span>} {nr(index)}
       </span>
       {auto.voorbeeld && <span className="badge-voorbeeld">Voorbeeld</span>}
       <span className="prijslabel">{prijs(auto.prijs)}</span>

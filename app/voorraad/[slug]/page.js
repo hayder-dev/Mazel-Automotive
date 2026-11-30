@@ -48,7 +48,7 @@ export default async function AutoPagina({ params }) {
 
   const schema = {
     '@context': 'https://schema.org',
-    '@type': auto.soort === 'boot' ? 'Product' : auto.soort === 'motor' ? 'Motorcycle' : 'Car',
+    '@type': auto.soort === 'boot' || auto.soort === 'set' ? 'Product' : auto.soort === 'motor' ? 'Motorcycle' : 'Car',
     name: titel(auto),
     brand: { '@type': 'Brand', name: auto.merk },
     model: auto.model,
@@ -57,7 +57,7 @@ export default async function AutoPagina({ params }) {
     ...(auto.brandstof && { fuelType: auto.brandstof }),
     ...(auto.fotos?.length && { image: auto.fotos.map((f) => `${site.url}${f}`) }),
     ...(auto.prijs != null && {
-      offers: { '@type': 'Offer', price: auto.prijs, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      offers: { '@type': 'Offer', ...(auto.prijs ? { price: auto.prijs } : {}), priceCurrency: 'EUR', availability: auto.opBestelling ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
     }),
   };
 
