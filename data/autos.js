@@ -103,7 +103,7 @@ const lijst = [
 
   // ── Verkocht ──
   { slug: 'verkocht-volvo-xc90-2016', merk: 'Volvo', model: 'XC90', bouwjaar: 2016, verkocht: true, fotos: ['/images/verkocht-volvo-xc90-2016/01.jpg'] },
-  { slug: 'verkocht-ford-transit-custom-2015', merk: 'Ford', model: 'Transit Custom', bouwjaar: 2015, verkocht: true, fotos: ['/images/verkocht-ford-transit-custom-2015/01.jpg'] },
+  { slug: 'verkocht-ford-transit-custom-2015', merk: 'Ford', model: 'Transit Custom', bouwjaar: 2015, verkocht: true, fotos: ['/images/verkocht-ford-transit-custom-2015/02.jpg'] },
   { slug: 'verkocht-peugeot-308-sw-2017', merk: 'Peugeot', model: '308 SW', bouwjaar: 2017, verkocht: true, fotos: ['/images/verkocht-peugeot-308-sw-2017/01.jpg'] },
   { slug: 'verkocht-honda-civic-2013', merk: 'Honda', model: 'Civic', bouwjaar: 2013, verkocht: true, fotos: ['/images/verkocht-honda-civic-2013/01.jpg'] },
   { slug: 'verkocht-hyundai-i10-2011-zwart', merk: 'Hyundai', model: 'i10', bouwjaar: 2011, verkocht: true, fotos: ['/images/verkocht-hyundai-i10-2011-zwart/01.jpg'] },
