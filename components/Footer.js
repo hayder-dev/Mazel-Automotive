@@ -18,6 +18,7 @@ export default function Footer() {
             <Link href="/voorraad/">Voorraad</Link>
             <Link href="/import/">Import</Link>
             <Link href="/inruilen/">Inruilen</Link>
+            <Link href="/garantie/">Garantie</Link>
             <Link href="/contact/">Contact</Link>
           </div>
           <div className="footer-kol">

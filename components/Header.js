@@ -10,6 +10,7 @@ const links = [
   ['/voorraad/', 'Voorraad'],
   ['/import/', 'Import'],
   ['/inruilen/', 'Inruilen'],
+  ['/garantie/', 'Garantie'],
   ['/contact/', 'Contact'],
 ];
 

@@ -10,7 +10,8 @@ export const metadata = {
 const STAPPEN = [
   ['Jij vertelt wat je zoekt', 'Merk, model, budget en je wensen. Hoe specifieker, hoe beter.'],
   ['Wij gaan zoeken', 'We zoeken de auto die past en nemen contact met je op om de opties door te nemen.'],
-  ['Jij rijdt weg', 'Klopt alles? Dan regelen we de rest, zonder omwegen.'],
+  ['Wij regelen de rest', 'Transport, keuring en de tenaamstelling op jouw naam. Zo ben jij de eerste eigenaar in Nederland.'],
+  ['Jij rijdt weg', 'Na bezichtiging en betaling kunnen we de auto bij je thuis afleveren. Wil je extra zekerheid? Kies er een garantiepakket bij.'],
 ];
 
 export default function ImportPagina() {
@@ -20,7 +21,7 @@ export default function ImportPagina() {
         eyebrow="Import"
         titel="Import op maat"
         rood="zonder omwegen."
-        intro="Staat jouw auto niet in onze voorraad? Vertel ons wat je zoekt, dan gaan wij voor je op zoek."
+        intro="Staat jouw auto niet in onze voorraad? Vertel ons wat je zoekt, dan gaan wij voor je op zoek. De meeste auto’s die wij importeren zijn jong gebruikt, komen meestal van de eerste eigenaar en zijn volledig dealeronderhouden."
       />
       <section className="wrap formulier-sectie">
         <div className="formulier-uitleg" data-reveal>

@@ -3012,6 +3012,238 @@ select.veld {
 
 /* ═══ Responsive ════════════════════════════════════════ */
 
+/* ── Garantiepakketten ──────────────────────────────────── */
+
+.pakketten-sectie {
+  position: relative;
+  z-index: 2;
+  padding-block: 40px 120px;
+}
+.pakketten-sectie.compact {
+  padding: 0;
+}
+.pakketten {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+.pakket {
+  --metaal: linear-gradient(135deg, #f3c89a, #a8673a 45%, #6e3d1d 70%, #e7b07c);
+  --gloed: rgba(205, 127, 50, 0.28);
+  --rand: rgba(205, 127, 50, 0.55);
+  position: relative;
+  padding: 34px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+  transition: border-color 0.4s, translate 0.5s var(--zacht);
+}
+.pakket-zilver {
+  --metaal: linear-gradient(135deg, #ffffff, #b9bcc3 40%, #6f737b 70%, #e9eaee);
+  --gloed: rgba(214, 214, 216, 0.22);
+  --rand: rgba(214, 214, 216, 0.55);
+}
+.pakket-goud {
+  --metaal: linear-gradient(135deg, #fff1b8, #d9a520 40%, #8a6410 70%, #ffe08a);
+  --gloed: rgba(230, 180, 40, 0.3);
+  --rand: rgba(230, 180, 40, 0.6);
+}
+.pakket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--gloed), transparent 60%);
+  opacity: 0.45;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.pakket::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--metaal);
+}
+.pakket:hover {
+  border-color: var(--rand);
+  translate: 0 -6px;
+}
+.pakket:hover::before {
+  opacity: 1;
+}
+.pakket > * {
+  position: relative;
+}
+.pakket.populair {
+  border-color: var(--rand);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 30px 90px rgba(230, 180, 40, 0.12), 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.pakket-label {
+  position: absolute !important;
+  top: 18px;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111;
+  background: var(--metaal);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.pakket-kop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.pakket-medaille {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--metaal);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.18), 0 6px 22px var(--gloed);
+  flex: none;
+}
+.pakket-naam {
+  font-size: 46px;
+  background: var(--metaal);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pakket-maanden {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.pakket-maanden strong {
+  font-family: var(--kopfont);
+  font-weight: 800;
+  font-size: 84px;
+  line-height: 0.85;
+}
+.pakket-maanden span {
+  color: var(--grijs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+}
+.pakket-punten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  flex: 1;
+}
+.pakket-punten li {
+  position: relative;
+  padding-left: 28px;
+  color: var(--zilver);
+}
+.pakket-punten li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 14px;
+  height: 8px;
+  border-left: 2px solid var(--rood);
+  border-bottom: 2px solid var(--rood);
+  rotate: -45deg;
+}
+.pakket-prijs {
+  margin: 0;
+  font-family: var(--kopfont);
+  font-weight: 700;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.pakket-knop {
+  justify-content: center;
+}
+.pakket:hover .pakket-knop {
+  border-color: var(--rand);
+}
+.pakket-stripes {
+  position: absolute !important;
+  right: -40px;
+  bottom: 70px;
+  width: 200px;
+  height: 74px;
+  opacity: 0.05;
+  transition: opacity 0.5s, translate 0.7s var(--zacht);
+}
+.pakket:hover .pakket-stripes {
+  opacity: 0.2;
+  translate: -24px 0;
+}
+.pakket-noot {
+  margin: 26px 0 0;
+  max-width: 760px;
+  color: var(--grijs2);
+  font-size: 14px;
+}
+.extra-diensten {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 120px;
+}
+.extra-lijst h3 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+.detail-garantie {
+  margin-top: 0;
+}
+.detail-garantie .pakketten {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.detail-garantie .pakket {
+  padding: 22px 22px 20px;
+  gap: 12px;
+}
+.detail-garantie .pakket-naam {
+  font-size: 34px;
+}
+.detail-garantie .pakket-maanden strong {
+  font-size: 54px;
+}
+.detail-garantie .pakket-prijs {
+  font-size: 18px;
+}
+.detail-garantie .pakket-medaille {
+  width: 32px;
+  height: 32px;
+}
+.detail-garantie .pakket-stripes {
+  display: none;
+}
+@media (min-width: 1101px) {
+  .detail-garantie .pakketten {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .detail-garantie .pakket-label {
+    position: static !important;
+    align-self: flex-start;
+  }
+}
+@media (max-width: 960px) {
+  .pakketten {
+    grid-template-columns: 1fr;
+  }
+  .pakketten-sectie {
+    padding-block: 20px 80px;
+  }
+}
+
 @media (max-width: 1100px) {
   .nav-links {
     display: none;

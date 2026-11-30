@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Garantiepakketten from '@/components/Garantiepakketten';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
 import CarCard from '@/components/CarCard';
@@ -104,6 +105,15 @@ export default async function AutoPagina({ params }) {
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+          {(!auto.soort || auto.soort === 'motor') && (
+            <div className="detail-blok detail-garantie" data-reveal>
+              <h2 className="kop">Garantiepakket erbij?</h2>
+              <Garantiepakketten auto={auto} kop={false} compact />
+              <Link href="/garantie/" className="link-pijl">
+                Garantie, aflevering en tenaamstelling <IconArrow />
+              </Link>
             </div>
           )}
         </div>

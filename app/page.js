@@ -3,6 +3,7 @@ import Hero from '@/components/Hero';
 import Kruis from '@/components/Kruis';
 import Aanbod from '@/components/Aanbod';
 import Diensten from '@/components/Diensten';
+import Garantiepakketten from '@/components/Garantiepakketten';
 import Waarom from '@/components/Waarom';
 import Verkocht from '@/components/Verkocht';
 import InruilSnel from '@/components/InruilSnel';
@@ -41,6 +42,7 @@ export default function Home() {
       </section>
 
       <Diensten />
+      <Garantiepakketten />
       <Waarom />
       {verkocht.length > 0 && <Verkocht autos={verkocht} />}
       <InruilSnel />

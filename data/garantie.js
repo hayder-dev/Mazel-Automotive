@@ -1,0 +1,47 @@
+// Garantiepakketten. prijs: null → "Prijs op aanvraag".
+export const pakketten = [
+  {
+    id: 'brons',
+    naam: 'Brons',
+    maanden: 3,
+    prijs: null,
+    punten: ['3 maanden garantie op motor en versnellingsbak', 'Opfrisbeurt: binnen en buiten netjes schoongemaakt'],
+  },
+  {
+    id: 'zilver',
+    naam: 'Zilver',
+    maanden: 6,
+    prijs: null,
+    punten: ['6 maanden garantie op motor en versnellingsbak', 'Polijstbeurt: lak gepolijst voor extra glans'],
+  },
+  {
+    id: 'goud',
+    naam: 'Goud',
+    maanden: 12,
+    prijs: null,
+    populair: true,
+    punten: [
+      '12 maanden garantie op motor en versnellingsbak',
+      'Compleet detailingpakket, binnen en buiten',
+      'Afgeleverd met een volle tank of volle accu',
+    ],
+  },
+];
+
+export const extraDiensten = [
+  {
+    titel: 'Aflevering aan huis',
+    tekst:
+      'Na bezichtiging en betaling kunnen we de auto bij je thuis afleveren. Liever zelf ophalen in Zaandam? Dat kan natuurlijk ook.',
+  },
+  {
+    titel: 'Op jouw naam, eerste eigenaar in Nederland',
+    tekst:
+      'Bij een importauto regelen wij de tenaamstelling op jouw naam. Zo ben jij de eerste eigenaar in Nederland.',
+  },
+  {
+    titel: 'Jong gebruikt en dealeronderhouden',
+    tekst:
+      'De meeste auto’s die wij importeren zijn jong gebruikt, komen meestal van de eerste eigenaar en zijn volledig dealeronderhouden.',
+  },
+];
