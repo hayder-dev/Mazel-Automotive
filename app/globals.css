@@ -3009,6 +3009,16 @@ select.veld {
   .hero-beeld-wrap {
     flex-basis: 100%;
   }
+  /* Geen scroll-parallax als tekst en slideshow onder elkaar staan */
+  .hero-tekst {
+    translate: none;
+  }
+  .hero-beeld {
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .scroll-hint {
+    display: none;
+  }
 }
 
 @media (max-width: 640px) {
