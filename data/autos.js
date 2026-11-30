@@ -76,8 +76,7 @@ const lijst = [
     merk: 'Tesla',
     model: 'Model Y Long Range',
     bouwjaar: 2023,
-    km: 67500,
-    kmCa: true,
+    kmOpAanvraag: true,
     brandstof: 'Elektrisch',
     transmissie: 'Automaat',
     kleur: 'Zwart',
@@ -86,7 +85,7 @@ const lijst = [
     fotos: ['/images/tesla-model-y-long-range-2023-a/01.jpg', '/images/tesla-model-y-long-range-2023-a/02.jpg', '/images/tesla-model-y-long-range-2023-a/03.jpg', '/images/tesla-model-y-long-range-2023-a/04.jpg', '/images/tesla-model-y-long-range-2023-a/05.jpg', '/images/tesla-model-y-long-range-2023-a/06.jpg', '/images/tesla-model-y-long-range-2023-a/07.jpg', '/images/tesla-model-y-long-range-2023-a/08.jpg', '/images/tesla-model-y-long-range-2023-a/09.jpg', '/images/tesla-model-y-long-range-2023-a/10.jpg', '/images/tesla-model-y-long-range-2023-a/11.jpg', '/images/tesla-model-y-long-range-2023-a/12.jpg', '/images/tesla-model-y-long-range-2023-a/13.jpg', '/images/tesla-model-y-long-range-2023-a/14.jpg', '/images/tesla-model-y-long-range-2023-a/15.jpg', '/images/tesla-model-y-long-range-2023-a/16.jpg', '/images/tesla-model-y-long-range-2023-a/17.jpg', '/images/tesla-model-y-long-range-2023-a/18.jpg', '/images/tesla-model-y-long-range-2023-a/19.jpg', '/images/tesla-model-y-long-range-2023-a/20.jpg', '/images/tesla-model-y-long-range-2023-a/21.jpg', '/images/tesla-model-y-long-range-2023-a/22.jpg'],
     ondertitel: 'Import · op bestelling · Dual Motor AWD',
     omschrijving:
-      'Tesla Model Y Long Range Dual Motor uit 2023 in het zwart, met zwart interieur. Een ruime en efficiënte elektrische SUV met vierwielaandrijving en een grote actieradius: ideaal voor gezin, woon-werkverkeer en lange ritten.\n\nDeze auto is een importauto die wij op bestelling voor je inkopen en naar Nederland halen. Wij regelen het transport, de keuring en de Nederlandse kentekenregistratie, zodat je hem rijklaar ontvangt.\n\nDe kilometerstand is de stand op het moment van fotograferen en kan bij levering iets hoger liggen. Prijs, levertijd en verdere details op aanvraag. Neem contact op of stuur ons een appje.',
+      'Tesla Model Y Long Range Dual Motor uit 2023 in het zwart, met zwart interieur. Een ruime en efficiënte elektrische SUV met vierwielaandrijving en een grote actieradius: ideaal voor gezin, woon-werkverkeer en lange ritten.\n\nDeze auto is een importauto die wij op bestelling voor je inkopen en naar Nederland halen. Wij regelen het transport, de keuring en de Nederlandse kentekenregistratie, zodat je hem rijklaar ontvangt.\n\nKilometerstand, prijs, levertijd en verdere details op aanvraag. Neem contact op of stuur ons een appje.',
     opties: [
       'Long Range Dual Motor (AWD)',
       'Autopilot',
@@ -107,8 +106,7 @@ const lijst = [
     merk: 'Tesla',
     model: 'Model Y Long Range',
     bouwjaar: 2023,
-    km: 86900,
-    kmCa: true,
+    kmOpAanvraag: true,
     brandstof: 'Elektrisch',
     transmissie: 'Automaat',
     kleur: 'Zwart',
@@ -117,7 +115,7 @@ const lijst = [
     fotos: ['/images/tesla-model-y-long-range-2023-b/01.jpg', '/images/tesla-model-y-long-range-2023-b/02.jpg', '/images/tesla-model-y-long-range-2023-b/03.jpg', '/images/tesla-model-y-long-range-2023-b/04.jpg', '/images/tesla-model-y-long-range-2023-b/05.jpg', '/images/tesla-model-y-long-range-2023-b/06.jpg', '/images/tesla-model-y-long-range-2023-b/07.jpg', '/images/tesla-model-y-long-range-2023-b/08.jpg', '/images/tesla-model-y-long-range-2023-b/09.jpg', '/images/tesla-model-y-long-range-2023-b/10.jpg', '/images/tesla-model-y-long-range-2023-b/11.jpg', '/images/tesla-model-y-long-range-2023-b/12.jpg', '/images/tesla-model-y-long-range-2023-b/13.jpg', '/images/tesla-model-y-long-range-2023-b/14.jpg', '/images/tesla-model-y-long-range-2023-b/15.jpg', '/images/tesla-model-y-long-range-2023-b/16.jpg', '/images/tesla-model-y-long-range-2023-b/17.jpg', '/images/tesla-model-y-long-range-2023-b/18.jpg', '/images/tesla-model-y-long-range-2023-b/19.jpg', '/images/tesla-model-y-long-range-2023-b/20.jpg', '/images/tesla-model-y-long-range-2023-b/21.jpg', '/images/tesla-model-y-long-range-2023-b/22.jpg'],
     ondertitel: 'Import · op bestelling · Dual Motor AWD',
     omschrijving:
-      'Tesla Model Y Long Range Dual Motor uit 2023 in het zwart, met zwart interieur. Een ruime en efficiënte elektrische SUV met vierwielaandrijving en een grote actieradius: ideaal voor gezin, woon-werkverkeer en lange ritten.\n\nDeze auto is een importauto die wij op bestelling voor je inkopen en naar Nederland halen. Wij regelen het transport, de keuring en de Nederlandse kentekenregistratie, zodat je hem rijklaar ontvangt.\n\nDe kilometerstand is de stand op het moment van fotograferen en kan bij levering iets hoger liggen. Prijs, levertijd en verdere details op aanvraag. Neem contact op of stuur ons een appje.',
+      'Tesla Model Y Long Range Dual Motor uit 2023 in het zwart, met zwart interieur. Een ruime en efficiënte elektrische SUV met vierwielaandrijving en een grote actieradius: ideaal voor gezin, woon-werkverkeer en lange ritten.\n\nDeze auto is een importauto die wij op bestelling voor je inkopen en naar Nederland halen. Wij regelen het transport, de keuring en de Nederlandse kentekenregistratie, zodat je hem rijklaar ontvangt.\n\nKilometerstand, prijs, levertijd en verdere details op aanvraag. Neem contact op of stuur ons een appje.',
     opties: [
       'Long Range Dual Motor (AWD)',
       'Autopilot',
@@ -140,12 +138,12 @@ const lijst = [
     model: 'Winterwielset 19 inch',
     prijs: 1450,
     fotos: ['/images/tesla-model-y-winterwielset/01.jpg', '/images/tesla-model-y-winterwielset/02.jpg', '/images/tesla-model-y-winterwielset/03.jpg'],
-    ondertitel: 'Autec-velgen met Continental WinterContact 255/45 R19',
+    ondertitel: '19-inch velgen met Continental WinterContact 255/45 R19',
     omschrijving:
-      'Complete winterwielset voor de Tesla Model Y: vier zwarte 19-inch Autec-velgen met Continental WinterContact winterbanden in de maat 255/45 R19 (XL, met sneeuwvlok-keurmerk).\n\nDirect klaar om te monteren, zodat je de winter veilig en zorgeloos doorkomt. Ophalen in Zaandam; neem contact op voor de profieldiepte of een afspraak.',
+      'Complete winterwielset voor de Tesla Model Y: vier zwarte 19-inch velgen met Continental WinterContact winterbanden in de maat 255/45 R19 (XL, met sneeuwvlok-keurmerk).\n\nDirect klaar om te monteren, zodat je de winter veilig en zorgeloos doorkomt. Ophalen in Zaandam; neem contact op voor de profieldiepte of een afspraak.',
     opties: [
       '4 velgen met banden',
-      '19-inch Autec-velgen, zwart',
+      '19-inch velgen, zwart',
       'Continental WinterContact winterbanden',
       'Maat 255/45 R19 XL',
       'Sneeuwvlok-keurmerk (3PMSF)',
