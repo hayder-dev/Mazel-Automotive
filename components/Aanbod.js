@@ -66,6 +66,11 @@ export default function Aanbod({ autos, filters = true, max }) {
     return max ? l.slice(0, max) : l;
   }, [autos, merk, brandstof, tot, sorteer, max]);
 
+  // Eerste auto groot; de laatste auto vult de onderste rij op, zodat er geen gaten in het raster vallen.
+  const metGroot = !actief && lijst.length >= 3;
+  const rest = (lijst.length - (metGroot ? 3 : 0)) % 3;
+  const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 0 : 0;
+
   const wis = () => {
     setMerk('');
     setBrandstof('');
@@ -112,7 +117,7 @@ export default function Aanbod({ autos, filters = true, max }) {
       {lijst.length ? (
         <div className="autogrid" key={[merk, brandstof, tot, sorteer].join('|')} data-reveal>
           {lijst.map((a, i) => (
-            <CarCard key={a.slug} auto={a} index={i} groot={!actief && i === 0 && lijst.length >= 3} />
+            <CarCard key={a.slug} auto={a} index={i} groot={metGroot && i === 0} breed={i === lijst.length - 1 ? breedLaatste : 0} />
           ))}
         </div>
       ) : (

@@ -1530,6 +1530,10 @@ img.slide-foto {
   grid-row: span 2;
   min-height: 700px;
 }
+.kaart.breed-3 {
+  grid-column: 1 / -1;
+  min-height: 420px;
+}
 .kaart-beeld {
   position: absolute;
   inset: 0;
@@ -3024,6 +3028,10 @@ select.veld {
   .kaart.groot {
     grid-row: auto;
     min-height: 520px;
+  }
+  .kaart.breed-3 {
+    grid-column: auto;
+    min-height: 340px;
   }
   .diensten-grid {
     grid-template-columns: 1fr;

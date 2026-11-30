@@ -7,7 +7,7 @@ import Magneet from '@/components/Magneet';
 import { IconArrow, IconChat, IconPhone } from '@/components/icons';
 import { teKoop } from '@/data/autos';
 import { site, whatsappLink } from '@/data/site';
-import { km, prijs, specs, titel } from '@/lib/format';
+import { kmVan, prijs, specs, titel } from '@/lib/format';
 
 export const dynamicParams = false;
 
@@ -38,7 +38,7 @@ export default async function AutoPagina({ params }) {
   const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar?`;
   const rijen = [
     ['Bouwjaar', auto.bouwjaar],
-    ['Kilometerstand', km(auto.km)],
+    ['Kilometerstand', kmVan(auto)],
     ['Brandstof', auto.brandstof],
     ['Transmissie', auto.transmissie],
     ['Vermogen', auto.vermogen && `${auto.vermogen} pk`],
@@ -53,7 +53,7 @@ export default async function AutoPagina({ params }) {
     brand: { '@type': 'Brand', name: auto.merk },
     model: auto.model,
     ...(auto.bouwjaar && { vehicleModelDate: String(auto.bouwjaar) }),
-    ...(auto.km != null && { mileageFromOdometer: { '@type': 'QuantitativeValue', value: auto.km, unitCode: 'KMT' } }),
+    ...(auto.km != null && !auto.kmCa && !auto.kmOpAanvraag && { mileageFromOdometer: { '@type': 'QuantitativeValue', value: auto.km, unitCode: 'KMT' } }),
     ...(auto.brandstof && { fuelType: auto.brandstof }),
     ...(auto.fotos?.length && { image: auto.fotos.map((f) => `${site.url}${f}`) }),
     ...(auto.prijs != null && {

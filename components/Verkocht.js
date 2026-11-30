@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Stripes from './Stripes';
 import Foto from './Foto';
 import { IconLeft, IconRight } from './icons';
-import { km } from '@/lib/format';
+import { kmVan } from '@/lib/format';
 
 // Horizontale strook: slepen met de muis, swipen op mobiel.
 export default function Verkocht({ autos }) {
@@ -105,7 +105,7 @@ export default function Verkocht({ autos }) {
             <div className="verkocht-info">
               <p className="kaart-merk">{a.merk}</p>
               <h3 className="kop">{a.model}</h3>
-              <p className="verkocht-specs">{[a.bouwjaar, km(a.km)].filter(Boolean).join(' · ')}</p>
+              <p className="verkocht-specs">{[a.bouwjaar, kmVan(a)].filter(Boolean).join(' · ')}</p>
             </div>
           </article>
         ))}

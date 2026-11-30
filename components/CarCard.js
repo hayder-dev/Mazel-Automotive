@@ -6,7 +6,7 @@ import { IconArrow } from './icons';
 import { prijs, specs, nr } from '@/lib/format';
 
 // Autokaart met 3D-kanteling en een lichtvlek die de muis volgt.
-export default function CarCard({ auto, index = 0, groot = false }) {
+export default function CarCard({ auto, index = 0, groot = false, breed = 0 }) {
   const ref = useRef(null);
   const fijn = useRef(null);
 
@@ -33,7 +33,7 @@ export default function CarCard({ auto, index = 0, groot = false }) {
     <Link
       href={`/voorraad/${auto.slug}/`}
       ref={ref}
-      className={`kaart${groot ? ' groot' : ''}`}
+      className={`kaart${groot ? ' groot' : ''}${breed ? ` breed-${breed}` : ''}`}
       style={{ '--i': index }}
       onMouseMove={beweeg}
       onMouseLeave={los}
