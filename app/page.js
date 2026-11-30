@@ -15,7 +15,7 @@ import { teKoop, verkocht } from '@/data/autos';
 export default function Home() {
   return (
     <>
-      <Hero slides={teKoop.slice(0, 3)} />
+      <Hero slides={teKoop.filter((a) => a.soort !== 'set')} />
       <Kruis items={['Voorraad', 'Import op maat', 'Inruil', 'Eerlijke prijzen', 'Mazel Automotives']} />
 
       <section id="aanbod" className="aanbod wrap" aria-labelledby="aanbod-kop">
@@ -38,7 +38,7 @@ export default function Home() {
             </Link>
           )}
         </div>
-        <Aanbod autos={teKoop} filters={false} max={5} />
+        <Aanbod autos={teKoop} filters={false} max={5} roteer />
       </section>
 
       <Diensten />

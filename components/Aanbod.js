@@ -40,7 +40,7 @@ export function LeegAanbod() {
   );
 }
 
-export default function Aanbod({ autos, filters = true, max }) {
+export default function Aanbod({ autos, filters = true, max, roteer = false }) {
   const [merk, setMerk] = useState('');
   const [brandstof, setBrandstof] = useState('');
   const [tot, setTot] = useState('');
@@ -69,6 +69,13 @@ export default function Aanbod({ autos, filters = true, max }) {
   // Eerste auto groot; de laatste auto vult de onderste rij op, zodat er geen gaten in het raster vallen.
   const metGroot = !actief && lijst.length >= 3;
   const rest = (lijst.length - (metGroot ? 3 : 0)) % 3;
+  // Op de homepage wisselt de grote kaart tussen de voertuigen die niet al klein in beeld staan.
+  const spotlight = useMemo(() => {
+    if (!roteer) return undefined;
+    const klein = new Set(lijst.slice(1).map((a) => a.slug));
+    const rest = autos.filter((a) => a.soort !== 'set' && !klein.has(a.slug));
+    return rest.length > 1 ? rest : autos.filter((a) => a.soort !== 'set');
+  }, [roteer, lijst, autos]);
   const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 2 : 0;
 
   const wis = () => {
@@ -117,7 +124,14 @@ export default function Aanbod({ autos, filters = true, max }) {
       {lijst.length ? (
         <div className="autogrid" key={[merk, brandstof, tot, sorteer].join('|')} data-reveal>
           {lijst.map((a, i) => (
-            <CarCard key={a.slug} auto={a} index={i} groot={metGroot && i === 0} breed={i === lijst.length - 1 ? breedLaatste : 0} />
+            <CarCard
+              key={a.slug}
+              auto={a}
+              index={i}
+              groot={metGroot && i === 0}
+              breed={i === lijst.length - 1 ? breedLaatste : 0}
+              rotatie={roteer && metGroot && i === 0 ? spotlight : undefined}
+            />
           ))}
         </div>
       ) : (

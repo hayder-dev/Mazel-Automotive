@@ -6,7 +6,7 @@ export const pakketten = [
     id: 'brons',
     naam: 'Brons',
     maanden: 3,
-    prijs: null,
+    prijs: 495,
     punten: [
       '3 maanden garantie op motor en versnellingsbak',
       'Opfrisbeurt: binnen en buiten netjes schoongemaakt',
@@ -17,7 +17,7 @@ export const pakketten = [
     id: 'zilver',
     naam: 'Zilver',
     maanden: 6,
-    prijs: null,
+    prijs: 745,
     punten: ['6 maanden garantie op motor en versnellingsbak'],
     keuze: {
       titel: 'Kies je pakket',
@@ -31,7 +31,7 @@ export const pakketten = [
     id: 'goud',
     naam: 'Goud',
     maanden: 12,
-    prijs: null,
+    prijs: 1145,
     populair: true,
     punten: [
       '12 maanden garantie op motor en versnellingsbak',

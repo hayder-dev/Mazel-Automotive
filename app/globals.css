@@ -1562,6 +1562,63 @@ img.slide-foto {
   inset: 0;
   background: linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 22%, rgba(5, 5, 5, 0) 38%, rgba(5, 5, 5, 0.92));
 }
+.kaart-laag {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s var(--zacht);
+}
+.kaart-laag.aan {
+  opacity: 1;
+}
+.kaart-laag img,
+.kaart-laag .foto-leeg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kaart.groot .kaart-info > * {
+  animation: kaartIn 0.7s var(--zacht) both;
+}
+.kaart.groot .kaart-info > :nth-child(2) { animation-delay: 0.06s; }
+.kaart.groot .kaart-info > :nth-child(3) { animation-delay: 0.12s; }
+.kaart.groot .kaart-info > :nth-child(4) { animation-delay: 0.18s; }
+@keyframes kaartIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.kaart-stippen {
+  position: absolute;
+  z-index: 3;
+  left: 32px;
+  right: 32px;
+  bottom: 18px;
+  display: flex;
+  gap: 6px;
+}
+.kaart-stippen span {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+.kaart-stippen span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--rood);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.kaart-stippen span.aan::after {
+  transform: scaleX(1);
+  animation: stipVul var(--duur, 0ms) linear both;
+}
+@keyframes stipVul {
+  from { transform: scaleX(0); }
+}
 .kaart-glans {
   position: absolute;
   inset: 0;
