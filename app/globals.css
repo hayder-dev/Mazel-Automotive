@@ -2831,6 +2831,43 @@ select.veld {
   line-height: 1.75;
   white-space: pre-line;
 }
+.omschrijving p {
+  margin: 0 0 18px;
+}
+.omschrijving-kop {
+  margin: 30px 0 12px;
+  font-family: var(--kopfont);
+  font-weight: 700;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.omschrijving-lijst {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.omschrijving-lijst li {
+  position: relative;
+  padding-left: 26px;
+}
+.omschrijving-lijst li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.78em;
+  width: 12px;
+  height: 3px;
+  background: var(--rood);
+  transform: skewX(-25deg);
+}
+.omschrijving > :last-child > :last-child,
+.omschrijving > p:last-child {
+  margin-bottom: 0;
+}
 .opties {
   list-style: none;
   margin: 0;

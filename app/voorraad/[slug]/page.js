@@ -91,8 +91,21 @@ export default async function AutoPagina({ params }) {
           <Gallery fotos={auto.fotos} titel={titel(auto)} />
           {auto.omschrijving && (
             <div className="detail-blok" data-reveal>
-              <h2 className="kop">Over deze auto</h2>
-              <p className="omschrijving">{auto.omschrijving}</p>
+              <h2 className="kop">Over deze {soort}</h2>
+              <div className="omschrijving">
+                {auto.omschrijving.split('\n\n').map((blok, i) => {
+                  if (blok.startsWith('## ')) {
+                    const [kop, ...rest] = blok.slice(3).split('\n');
+                    return (
+                      <div key={i}>
+                        <h3 className="omschrijving-kop">{kop}</h3>
+                        {rest.length > 0 && <Blok tekst={rest.join('\n')} />}
+                      </div>
+                    );
+                  }
+                  return <Blok key={i} tekst={blok} />;
+                })}
+              </div>
             </div>
           )}
           {auto.opties?.length > 0 && (
@@ -161,4 +174,19 @@ export default async function AutoPagina({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </>
   );
+}
+
+// Een alinea, of een lijstje als alle regels met "- " beginnen.
+function Blok({ tekst }) {
+  const regels = tekst.split('\n');
+  if (regels.every((r) => r.startsWith('- '))) {
+    return (
+      <ul className="omschrijving-lijst">
+        {regels.map((r) => (
+          <li key={r}>{r.slice(2)}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{tekst}</p>;
 }
