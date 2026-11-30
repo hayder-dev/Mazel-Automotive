@@ -2392,6 +2392,28 @@ img.slide-foto {
   color: var(--grijs);
 }
 
+.inruil-noot {
+  margin: 28px 0 24px;
+  padding: 24px 26px;
+  border: 1px solid var(--lijn);
+  border-left: 3px solid var(--rood);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.inruil-noot h2 {
+  font-size: 24px;
+  margin: 0 0 10px;
+}
+.inruil-noot p {
+  margin: 0 0 12px;
+  color: var(--grijs);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.inruil-noot p:last-child {
+  margin-bottom: 0;
+}
+
 /* ── Formulieren ────────────────────────────────────────── */
 
 .wizard,

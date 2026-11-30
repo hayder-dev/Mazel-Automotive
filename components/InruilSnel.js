@@ -27,7 +27,7 @@ export default function InruilSnel() {
             <br />
             verkopen?
           </h2>
-          <p className="inruil-intro">Vul je kenteken in. We zoeken je auto direct op bij de RDW en doen je snel een eerlijk bod.</p>
+          <p className="inruil-intro">Vul je kenteken in. We zoeken je auto direct op bij de RDW, beoordelen hem en doen je een vrijblijvend bod op basis van de handelswaarde.</p>
           <ol className="inruil-stappen">
             <li><span>01</span>Kenteken invullen</li>
             <li><span>02</span>Wij doen een bod</li>
