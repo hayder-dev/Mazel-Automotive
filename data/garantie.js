@@ -7,7 +7,11 @@ export const pakketten = [
     naam: 'Brons',
     maanden: 3,
     prijs: null,
-    punten: ['3 maanden garantie op motor en versnellingsbak', 'Opfrisbeurt: binnen en buiten netjes schoongemaakt'],
+    punten: [
+      '3 maanden garantie op motor en versnellingsbak',
+      'Opfrisbeurt: binnen en buiten netjes schoongemaakt',
+      'Afgeleverd met een halve tank of halve accu',
+    ],
   },
   {
     id: 'zilver',
