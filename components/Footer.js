@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Logo from './Logo';
 import BigWord from './BigWord';
-import { site, whatsappLink } from '@/data/site';
+import { site, whatsappLink, routeLink } from '@/data/site';
 
 export default function Footer() {
   const { adres, openingstijden, kvk } = site;
@@ -35,6 +35,9 @@ export default function Footer() {
                   <h3>Adres</h3>
                   <span>{adres.straat}</span>
                   <span>{adres.postcodePlaats}</span>
+                  <a href={routeLink()} target="_blank" rel="noopener">
+                    Route plannen →
+                  </a>
                 </>
               )}
               {openingstijden.length > 0 && (
@@ -52,6 +55,7 @@ export default function Footer() {
         <div className="footer-onder">
           <span>
             © {new Date().getFullYear()} {site.naam}
+            {site.bedrijf ? ` · handelsnaam van ${site.bedrijf}` : ''}
             {kvk ? ` · KvK ${kvk}` : ''}
           </span>
           <span>{site.url.replace('https://', '')}</span>

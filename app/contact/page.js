@@ -2,7 +2,7 @@ import PaginaKop from '@/components/PaginaKop';
 import ContactForm from '@/components/ContactForm';
 import Scramble from '@/components/Scramble';
 import { IconChat, IconMail, IconPhone } from '@/components/icons';
-import { site, whatsappLink } from '@/data/site';
+import { site, whatsappLink, routeLink } from '@/data/site';
 
 export const metadata = {
   title: 'Contact',
@@ -44,6 +44,9 @@ export default function ContactPagina() {
                     <br />
                     {adres.postcodePlaats}
                   </p>
+                  <a className="link-pijl klein" href={routeLink()} target="_blank" rel="noopener">
+                    Route plannen →
+                  </a>
                 </div>
               )}
               {openingstijden.length > 0 && (

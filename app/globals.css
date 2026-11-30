@@ -2677,8 +2677,12 @@ select.veld {
   margin-bottom: 8px;
 }
 .contact-extra p {
-  margin: 0;
+  margin: 0 0 12px;
   color: var(--grijs);
+}
+.link-pijl.klein {
+  font-size: 14px;
+  padding-bottom: 4px;
 }
 .blok-regel {
   display: block;

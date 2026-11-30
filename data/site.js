@@ -4,7 +4,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
-  naam: 'Mazel Automotives',
+  naam: 'Mazel Automotives', // handelsnaam
+  bedrijf: 'Mazel Automotive B.V.', // officiële naam bij de KvK
   url: 'https://mazelautomotive.nl',
 
   telefoon: '06 84 49 13 76',
@@ -13,17 +14,24 @@ export const site = {
   email: 'info@mazelautomotive.nl',
 
   adres: {
-    straat: '', // bijv. 'Industrieweg 12'
-    postcodePlaats: '', // bijv. '1234 AB Amsterdam'
+    straat: 'Zijtocht 1',
+    postcodePlaats: '1507 CD Zaandam',
   },
 
   // bijv. ['Ma–vr 09:00–18:00', 'Za 10:00–16:00', 'Zo op afspraak']
-  openingstijden: [],
+  openingstijden: ['Ma–vr 08:00–17:00', 'Za–zo op afspraak'],
+  // Zelfde tijden in het formaat dat Google begrijpt
+  openingstijdenGoogle: ['Mo-Fr 08:00-17:00'],
 
-  kvk: '', // bijv. '12345678'
+  kvk: '99538733',
 };
 
 export function whatsappLink(tekst) {
   const basis = `https://wa.me/${site.whatsappNummer}`;
   return tekst ? `${basis}?text=${encodeURIComponent(tekst)}` : basis;
+}
+
+export function routeLink() {
+  const q = `${site.adres.straat} ${site.adres.postcodePlaats}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }

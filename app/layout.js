@@ -43,9 +43,17 @@ export default function RootLayout({ children }) {
     url: site.url,
     telephone: '+31684491376',
     email: site.email,
+    legalName: site.bedrijf,
     ...(site.adres.straat && {
-      address: { '@type': 'PostalAddress', streetAddress: site.adres.straat, addressLocality: site.adres.postcodePlaats, addressCountry: 'NL' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.adres.straat,
+        postalCode: site.adres.postcodePlaats.slice(0, 7),
+        addressLocality: site.adres.postcodePlaats.slice(8),
+        addressCountry: 'NL',
+      },
     }),
+    ...(site.openingstijdenGoogle?.length && { openingHours: site.openingstijdenGoogle }),
   };
 
   return (
