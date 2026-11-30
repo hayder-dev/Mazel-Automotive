@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Logo from './Logo';
 import BigWord from './BigWord';
 import { site, whatsappLink, routeLink } from '@/data/site';
+import CookieLink from './CookieLink';
 
 export default function Footer() {
   const { adres, openingstijden, kvk } = site;
@@ -59,7 +60,10 @@ export default function Footer() {
             {site.bedrijf ? ` · handelsnaam van ${site.bedrijf}` : ''}
             {kvk ? ` · KvK ${kvk}` : ''}
           </span>
-          <span>{site.url.replace('https://', '')}</span>
+          <span className="footer-juridisch">
+            <Link href="/privacy/">Privacy &amp; cookies</Link>
+            <CookieLink className="footer-cookie" />
+          </span>
         </div>
       </div>
     </footer>

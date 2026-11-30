@@ -8,6 +8,7 @@ import RevealObserver from '@/components/RevealObserver';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import CookieBanner from '@/components/CookieBanner';
 import { site } from '@/data/site';
 
 const kop = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-kop', display: 'swap' });
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
         <main id="inhoud">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <CookieBanner />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bedrijf) }} />
       </body>
     </html>

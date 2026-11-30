@@ -3429,6 +3429,218 @@ select.veld {
   }
 }
 
+/* ── Cookies ────────────────────────────────────────────── */
+
+.cookie {
+  position: fixed;
+  z-index: 1100;
+  left: 24px;
+  bottom: 24px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 22px 22px 20px;
+  background: linear-gradient(180deg, rgba(22, 22, 26, 0.92), rgba(10, 10, 12, 0.94));
+  animation: cookieIn 0.6s var(--zacht) both;
+}
+@keyframes cookieIn {
+  from { opacity: 0; transform: translateY(24px); }
+}
+.cookie-kop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.cookie-kop h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.cookie-icoon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--rood);
+  box-shadow: 0 6px 20px rgba(227, 6, 19, 0.4);
+}
+.cookie p {
+  margin: 0 0 16px;
+  color: var(--grijs);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.cookie p a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie-knoppen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cookie-knoppen .knop {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.cookie-keuzes {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.cookie-keuze {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--lijn);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.cookie-keuze.vast {
+  cursor: default;
+}
+.cookie-keuze span:first-child {
+  display: grid;
+  gap: 2px;
+}
+.cookie-keuze strong {
+  font-size: 14px;
+}
+.cookie-keuze small {
+  color: var(--grijs2);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.cookie-keuze input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.schakel {
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background 0.25s;
+}
+.schakel::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: translate 0.25s var(--zacht);
+}
+.cookie-keuze input:checked + .schakel {
+  background: var(--rood);
+}
+.cookie-keuze input:checked + .schakel::after {
+  translate: 18px 0;
+}
+.cookie-keuze input:disabled + .schakel {
+  opacity: 0.55;
+}
+.cookie-keuze input:focus-visible + .schakel {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.footer-juridisch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+.footer-juridisch a,
+.footer-cookie {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.footer-juridisch a:hover,
+.footer-cookie:hover {
+  color: #fff;
+}
+.tekstpagina {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  padding-bottom: 120px;
+}
+.tekstpagina h2 {
+  font-size: 30px;
+  margin: 44px 0 12px;
+}
+.tekstpagina p,
+.tekstpagina li {
+  color: #c4c4ca;
+  font-size: 16.5px;
+  line-height: 1.75;
+}
+.tekstpagina p {
+  margin: 0 0 14px;
+}
+.tekstpagina ul {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+.tekstpagina li::marker {
+  color: var(--rood);
+}
+.tekstpagina a:not(.knop) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tekst-datum {
+  color: var(--grijs2) !important;
+  font-size: 14px !important;
+}
+.tabel-wrap {
+  overflow-x: auto;
+  margin: 6px 0 18px;
+  border: 1px solid var(--lijn);
+  border-radius: 12px;
+}
+.tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.tabel th,
+.tabel td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--lijn);
+  color: #c4c4ca;
+}
+.tabel th {
+  color: #fff;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+}
+.tabel tr:last-child td {
+  border-bottom: 0;
+}
+@media (max-width: 640px) {
+  .cookie {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    width: auto;
+  }
+}
+
 @media (max-width: 1100px) {
   .nav-links {
     display: none;
