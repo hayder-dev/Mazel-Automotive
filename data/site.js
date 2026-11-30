@@ -25,12 +25,11 @@ export const site = {
 
   kvk: '99538733',
 
-  // Beoordeling op Marktplaats (werk dit af en toe bij)
-  marktplaats: {
-    url: 'https://www.marktplaats.nl/u/mazel-automotives/17781105/',
-    score: '4,9',
-    ervaringen: 19,
-  },
+  // Beoordelingen (werk deze af en toe bij)
+  beoordelingen: [
+    { naam: 'Marktplaats', url: 'https://www.marktplaats.nl/u/mazel-automotives/17781105/', score: '4,9', aantal: 19 },
+    { naam: 'Google', url: 'https://share.google/XdUk9YWARxzXlAr1U', score: '4,4', aantal: 7 },
+  ],
 };
 
 export function whatsappLink(tekst) {
