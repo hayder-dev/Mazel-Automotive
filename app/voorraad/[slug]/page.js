@@ -1,0 +1,152 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import Gallery from '@/components/Gallery';
+import CarCard from '@/components/CarCard';
+import Stripes from '@/components/Stripes';
+import Magneet from '@/components/Magneet';
+import { IconArrow, IconChat, IconPhone } from '@/components/icons';
+import { teKoop } from '@/data/autos';
+import { site, whatsappLink } from '@/data/site';
+import { km, prijs, specs, titel } from '@/lib/format';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const lijst = teKoop.map((a) => ({ slug: a.slug }));
+  // Next.js wil minstens één pagina; zonder voorraad wordt dit een nette 404.
+  return lijst.length ? lijst : [{ slug: 'geen-voorraad' }];
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const auto = teKoop.find((a) => a.slug === slug);
+  if (!auto) return { title: 'Niet gevonden' };
+  return {
+    title: titel(auto),
+    description: `${titel(auto)} · ${specs(auto)} · ${prijs(auto.prijs)}. Bekijk deze auto bij Mazel Automotives.`,
+    openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]] } : undefined,
+  };
+}
+
+export default async function AutoPagina({ params }) {
+  const { slug } = await params;
+  const auto = teKoop.find((a) => a.slug === slug);
+  if (!auto) notFound();
+
+  const anderen = teKoop.filter((a) => a.slug !== slug).slice(0, 3);
+  const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar?`;
+  const rijen = [
+    ['Bouwjaar', auto.bouwjaar],
+    ['Kilometerstand', km(auto.km)],
+    ['Brandstof', auto.brandstof],
+    ['Transmissie', auto.transmissie],
+    ['Vermogen', auto.vermogen && `${auto.vermogen} pk`],
+    ['Kleur', auto.kleur],
+    ['APK tot', auto.apk],
+  ].filter(([, v]) => v);
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Car',
+    name: titel(auto),
+    brand: { '@type': 'Brand', name: auto.merk },
+    model: auto.model,
+    ...(auto.bouwjaar && { vehicleModelDate: String(auto.bouwjaar) }),
+    ...(auto.km != null && { mileageFromOdometer: { '@type': 'QuantitativeValue', value: auto.km, unitCode: 'KMT' } }),
+    ...(auto.brandstof && { fuelType: auto.brandstof }),
+    ...(auto.fotos?.length && { image: auto.fotos.map((f) => `${site.url}${f}`) }),
+    ...(auto.prijs != null && {
+      offers: { '@type': 'Offer', price: auto.prijs, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+    }),
+  };
+
+  return (
+    <>
+      <section className="detail-kop wrap">
+        <Link href="/voorraad/" className="terug hero-in" style={{ '--d': '0s' }}>
+          ← Terug naar voorraad
+        </Link>
+        <p className="eyebrow hero-in" style={{ '--d': '0.05s' }}>
+          <Stripes className="eyebrow-stripes" />
+          {auto.merk}
+          {auto.voorbeeld && <span className="badge-voorbeeld statisch">Voorbeeld</span>}
+        </p>
+        <h1 className="kop detail-titel">
+          <span className="regel">
+            <span style={{ '--d': '0.1s' }}>{auto.model}</span>
+          </span>
+        </h1>
+        {auto.ondertitel && (
+          <p className="intro hero-in" style={{ '--d': '0.3s' }}>
+            {auto.ondertitel}
+          </p>
+        )}
+      </section>
+
+      <section className="detail wrap">
+        <div className="detail-links hero-in" style={{ '--d': '0.25s' }}>
+          <Gallery fotos={auto.fotos} titel={titel(auto)} />
+          {auto.omschrijving && (
+            <div className="detail-blok" data-reveal>
+              <h2 className="kop">Over deze auto</h2>
+              <p className="omschrijving">{auto.omschrijving}</p>
+            </div>
+          )}
+          {auto.opties?.length > 0 && (
+            <div className="detail-blok" data-reveal>
+              <h2 className="kop">Opties</h2>
+              <ul className="opties">
+                {auto.opties.map((o) => (
+                  <li key={o}>
+                    <Stripes className="optie-stripes" />
+                    {o}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+        <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
+          <div className="detail-kaart glas">
+            <span className="prijslabel groot">{prijs(auto.prijs)}</span>
+            <dl className="spec-tegels">
+              {rijen.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Magneet className="vol-breed">
+              <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
+                <IconChat /> App over deze auto
+              </a>
+            </Magneet>
+            <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
+              <IconPhone /> Bel {site.telefoon}
+            </a>
+            <Link href="/inruilen/" className="detail-inruil">
+              Auto inruilen? Vraag een bod aan <IconArrow />
+            </Link>
+          </div>
+        </aside>
+      </section>
+
+      {anderen.length > 0 && (
+        <section className="wrap meer" aria-labelledby="meer-kop">
+          <div className="sectie-kop" data-reveal>
+            <h2 id="meer-kop" className="kop h2">
+              Meer uit de voorraad
+            </h2>
+          </div>
+          <div className="autogrid" data-reveal>
+            {anderen.map((a, i) => (
+              <CarCard key={a.slug} auto={a} index={i} />
+            ))}
+          </div>
+        </section>
+      )}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    </>
+  );
+}

@@ -1,0 +1,28 @@
+import PaginaKop from '@/components/PaginaKop';
+import Aanbod from '@/components/Aanbod';
+import Verkocht from '@/components/Verkocht';
+import ContactCTA from '@/components/ContactCTA';
+import { teKoop, verkocht } from '@/data/autos';
+
+export const metadata = {
+  title: 'Voorraad',
+  description: 'Bekijk de actuele voorraad occasions van Mazel Automotives. Eerlijk omschreven, duidelijke prijzen.',
+};
+
+export default function VoorraadPagina() {
+  return (
+    <>
+      <PaginaKop
+        eyebrow="Voorraad"
+        titel="Direct"
+        rood="leverbaar."
+        intro="Al onze auto's op een rij. Filter op merk, brandstof en prijs, en klik door voor alle details."
+      />
+      <section className="wrap aanbod pagina" aria-label="Alle auto's">
+        <Aanbod autos={teKoop} />
+      </section>
+      {verkocht.length > 0 && <Verkocht autos={verkocht} />}
+      <ContactCTA />
+    </>
+  );
+}
