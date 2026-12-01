@@ -3640,6 +3640,9 @@ select.veld {
   text-transform: uppercase;
   color: var(--grijs);
 }
+.over-feiten .blok-regel {
+  display: block;
+}
 .over-feiten dd {
   margin: 4px 0 0;
   color: #fff;

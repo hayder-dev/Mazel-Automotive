@@ -10,7 +10,7 @@ import { IconArrow } from '@/components/icons';
 export const metadata = {
   title: 'Over ons',
   description:
-    'Mazel Automotives in Zaandam is een familiebedrijf, opgezet door drie broers met een passie voor auto’s. Vandaar ook de s in Automotives.',
+    'Mazel Automotives is een autobedrijf in Zaandam, gespecialiseerd in de verkoop, import en inkoop van kwaliteitsoccasions. Persoonlijke service, eerlijk advies en heldere afspraken.',
 };
 
 const WAARDEN = [
@@ -27,7 +27,7 @@ export default function OverOnsPagina() {
     url: `${site.url}/over-ons/`,
     name: `Over ${site.naam}`,
     about: { '@id': `${site.url}/#bedrijf` },
-    description: 'Familiebedrijf opgezet door drie broers met een passie voor auto’s.',
+    description: 'Autobedrijf in Zaandam voor de verkoop, import en inkoop van occasions.',
   };
 
   return (
@@ -35,8 +35,8 @@ export default function OverOnsPagina() {
       <PaginaKop
         eyebrow="Over ons"
         titel="Over Mazel Automotives"
-        rood="drie broers, één passie."
-        intro="Mazel Automotives is een familiebedrijf, opgezet door drie broers met een gedeelde passie voor auto’s. Vandaar ook de s in Automotives."
+        rood="jouw partner in occasions."
+        intro="Mazel Automotives is een autobedrijf in Zaandam, gespecialiseerd in de verkoop, import en inkoop van kwaliteitsoccasions."
       />
 
       <section className="met-blokken wrap over-verhaal" aria-labelledby="verhaal-kop">
@@ -45,31 +45,28 @@ export default function OverOnsPagina() {
           <div className="over-tekst" data-reveal>
             <p className="eyebrow">
               <Stripes className="eyebrow-stripes" />
-              Het verhaal
+              Wie wij zijn
             </p>
             <h2 id="verhaal-kop" className="kop h2">
-              Ondernemen
+              Goede occasions,
               <br />
-              <span className="rood">zit in de familie.</span>
+              <span className="rood">eerlijk advies.</span>
             </h2>
             <p>
-              Samen ondernemen deden de broers al eerder. Daarna kozen ze voor waar hun hart altijd al lag: auto’s.
+              Bij Mazel Automotives vind je zorgvuldig geselecteerde occasions: van betaalbare dagelijkse auto’s tot elektrische
+              auto’s, motoren en meer. Elke auto wordt duidelijk omschreven, met een heldere prijs en goede foto’s.
             </p>
             <p>
-              Met Mazel Automotives brengen ze hun ervaring als ondernemers en hun liefde voor auto’s samen. Auto’s zien en
-              beoordelen, de juiste auto inkopen en die bij de juiste klant brengen: dat is waar ze elke dag mee bezig zijn.
+              Naast onze eigen voorraad importeren wij auto’s op maat en kopen wij auto’s in. Ook inruilen is mogelijk: zo maken
+              we van je aankoop één overzichtelijke deal.
             </p>
             <p>
-              Als familiebedrijf zijn we kort op de bal en persoonlijk. Je hebt direct contact met de eigenaren, en we vinden pas
-              dat het goed is als jij tevreden wegrijdt.
+              Persoonlijke service, eerlijk advies en heldere afspraken staan bij ons centraal. Je bent welkom aan de{' '}
+              {site.adres.straat} in Zaandam, van maandag tot en met vrijdag en in het weekend op afspraak.
             </p>
           </div>
           <aside className="over-feiten glas" data-reveal style={{ '--d': '0.1s' }}>
             <dl>
-              <div>
-                <dt>Opgezet door</dt>
-                <dd>Drie broers</dd>
-              </div>
               <div>
                 <dt>Bedrijf</dt>
                 <dd>{site.bedrijf}</dd>
@@ -82,6 +79,16 @@ export default function OverOnsPagina() {
                 <dt>Locatie</dt>
                 <dd>
                   {site.adres.straat}, {site.adres.postcodePlaats}
+                </dd>
+              </div>
+              <div>
+                <dt>Openingstijden</dt>
+                <dd>
+                  {site.openingstijden.map((t) => (
+                    <span key={t} className="blok-regel">
+                      {t}
+                    </span>
+                  ))}
                 </dd>
               </div>
               <div>
