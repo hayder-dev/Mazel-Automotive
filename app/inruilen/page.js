@@ -4,7 +4,7 @@ import ContactCTA from '@/components/ContactCTA';
 import { whatsappLink } from '@/data/site';
 
 export const metadata = {
-  title: 'Auto inruilen',
+  title: 'Auto inruilen of verkopen in Zaandam',
   description: 'Vul je kenteken in en ontvang snel een vrijblijvend bod op basis van de handelswaarde van je auto. Mazel Automotives koopt in en neemt in.',
 };
 

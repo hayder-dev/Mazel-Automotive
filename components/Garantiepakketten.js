@@ -56,6 +56,7 @@ export default function Garantiepakketten({ auto, kop = true, compact = false })
               <strong>{p.maanden}</strong>
               <span>maanden garantie</span>
             </p>
+            {p.kort && <p className="pakket-kort">{p.kort}</p>}
             <ul className="pakket-punten">
               {p.punten.map((t) => (
                 <li key={t}>{t}</li>

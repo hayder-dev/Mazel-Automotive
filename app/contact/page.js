@@ -5,8 +5,8 @@ import { IconChat, IconMail, IconPhone } from '@/components/icons';
 import { site, whatsappLink, routeLink } from '@/data/site';
 
 export const metadata = {
-  title: 'Contact',
-  description: 'Neem contact op met Mazel Automotives. Bel of app 06 84 49 13 76 of mail info@mazelautomotive.nl.',
+  title: 'Contact en route',
+  description: 'Neem contact op met Mazel Automotives, Zijtocht 1, 1507 CD Zaandam. Bel of app 06 84 49 13 76 of mail info@mazelautomotive.nl. Ma–vr 09:00–17:00, weekend op afspraak.',
 };
 
 export default function ContactPagina() {

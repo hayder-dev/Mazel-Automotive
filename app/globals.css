@@ -3641,6 +3641,195 @@ select.veld {
   }
 }
 
+/* ── Garantie: vergelijken, behandelingen, dekking ─────── */
+
+.garantie-sectie {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 110px;
+}
+.pakket-kort {
+  margin: -6px 0 0;
+  color: var(--grijs);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.vergelijk th[scope='row'] {
+  font-weight: 500;
+  color: #e6e6ea;
+  background: none;
+}
+.vergelijk td {
+  text-align: center;
+  white-space: nowrap;
+}
+.vergelijk thead th {
+  text-align: center;
+  font-family: var(--kopfont);
+  font-size: 22px;
+  text-transform: uppercase;
+}
+.vergelijk thead th.kol-brons { color: #e0a878; }
+.vergelijk thead th.kol-zilver { color: #d9dbe0; }
+.vergelijk thead th.kol-goud { color: #f1c54a; }
+.vergelijk .vink {
+  color: var(--rood-licht);
+  font-weight: 700;
+  font-size: 18px;
+}
+.vergelijk .streep {
+  color: var(--grijs2);
+}
+.vergelijk .rij-prijs td,
+.vergelijk .rij-prijs th {
+  font-family: var(--kopfont);
+  font-weight: 700;
+  font-size: 22px;
+  color: #fff;
+}
+.behandelingen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.behandeling {
+  padding: 28px;
+}
+.behandeling h3 {
+  font-size: 30px;
+  margin: 6px 0 10px;
+}
+.behandeling p {
+  margin: 0;
+  color: var(--grijs);
+  line-height: 1.65;
+}
+.behandeling .behandeling-pakket {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rood-licht);
+}
+.dekking {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.dekking-kol {
+  padding: 28px;
+}
+.dekking-kol h3 {
+  font-size: 28px;
+  margin: 0 0 14px;
+}
+.dekking-lijst {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.dekking-lijst li {
+  position: relative;
+  padding-left: 30px;
+  color: #c4c4ca;
+  line-height: 1.55;
+}
+.dekking-lijst li::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 700;
+}
+.dekking-lijst.wel li::before {
+  content: '✓';
+  color: #4ade80;
+}
+.dekking-lijst.niet li::before {
+  content: '✕';
+  color: var(--rood-licht);
+}
+.werkwijze h3 {
+  font-size: 30px;
+  margin-bottom: 6px;
+}
+.vragen-sectie {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 120px;
+}
+.vragen {
+  display: grid;
+  gap: 10px;
+  max-width: 900px;
+}
+.vraag {
+  border: 1px solid var(--lijn);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.3s, background 0.3s;
+}
+.vraag[open] {
+  border-color: rgba(227, 6, 19, 0.45);
+  background: rgba(255, 255, 255, 0.05);
+}
+.vraag summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  cursor: pointer;
+  list-style: none;
+}
+.vraag summary::-webkit-details-marker {
+  display: none;
+}
+.vraag summary h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  font-family: inherit;
+  text-transform: none;
+}
+.vraag-plus {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.vraag-plus::before,
+.vraag-plus::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+  background: var(--rood);
+  transition: rotate 0.3s var(--zacht);
+}
+.vraag-plus::after {
+  rotate: 90deg;
+}
+.vraag[open] .vraag-plus::after {
+  rotate: 0deg;
+}
+.vraag p {
+  margin: 0;
+  padding: 0 22px 20px;
+  color: var(--grijs);
+  line-height: 1.7;
+}
+@media (max-width: 960px) {
+  .behandelingen,
+  .dekking {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1100px) {
   .nav-links {
     display: none;

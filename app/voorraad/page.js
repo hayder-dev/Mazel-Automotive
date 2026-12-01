@@ -5,8 +5,8 @@ import ContactCTA from '@/components/ContactCTA';
 import { teKoop, verkocht } from '@/data/autos';
 
 export const metadata = {
-  title: 'Voorraad',
-  description: 'Bekijk de actuele voorraad occasions van Mazel Automotives. Eerlijk omschreven, duidelijke prijzen.',
+  title: 'Occasions te koop in Zaandam',
+  description: 'Bekijk de actuele voorraad occasions van Mazel Automotives in Zaandam: auto\'s, Tesla\'s, motoren en meer. Eerlijk omschreven, duidelijke prijzen en garantie mogelijk.',
 };
 
 export default function VoorraadPagina() {

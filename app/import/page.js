@@ -3,8 +3,8 @@ import ImportForm from '@/components/ImportForm';
 import ContactCTA from '@/components/ContactCTA';
 
 export const metadata = {
-  title: 'Import op maat',
-  description: 'Laat je droomauto importeren door Mazel Automotives. Geef je wensen door en wij gaan voor je op zoek.',
+  title: 'Auto importeren op maat',
+  description: 'Laat je droomauto importeren door Mazel Automotives uit Zaandam. Wij zoeken, regelen transport, keuring en tenaamstelling op jouw naam: jij bent de eerste eigenaar in Nederland.',
 };
 
 const STAPPEN = [

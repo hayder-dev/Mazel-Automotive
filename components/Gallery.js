@@ -55,7 +55,7 @@ export default function Gallery({ fotos = [], titel }) {
         <div className="duimen">
           {fotos.map((f, i) => (
             <button type="button" key={f} className={`duim${i === actief ? ' actief' : ''}`} onClick={() => setActief(i)} aria-label={`Toon foto ${i + 1}`}>
-              <Foto src={f} alt="" loading="lazy" />
+              <Foto src={f} alt={`${titel}, foto ${i + 1}`} loading="lazy" />
             </button>
           ))}
         </div>

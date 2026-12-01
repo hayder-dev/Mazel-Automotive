@@ -24,6 +24,8 @@ export const site = {
   openingstijdenGoogle: ['Mo-Fr 09:00-17:00'],
 
   kvk: '99538733',
+  geo: { lat: 52.4276577, lng: 4.8104653 },
+  kaartUrl: 'https://www.google.com/maps/place/Zijtocht+1,+1507+CD+Zaandam',
 
   // Beoordelingen (werk deze af en toe bij)
   beoordelingen: [

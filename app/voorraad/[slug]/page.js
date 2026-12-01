@@ -23,10 +23,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const auto = teKoop.find((a) => a.slug === slug);
   if (!auto) return { title: 'Niet gevonden' };
+  const eerste = (auto.omschrijving || '').split('\n')[0].split(/(?<=\.)\s/)[0];
+  const jaar = auto.bouwjaar ? ` ${auto.bouwjaar}` : '';
   return {
-    title: titel(auto),
-    description: `${titel(auto)} · ${specs(auto)} · ${prijs(auto.prijs)}. Bekijk deze ${auto.soort || 'auto'} bij Mazel Automotives.`,
-    openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]] } : undefined,
+    title: `${titel(auto)}${jaar} te koop · ${prijs(auto.prijs)}`,
+    description: `${eerste} ${[specs(auto), prijs(auto.prijs)].filter(Boolean).join(' · ')}. Te koop bij Mazel Automotives in Zaandam.`.slice(0, 300),
+    openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]], type: 'product' } : undefined,
   };
 }
 
@@ -48,10 +50,16 @@ export default async function AutoPagina({ params }) {
     ['APK tot', auto.apk],
   ].filter(([, v]) => v);
 
-  const schema = {
-    '@context': 'https://schema.org',
+  const url = `${site.url}/voorraad/${auto.slug}/`;
+  const voertuig = {
     '@type': auto.soort === 'boot' || auto.soort === 'set' ? 'Product' : auto.soort === 'motor' ? 'Motorcycle' : 'Car',
-    name: titel(auto),
+    '@id': `${url}#voertuig`,
+    url,
+    name: `${titel(auto)}${auto.bouwjaar ? ` ${auto.bouwjaar}` : ''}`,
+    description: (auto.omschrijving || '').replace(/^## /gm, '').replace(/^- /gm, '').slice(0, 1000),
+    itemCondition: 'https://schema.org/UsedCondition',
+    ...(auto.kleur && { color: auto.kleur }),
+    ...(auto.transmissie && !auto.soort && { vehicleTransmission: auto.transmissie }),
     brand: { '@type': 'Brand', name: auto.merk },
     model: auto.model,
     ...(auto.bouwjaar && { vehicleModelDate: String(auto.bouwjaar) }),
@@ -59,8 +67,30 @@ export default async function AutoPagina({ params }) {
     ...(auto.brandstof && { fuelType: auto.brandstof }),
     ...(auto.fotos?.length && { image: auto.fotos.map((f) => `${site.url}${f}`) }),
     ...(auto.prijs != null && {
-      offers: { '@type': 'Offer', ...(auto.prijs ? { price: auto.prijs } : {}), priceCurrency: 'EUR', availability: auto.opBestelling ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
+      offers: {
+        '@type': 'Offer',
+        url,
+        price: auto.prijs,
+        priceCurrency: 'EUR',
+        itemCondition: 'https://schema.org/UsedCondition',
+        availability: auto.opBestelling ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+        seller: { '@id': `${site.url}/#bedrijf` },
+      },
     }),
+  };
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      voertuig,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Voorraad', item: `${site.url}/voorraad/` },
+          { '@type': 'ListItem', position: 3, name: voertuig.name, item: url },
+        ],
+      },
+    ],
   };
 
   return (

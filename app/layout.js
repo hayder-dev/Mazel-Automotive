@@ -18,11 +18,11 @@ const logo = Jost({ subsets: ['latin'], weight: ['300', '500'], variable: '--fon
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Mazel Automotives | Voorraad, import en inruil',
+    default: 'Mazel Automotives | Occasions, import en inruil in Zaandam',
     template: '%s | Mazel Automotives',
   },
   description:
-    'Mazel Automotives: goede occasions met een eerlijk verhaal en een duidelijke prijs. Import op maat en snel je auto inruilen. Bel of app 06 84 49 13 76.',
+    'Mazel Automotives in Zaandam: goede occasions met een eerlijk verhaal en een duidelijke prijs, import op maat, inruil en garantiepakketten. Bel of app 06 84 49 13 76.',
   openGraph: {
     type: 'website',
     locale: 'nl_NL',

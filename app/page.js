@@ -8,6 +8,8 @@ import Waarom from '@/components/Waarom';
 import Verkocht from '@/components/Verkocht';
 import InruilSnel from '@/components/InruilSnel';
 import ContactCTA from '@/components/ContactCTA';
+import Vragen from '@/components/Vragen';
+import { algemeneVragen } from '@/data/vragen';
 import Stripes from '@/components/Stripes';
 import { IconArrow } from '@/components/icons';
 import { teKoop, verkocht } from '@/data/autos';
@@ -46,7 +48,18 @@ export default function Home() {
       <Waarom />
       {verkocht.length > 0 && <Verkocht autos={verkocht} />}
       <InruilSnel />
+      <Vragen vragen={algemeneVragen} titel="Goed om" rood="te weten." />
       <ContactCTA />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: algemeneVragen.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+          }),
+        }}
+      />
     </>
   );
 }
