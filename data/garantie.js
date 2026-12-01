@@ -20,7 +20,11 @@ export const pakketten = [
     maanden: 6,
     prijs: 745,
     kort: 'Een half jaar zekerheid en jij kiest waar je auto extra van opknapt.',
-    punten: ['6 maanden garantie op motor en versnellingsbak', 'Opfrisbeurt: binnen en buiten netjes schoongemaakt'],
+    punten: [
+      '6 maanden garantie op motor en versnellingsbak',
+      'Opfrisbeurt: binnen en buiten netjes schoongemaakt',
+      'Afgeleverd met een volle tank of volle accu',
+    ],
     keuze: {
       titel: 'Kies je pakket',
       opties: [
@@ -93,7 +97,7 @@ export const vergelijking = [
   ['Opfrisbeurt binnen en buiten', true, true, true],
   ['3-staps polijsten of dieptereiniging interieur', false, 'Keuze uit één', 'Allebei'],
   ['Volledige detailing', false, false, true],
-  ['Brandstof of accu bij aflevering', 'Halve tank of accu', false, 'Volle tank of accu'],
+  ['Brandstof of accu bij aflevering', 'Halve tank of accu', 'Volle tank of accu', 'Volle tank of accu'],
 ];
 
 export const dekking = {
@@ -120,7 +124,7 @@ export const vragen = [
   ['Wanneer kies ik een garantiepakket?', 'Je kiest het pakket bij de aankoop van je auto. Het gaat in op de dag dat je de auto ophaalt of dat wij hem afleveren.'],
   ['Bij welke auto\u2019s kan ik een pakket kiezen?', `Garantiepakketten zijn beschikbaar bij auto\u2019s vanaf € ${garantieVanaf.toLocaleString('nl-NL')}. Ook voor motoren kun je een pakket kiezen.`],
   ['Wat kost een garantiepakket?', 'Brons kost € 495, Zilver € 745 en Goud € 1.145. Dat bedrag betaal je eenmalig bij aankoop, bovenop de prijs van de auto.'],
-  ['Wat is het verschil tussen de pakketten?', 'De pakketten verschillen in de duur van de garantie (3, 6 of 12 maanden) en in de behandeling van de auto: van een opfrisbeurt bij Brons tot volledige detailing en een volle tank of accu bij Goud.'],
+  ['Wat is het verschil tussen de pakketten?', 'De pakketten verschillen in de duur van de garantie (3, 6 of 12 maanden) en in de behandeling van de auto: van een opfrisbeurt bij Brons tot volledige detailing bij Goud. Bij Zilver en Goud krijg je de auto met een volle tank of volle accu mee.'],
   ['Geldt de garantie ook voor elektrische auto\u2019s?', 'Ja. Bij een elektrische auto geldt de garantie voor de elektromotor en de aandrijving in plaats van motor en versnellingsbak.'],
   ['Wat moet ik doen om mijn garantie te behouden?', 'Laat de auto onderhouden volgens de voorschriften van de fabrikant en bewaar de facturen. Neem bij een probleem eerst contact met ons op voordat je een reparatie laat uitvoeren.'],
   ['Heb ik zonder pakket ook rechten?', 'Ja. Als particuliere koper heb je altijd je wettelijke rechten: de auto moet doen wat je er redelijkerwijs van mag verwachten. Een garantiepakket komt daar bovenop.'],
