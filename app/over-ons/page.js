@@ -10,7 +10,7 @@ import { IconArrow } from '@/components/icons';
 export const metadata = {
   title: 'Over ons',
   description:
-    'Mazel Automotives in Zaandam is opgericht door Hayder: opgeleid als ICT’er in applicatieontwikkeling, cybersecurity en cloud engineering, met een levenslange passie voor auto’s.',
+    'Mazel Automotives in Zaandam is opgericht door meneer Mazel: opgeleid als ICT’er in applicatieontwikkeling, cybersecurity en cloud engineering, met een levenslange passie voor auto’s.',
 };
 
 const WAARDEN = [
@@ -29,7 +29,8 @@ export default function OverOnsPagina() {
     about: { '@id': `${site.url}/#bedrijf` },
     mainEntity: {
       '@type': 'Person',
-      name: 'Hayder',
+      name: 'Mazel',
+      honorificPrefix: 'Dhr.',
       jobTitle: 'Oprichter en eigenaar',
       worksFor: { '@id': `${site.url}/#bedrijf` },
       knowsAbout: ['ICT', 'applicatieontwikkeling', 'cybersecurity', 'cloud engineering', 'auto’s', 'auto-import'],
@@ -42,7 +43,7 @@ export default function OverOnsPagina() {
         eyebrow="Over ons"
         titel="Over Mazel Automotives"
         rood="met passie gebouwd."
-        intro="Mazel Automotives is opgericht door Hayder: een ICT’er met een passie voor auto’s die hij al zijn hele leven heeft."
+        intro="Mazel Automotives is opgericht door meneer Mazel: een ICT’er met een passie voor auto’s die hij al zijn hele leven heeft."
       />
 
       <section className="met-blokken wrap over-verhaal" aria-labelledby="verhaal-kop">
@@ -59,7 +60,7 @@ export default function OverOnsPagina() {
               <span className="rood">naar carrosserie.</span>
             </h2>
             <p>
-              Hayder is opgeleid als ICT’er. Hij begon in de applicatieontwikkeling en specialiseerde zich daarna in cybersecurity
+              Meneer Mazel is opgeleid als ICT’er. Hij begon in de applicatieontwikkeling en specialiseerde zich daarna in cybersecurity
               en cloud engineering. Een wereld van systemen, details en precisie.
             </p>
             <p>
@@ -75,7 +76,7 @@ export default function OverOnsPagina() {
             <dl>
               <div>
                 <dt>Oprichter</dt>
-                <dd>Hayder</dd>
+                <dd>Meneer Mazel</dd>
               </div>
               <div>
                 <dt>Achtergrond</dt>
