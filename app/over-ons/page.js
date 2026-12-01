@@ -10,14 +10,14 @@ import { IconArrow } from '@/components/icons';
 export const metadata = {
   title: 'Over ons',
   description:
-    'Mazel Automotives in Zaandam is opgericht door meneer Mazel: opgeleid als ICT’er in applicatieontwikkeling, cybersecurity en cloud engineering, met een levenslange passie voor auto’s.',
+    'Mazel Automotives in Zaandam is een familiebedrijf, opgezet door drie broers met een passie voor auto’s. Vandaar ook de s in Automotives.',
 };
 
 const WAARDEN = [
-  ['Nauwkeurig', 'Een ICT’er werkt gestructureerd en kijkt naar de details. Zo kopen we auto’s ook in: zorgvuldig, en pas als het klopt.'],
   ['Eerlijk en helder', 'Een duidelijke prijs, een eerlijke omschrijving en duidelijke foto’s. Je weet precies wat je koopt, ook de minpunten.'],
+  ['Zorgvuldig', 'We kopen niet zomaar in. Elke auto bekijken we eerst goed, pas als het klopt komt hij in onze voorraad.'],
   ['Snel en attent', 'We reageren vlot, denken met je mee en komen onze afspraken na. Dat is ook wat klanten het vaakst over ons zeggen.'],
-  ['Digitaal gemak', 'Kenteken invullen, foto’s appen, online een bod aanvragen: we maken het je zo makkelijk mogelijk, zonder gedoe.'],
+  ['Makkelijk geregeld', 'Inruil, import, tenaamstelling en aflevering aan huis: we regelen het voor je, zonder gedoe.'],
 ];
 
 export default function OverOnsPagina() {
@@ -27,14 +27,7 @@ export default function OverOnsPagina() {
     url: `${site.url}/over-ons/`,
     name: `Over ${site.naam}`,
     about: { '@id': `${site.url}/#bedrijf` },
-    mainEntity: {
-      '@type': 'Person',
-      name: 'Mazel',
-      honorificPrefix: 'Dhr.',
-      jobTitle: 'Oprichter en eigenaar',
-      worksFor: { '@id': `${site.url}/#bedrijf` },
-      knowsAbout: ['ICT', 'applicatieontwikkeling', 'cybersecurity', 'cloud engineering', 'auto’s', 'auto-import'],
-    },
+    description: 'Familiebedrijf opgezet door drie broers met een passie voor auto’s.',
   };
 
   return (
@@ -42,8 +35,8 @@ export default function OverOnsPagina() {
       <PaginaKop
         eyebrow="Over ons"
         titel="Over Mazel Automotives"
-        rood="met passie gebouwd."
-        intro="Mazel Automotives is opgericht door meneer Mazel: een ICT’er met een passie voor auto’s die hij al zijn hele leven heeft."
+        rood="drie broers, één passie."
+        intro="Mazel Automotives is een familiebedrijf, opgezet door drie broers met een gedeelde passie voor auto’s. Vandaar ook de s in Automotives."
       />
 
       <section className="met-blokken wrap over-verhaal" aria-labelledby="verhaal-kop">
@@ -55,32 +48,32 @@ export default function OverOnsPagina() {
               Het verhaal
             </p>
             <h2 id="verhaal-kop" className="kop h2">
-              Van code
+              Ondernemen
               <br />
-              <span className="rood">naar carrosserie.</span>
+              <span className="rood">zit in de familie.</span>
             </h2>
             <p>
-              Meneer Mazel is opgeleid als ICT’er. Hij begon in de applicatieontwikkeling en specialiseerde zich daarna in cybersecurity
-              en cloud engineering. Een wereld van systemen, details en precisie.
+              Samen ondernemen deden de broers al eerder: hun eerste stappen zetten ze met H.A.H. Platinum Travel B.V. Daarna
+              kozen ze voor waar hun hart altijd al lag: auto’s.
             </p>
             <p>
-              Maar auto’s waren er altijd. Van jongs af aan had hij er een passie voor: de techniek, het design en het gevoel van
-              een goede auto. Met Mazel Automotives brengt hij die twee werelden samen.
+              Met Mazel Automotives brengen ze hun ervaring als ondernemers en hun liefde voor auto’s samen. Auto’s zien en
+              beoordelen, de juiste auto inkopen en die bij de juiste klant brengen: dat is waar ze elke dag mee bezig zijn.
             </p>
             <p>
-              Wat hij het mooiste vindt? Auto’s zien en beoordelen, de juiste auto inkopen en die bij de juiste klant brengen. En
-              vooral: een klant die tevreden wegrijdt.
+              Als familiebedrijf zijn we kort op de bal en persoonlijk. Je hebt direct contact met de eigenaren, en we vinden pas
+              dat het goed is als jij tevreden wegrijdt.
             </p>
           </div>
           <aside className="over-feiten glas" data-reveal style={{ '--d': '0.1s' }}>
             <dl>
               <div>
-                <dt>Oprichter</dt>
-                <dd>Meneer Mazel</dd>
+                <dt>Opgezet door</dt>
+                <dd>Drie broers</dd>
               </div>
               <div>
-                <dt>Achtergrond</dt>
-                <dd>ICT: applicatieontwikkeling, cybersecurity en cloud engineering</dd>
+                <dt>Bedrijf</dt>
+                <dd>{site.bedrijf}</dd>
               </div>
               <div>
                 <dt>Op Marktplaats</dt>
@@ -113,9 +106,9 @@ export default function OverOnsPagina() {
               Zo werken wij
             </p>
             <h2 id="waarden-kop" className="kop h2">
-              Een ICT’er
+              Waar je
               <br />
-              <span className="rood">in de autohandel.</span>
+              <span className="rood">op kunt rekenen.</span>
             </h2>
           </div>
         </div>
