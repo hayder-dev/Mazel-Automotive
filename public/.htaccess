@@ -1,3 +1,7 @@
+# Tekstbestanden (llms.txt, robots.txt, sitemap.xml) als UTF-8 serveren
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .txt .xml .html .css .js
+
 # Mazel Automotives — instellingen voor de webserver van Cloud86
 ErrorDocument 404 /404.html
 Options -Indexes
