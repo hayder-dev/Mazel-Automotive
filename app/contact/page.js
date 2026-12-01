@@ -3,6 +3,7 @@ import ContactForm from '@/components/ContactForm';
 import Scramble from '@/components/Scramble';
 import { IconChat, IconMail, IconPhone } from '@/components/icons';
 import { site, whatsappLink, routeLink } from '@/data/site';
+import Blokken from '@/components/Blokken';
 
 export const metadata = {
   title: 'Contact en route',
@@ -14,7 +15,8 @@ export default function ContactPagina() {
   return (
     <>
       <PaginaKop eyebrow="Contact" titel="Direct contact," rood="zoals het hoort." intro="Bel, app of mail ons. Of laat hieronder een bericht achter, dan reageren we zo snel mogelijk." />
-      <section className="wrap formulier-sectie">
+      <section className="met-blokken wrap formulier-sectie">
+        <Blokken className="zacht spiegel" />
         <div className="contact-info" data-reveal>
           <Scramble as="a" href={site.telefoonLink} tekst={site.telefoon} className="kop contact-nummer" />
           <div className="contact-tegels">

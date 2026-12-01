@@ -1,6 +1,7 @@
 import PaginaKop from '@/components/PaginaKop';
 import ImportForm from '@/components/ImportForm';
 import ContactCTA from '@/components/ContactCTA';
+import Blokken from '@/components/Blokken';
 
 export const metadata = {
   title: 'Auto importeren op maat',
@@ -23,7 +24,8 @@ export default function ImportPagina() {
         rood="zonder omwegen."
         intro="Staat jouw auto niet in onze voorraad? Vertel ons wat je zoekt, dan gaan wij voor je op zoek. De meeste auto’s die wij importeren zijn jong gebruikt, komen meestal van de eerste eigenaar en zijn volledig dealeronderhouden."
       />
-      <section className="wrap formulier-sectie">
+      <section className="met-blokken wrap formulier-sectie">
+        <Blokken className="zacht spiegel" />
         <div className="formulier-uitleg" data-reveal>
           <ol className="uitleg-stappen">
             {STAPPEN.map(([t, p], i) => (

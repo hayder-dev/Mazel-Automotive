@@ -1,9 +1,11 @@
 import Stripes from './Stripes';
+import Blokken from './Blokken';
 
 // Veelgestelde vragen als uitklapbare blokken (werkt zonder JavaScript).
 export default function Vragen({ vragen, titel = 'Veelgestelde', rood = 'vragen.', id = 'vragen-kop' }) {
   return (
-    <section className="wrap vragen-sectie" aria-labelledby={id}>
+    <section className="met-blokken wrap vragen-sectie" aria-labelledby={id}>
+      <Blokken className="zacht" />
       <div className="sectie-kop" data-reveal>
         <div>
           <p className="eyebrow">

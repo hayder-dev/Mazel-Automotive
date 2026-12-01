@@ -5,6 +5,7 @@ import { pakketten, garantieVanaf } from '@/data/garantie';
 import { whatsappLink } from '@/data/site';
 import { prijs as fmtPrijs } from '@/lib/format';
 import { IconArrow, IconChat } from './icons';
+import Blokken from './Blokken';
 
 // Brons, zilver en goud: metalen kaarten met een lichtvlek die de muis volgt.
 // auto (optioneel): dan noemt het appje ook de auto.
@@ -17,7 +18,8 @@ export default function Garantiepakketten({ auto, kop = true, compact = false })
   };
   const autoNaam = auto ? `${auto.merk} ${auto.model}${auto.bouwjaar ? ` (${auto.bouwjaar})` : ''}` : '';
   return (
-    <section className={`pakketten-sectie${compact ? ' compact' : ' wrap'}`} aria-labelledby={kop ? 'pakketten-kop' : undefined}>
+    <section className={`pakketten-sectie${compact ? ' compact' : ' met-blokken wrap'}`} aria-labelledby={kop ? 'pakketten-kop' : undefined}>
+      {!compact && <Blokken className="zacht" />}
       {kop && (
         <div className="sectie-kop" data-reveal>
           <div>

@@ -16,8 +16,9 @@ export default function Blokken({ className = '' }) {
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const kinderen = [...ref.current.children];
-    let tx = 0, ty = 0, x = 0, y = 0, raf;
+    const el = ref.current;
+    const kinderen = [...el.children];
+    let tx = 0, ty = 0, x = 0, y = 0, raf, zichtbaar = false;
     const beweeg = (e) => {
       tx = (e.clientX / window.innerWidth - 0.5) * 2;
       ty = (e.clientY / window.innerHeight - 0.5) * 2;
@@ -29,11 +30,18 @@ export default function Blokken({ className = '' }) {
         const d = BLOKKEN[i].diepte;
         k.style.translate = `${(x * d).toFixed(1)}px ${(y * d * 0.8).toFixed(1)}px`;
       });
-      raf = requestAnimationFrame(lus);
+      raf = zichtbaar ? requestAnimationFrame(lus) : null;
     };
+    // Alleen bewegen als de blokken in beeld zijn: scheelt rekenwerk met veel secties.
+    const io = new IntersectionObserver(([e]) => {
+      const was = zichtbaar;
+      zichtbaar = e.isIntersecting;
+      if (zichtbaar && !was) raf = requestAnimationFrame(lus);
+    });
+    io.observe(el);
     window.addEventListener('mousemove', beweeg, { passive: true });
-    lus();
     return () => {
+      io.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', beweeg);
     };

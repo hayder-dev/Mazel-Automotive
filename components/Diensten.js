@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import Stripes from './Stripes';
 import { IconArrow } from './icons';
+import Blokken from './Blokken';
 
 const DIENSTEN = [
   { href: '/voorraad/', nr: '01', titel: 'Voorraad', tekst: 'Direct leverbare occasions, eerlijk omschreven en scherp geprijsd.', knop: 'Bekijk voorraad' },
@@ -18,7 +19,8 @@ export default function Diensten() {
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
   return (
-    <section className="diensten wrap" aria-labelledby="diensten-kop">
+    <section className="met-blokken diensten wrap" aria-labelledby="diensten-kop">
+      <Blokken className="zacht spiegel" />
       <div className="sectie-kop" data-reveal>
         <div>
           <p className="eyebrow">

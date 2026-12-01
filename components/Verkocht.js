@@ -4,6 +4,7 @@ import Stripes from './Stripes';
 import Foto from './Foto';
 import { IconLeft, IconRight } from './icons';
 import { kmVan } from '@/lib/format';
+import Blokken from './Blokken';
 
 // Horizontale strook: slepen met de muis, swipen op mobiel.
 export default function Verkocht({ autos }) {
@@ -71,7 +72,8 @@ export default function Verkocht({ autos }) {
   const schuif = (r) => track.current.scrollBy({ left: r * track.current.clientWidth * 0.7, behavior: 'smooth' });
 
   return (
-    <section id="verkocht" className="verkocht" aria-labelledby="verkocht-kop">
+    <section id="verkocht" className="met-blokken verkocht" aria-labelledby="verkocht-kop">
+      <Blokken className="zacht spiegel" />
       <div className="wrap sectie-kop" data-reveal>
         <div>
           <p className="eyebrow">

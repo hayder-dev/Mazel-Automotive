@@ -5,6 +5,7 @@ import Stripes from '@/components/Stripes';
 import Vragen from '@/components/Vragen';
 import { extraDiensten, behandelingen, vergelijking, dekking, werkwijze, vragen, pakketten } from '@/data/garantie';
 import { site } from '@/data/site';
+import Blokken from '@/components/Blokken';
 
 export const metadata = {
   title: 'Garantiepakketten Brons, Zilver en Goud',
@@ -60,7 +61,8 @@ export default function GarantiePagina() {
       />
       <Garantiepakketten kop={false} />
 
-      <section className="wrap garantie-sectie" aria-labelledby="vergelijk-kop">
+      <section className="met-blokken wrap garantie-sectie" aria-labelledby="vergelijk-kop">
+        <Blokken className="zacht spiegel" />
         <SectieKop eyebrow="Vergelijken" titel="Wat zit er" rood="in welk pakket?" id="vergelijk-kop" />
         <div className="tabel-wrap" data-reveal>
           <table className="tabel vergelijk">
@@ -96,7 +98,8 @@ export default function GarantiePagina() {
         </div>
       </section>
 
-      <section className="wrap garantie-sectie" aria-labelledby="behandeling-kop">
+      <section className="met-blokken wrap garantie-sectie" aria-labelledby="behandeling-kop">
+        <Blokken className="zacht" />
         <SectieKop eyebrow="Behandelingen" titel="Zo maken wij" rood="je auto klaar." id="behandeling-kop" />
         <div className="behandelingen">
           {behandelingen.map((b, i) => (
@@ -109,7 +112,8 @@ export default function GarantiePagina() {
         </div>
       </section>
 
-      <section className="wrap garantie-sectie" aria-labelledby="dekking-kop">
+      <section className="met-blokken wrap garantie-sectie" aria-labelledby="dekking-kop">
+        <Blokken className="zacht spiegel" />
         <SectieKop eyebrow="Dekking" titel="Waar geldt" rood="de garantie voor?" id="dekking-kop" />
         <div className="dekking" data-reveal>
           <div className="dekking-kol glas">
@@ -142,7 +146,8 @@ export default function GarantiePagina() {
         </ol>
       </section>
 
-      <section className="wrap extra-diensten" aria-labelledby="extra-kop">
+      <section className="met-blokken wrap extra-diensten" aria-labelledby="extra-kop">
+        <Blokken className="zacht" />
         <SectieKop eyebrow="Service" titel="Wij regelen" rood="de rest." id="extra-kop" />
         <ol className="uitleg-stappen extra-lijst">
           {extraDiensten.map((d, i) => (

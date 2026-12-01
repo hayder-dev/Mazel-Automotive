@@ -3,11 +3,13 @@ import Logo from './Logo';
 import BigWord from './BigWord';
 import { site, whatsappLink, routeLink } from '@/data/site';
 import CookieLink from './CookieLink';
+import Blokken from './Blokken';
 
 export default function Footer() {
   const { adres, openingstijden, kvk } = site;
   return (
-    <footer className="footer">
+    <footer className="met-blokken footer">
+      <Blokken className="zacht" />
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-kol">

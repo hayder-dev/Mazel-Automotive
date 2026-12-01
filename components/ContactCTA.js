@@ -3,10 +3,12 @@ import Magneet from './Magneet';
 import Scramble from './Scramble';
 import { IconChat, IconMail } from './icons';
 import { site, whatsappLink } from '@/data/site';
+import Blokken from './Blokken';
 
 export default function ContactCTA() {
   return (
-    <section id="contact" className="cta wrap" aria-labelledby="cta-kop">
+    <section id="contact" className="met-blokken cta wrap" aria-labelledby="cta-kop">
+      <Blokken className="zacht" />
       <div className="cta-gloed" aria-hidden="true" />
       <p className="eyebrow" data-reveal>
         <Stripes className="eyebrow-stripes" />

@@ -1231,6 +1231,35 @@ img.slide-foto {
   background: linear-gradient(180deg, rgba(255, 0, 0, 0.1), transparent);
   animation-delay: 1.5s;
 }
+/* Blokken als achtergrond in elke sectie, over de volle breedte van het scherm */
+.met-blokken {
+  position: relative;
+  isolation: isolate;
+}
+.met-blokken > .blokken {
+  z-index: -1;
+  overflow-x: clip;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  width: auto;
+}
+.footer.met-blokken > .blokken,
+.inruil-snel.met-blokken > .blokken,
+.verkocht.met-blokken > .blokken {
+  left: 0;
+  right: 0;
+}
+.blokken.spiegel {
+  scale: -1 1;
+}
+
+@media (max-width: 960px) {
+  .met-blokken > .blokken .blok-b,
+  .met-blokken > .blokken .blok-e {
+    display: none;
+  }
+}
+
 .blokken.zacht .blok {
   opacity: 0.6;
 }

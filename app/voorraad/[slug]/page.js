@@ -10,6 +10,7 @@ import { IconArrow, IconChat, IconPhone } from '@/components/icons';
 import { teKoop } from '@/data/autos';
 import { site, whatsappLink } from '@/data/site';
 import { kmVan, prijs, specs, titel } from '@/lib/format';
+import Blokken from '@/components/Blokken';
 
 export const dynamicParams = false;
 
@@ -116,7 +117,8 @@ export default async function AutoPagina({ params }) {
         )}
       </section>
 
-      <section className="detail wrap">
+      <section className="met-blokken detail wrap">
+        <Blokken className="zacht spiegel" />
         <div className="detail-links hero-in" style={{ '--d': '0.25s' }}>
           <Gallery fotos={auto.fotos} titel={titel(auto)} />
           {auto.omschrijving && (
@@ -188,7 +190,8 @@ export default async function AutoPagina({ params }) {
       </section>
 
       {anderen.length > 0 && (
-        <section className="wrap meer" aria-labelledby="meer-kop">
+        <section className="met-blokken wrap meer" aria-labelledby="meer-kop">
+          <Blokken className="zacht" />
           <div className="sectie-kop" data-reveal>
             <h2 id="meer-kop" className="kop h2">
               Meer uit de voorraad

@@ -6,6 +6,7 @@ import Magneet from './Magneet';
 import { IconArrow } from './icons';
 import { formatKenteken, kaal } from '@/lib/kenteken';
 import { whatsappLink } from '@/data/site';
+import Blokken from './Blokken';
 
 // Rode inruil-sectie op de homepagina: kenteken invullen → door naar het inruilformulier.
 export default function InruilSnel() {
@@ -17,7 +18,8 @@ export default function InruilSnel() {
     router.push(k ? `/inruilen/?kenteken=${k}` : '/inruilen/');
   };
   return (
-    <section id="inkoop" className="inruil-snel" aria-labelledby="inruil-kop">
+    <section id="inkoop" className="met-blokken inruil-snel" aria-labelledby="inruil-kop">
+      <Blokken className="zacht spiegel" />
       <Stripes kleur="#0B0B0C" className="inruil-bg" />
       <div className="wrap inruil-in">
         <div className="inruil-tekst" data-reveal>

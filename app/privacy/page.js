@@ -1,6 +1,7 @@
 import PaginaKop from '@/components/PaginaKop';
 import CookieLink from '@/components/CookieLink';
 import { site } from '@/data/site';
+import Blokken from '@/components/Blokken';
 
 export const metadata = {
   title: 'Privacy- en cookieverklaring',
@@ -14,7 +15,8 @@ export default function PrivacyPagina() {
   return (
     <>
       <PaginaKop eyebrow="Privacy" titel="Privacy en cookies" rood="helder geregeld." intro="Wij gaan zorgvuldig om met je gegevens. Hieronder lees je welke gegevens we verwerken, waarom, en welke cookies deze website gebruikt." />
-      <section className="wrap tekstpagina">
+      <section className="met-blokken wrap tekstpagina">
+        <Blokken className="zacht spiegel" />
         <p className="tekst-datum">Laatst bijgewerkt: {BIJGEWERKT}</p>
 
         <h2 className="kop">1. Wie zijn wij</h2>

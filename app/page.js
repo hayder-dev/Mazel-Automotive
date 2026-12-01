@@ -13,6 +13,7 @@ import { algemeneVragen } from '@/data/vragen';
 import Stripes from '@/components/Stripes';
 import { IconArrow } from '@/components/icons';
 import { teKoop, verkocht } from '@/data/autos';
+import Blokken from '@/components/Blokken';
 
 export default function Home() {
   return (
@@ -20,7 +21,8 @@ export default function Home() {
       <Hero slides={teKoop.filter((a) => a.soort !== 'set')} />
       <Kruis items={['Voorraad', 'Import op maat', 'Inruil', 'Eerlijke prijzen', 'Mazel Automotives']} />
 
-      <section id="aanbod" className="aanbod wrap" aria-labelledby="aanbod-kop">
+      <section id="aanbod" className="met-blokken aanbod wrap" aria-labelledby="aanbod-kop">
+        <Blokken className="zacht spiegel" />
         <div className="schaduwwoord" aria-hidden="true">
           Voorraad
         </div>

@@ -2,6 +2,7 @@ import PaginaKop from '@/components/PaginaKop';
 import InruilForm from '@/components/InruilForm';
 import ContactCTA from '@/components/ContactCTA';
 import { whatsappLink } from '@/data/site';
+import Blokken from '@/components/Blokken';
 
 export const metadata = {
   title: 'Auto inruilen of verkopen in Zaandam',
@@ -23,7 +24,8 @@ export default function InruilPagina() {
         rood="zonder gedoe."
         intro="Vul in drie korte stappen je gegevens in. Wij beoordelen je auto en doen je een vrijblijvend bod op basis van de handelswaarde."
       />
-      <section className="wrap formulier-sectie">
+      <section className="met-blokken wrap formulier-sectie">
+        <Blokken className="zacht spiegel" />
         <div className="formulier-uitleg" data-reveal>
           <ol className="uitleg-stappen">
             {STAPPEN.map(([t, p], i) => (
