@@ -3467,6 +3467,237 @@ select.veld {
   }
 }
 
+/* ── Reviews ────────────────────────────────────────────── */
+
+.reviews {
+  padding-bottom: 120px;
+}
+.reviews-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.reviews-scores {
+  display: grid;
+  gap: 18px;
+}
+.review-score {
+  display: grid;
+  gap: 4px;
+  padding: 26px 28px;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.3s, translate 0.4s var(--zacht);
+}
+.review-score:hover {
+  border-color: rgba(227, 6, 19, 0.5);
+  translate: 0 -4px;
+}
+.review-bron {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grijs);
+}
+.review-cijfer {
+  font-size: 72px;
+  line-height: 0.9;
+}
+.review-sterren {
+  display: flex;
+  gap: 4px;
+  font-size: 22px;
+}
+.ster {
+  background: linear-gradient(90deg, #f5b301 var(--vul), rgba(255, 255, 255, 0.16) var(--vul));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.review-aantal {
+  margin-top: 6px;
+  color: var(--grijs);
+  font-size: 14px;
+}
+.reviews-woorden {
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.reviews-intro {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.6;
+  color: #e6e6ea;
+}
+.steekwoorden {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.steekwoorden li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--lijn2);
+  border-radius: 999px;
+  font-size: 15px;
+  color: #d6d6da;
+  background: rgba(255, 255, 255, 0.03);
+}
+.steekwoorden li.top {
+  border-color: rgba(227, 6, 19, 0.55);
+  color: #fff;
+  background: rgba(227, 6, 19, 0.12);
+  font-weight: 600;
+}
+.steekwoorden b {
+  font-family: var(--kopfont);
+  font-size: 16px;
+  color: var(--rood-licht);
+}
+.reviews-bron {
+  margin: auto 0 0;
+  color: var(--grijs2);
+  font-size: 13px;
+}
+
+/* ── Afspraak plannen ───────────────────────────────────── */
+
+.detail-rechts:has(.afspraak-form) {
+  position: static;
+}
+.afspraak-open svg {
+  flex: none;
+}
+.afspraak-form {
+  display: grid;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--lijn);
+  animation: cookieIn 0.5s var(--zacht) both;
+}
+.afspraak-form .raster {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.afspraak-form .raster .vol {
+  grid-column: 1 / -1;
+}
+.afspraak-kop {
+  margin: 0;
+  font-size: 26px;
+}
+.afspraak-noot {
+  margin: 0;
+  color: var(--grijs);
+  font-size: 13.5px;
+}
+
+/* ── Over ons ───────────────────────────────────────────── */
+
+.over-verhaal,
+.over-waarden {
+  padding-bottom: 110px;
+}
+.over-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.over-tekst p:not(.eyebrow) {
+  color: #c9c9ce;
+  font-size: 18px;
+  line-height: 1.75;
+  margin: 0 0 18px;
+}
+.over-tekst h2 {
+  margin-bottom: 26px;
+}
+.over-feiten {
+  padding: 28px;
+  position: sticky;
+  top: calc(var(--header) + 24px);
+}
+.over-feiten dl {
+  margin: 0 0 22px;
+  display: grid;
+  gap: 16px;
+}
+.over-feiten dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--grijs);
+}
+.over-feiten dd {
+  margin: 4px 0 0;
+  color: #fff;
+}
+.waarden {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.waarde {
+  padding: 28px 24px;
+}
+.waarde-nr {
+  font-family: var(--kopfont);
+  font-weight: 800;
+  font-size: 46px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(227, 6, 19, 0.8);
+}
+.waarde h3 {
+  font-size: 28px;
+  margin: 8px 0 10px;
+}
+.waarde p {
+  margin: 0;
+  color: var(--grijs);
+  line-height: 1.6;
+}
+@media (max-width: 1100px) {
+  .waarden {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .reviews-raster,
+  .over-raster {
+    grid-template-columns: 1fr;
+  }
+  .reviews-scores {
+    grid-template-columns: 1fr 1fr;
+  }
+  .over-feiten {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .waarden,
+  .afspraak-form .raster {
+    grid-template-columns: 1fr;
+  }
+  .review-cijfer {
+    font-size: 54px;
+  }
+  .reviews-woorden {
+    padding: 24px 20px;
+  }
+}
+
 /* ── Prestaties op telefoon en tablet ───────────────────────
    Wazig glas (backdrop-filter) boven bewegende achtergronden laat telefoons
    haperen bij het scrollen. Op touchschermen gebruiken we daarom een

@@ -45,6 +45,21 @@ $formulieren = [
         ],
         'verplicht' => ['merk', 'naam', 'telefoon'],
     ],
+    'afspraak' => [
+        'onderwerp' => 'Afspraakverzoek',
+        'terug'     => '/voorraad/',
+        'velden'    => [
+            'soort'     => 'Soort afspraak',
+            'auto'      => 'Auto',
+            'datum'     => 'Voorkeursdatum',
+            'tijd'      => 'Voorkeurstijd',
+            'naam'      => 'Naam',
+            'telefoon'  => 'Telefoon',
+            'email'     => 'E-mail',
+            'opmerking' => 'Opmerking',
+        ],
+        'verplicht' => ['naam', 'telefoon', 'datum'],
+    ],
     'contact' => [
         'onderwerp' => 'Contactbericht',
         'terug'     => '/contact/',
@@ -137,6 +152,10 @@ if (!isset($formulieren[$type])) {
     ga_naar('/');
 }
 $form = $formulieren[$type];
+// Na een fout terug naar de pagina van de auto (alleen een geldig voorraadpad).
+if (isset($_POST['pagina']) && preg_match('~^/voorraad/[a-z0-9-]+/$~', (string) $_POST['pagina'])) {
+    $form['terug'] = $_POST['pagina'];
+}
 
 // Spam: het verborgen veld "website" moet leeg zijn (bots vullen het in), en het tijdslot moet kloppen.
 // We sturen bots naar de bedankpagina zodat ze niet merken dat ze zijn tegengehouden.
@@ -181,6 +200,8 @@ if ($type === 'inruil') {
     $titel .= ': ' . strtoupper($gegevens['kenteken']);
 } elseif ($type === 'import') {
     $titel .= ': ' . $gegevens['merk'] . ' ' . $gegevens['model'];
+} elseif ($type === 'afspraak') {
+    $titel = ($gegevens['soort'] !== '' ? $gegevens['soort'] : 'Afspraak') . ': ' . $gegevens['auto'] . ' – ' . $gegevens['naam'] . ' (' . $gegevens['datum'] . ')';
 } else {
     $titel .= ' van ' . $gegevens['naam'];
 }

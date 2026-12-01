@@ -22,6 +22,7 @@ export default function Footer() {
             <Link href="/import/">Import</Link>
             <Link href="/inruilen/">Inruilen</Link>
             <Link href="/garantie/">Garantie</Link>
+            <Link href="/over-ons/">Over ons</Link>
             <Link href="/contact/">Contact</Link>
           </div>
           <div className="footer-kol">

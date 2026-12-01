@@ -9,6 +9,7 @@ import Verkocht from '@/components/Verkocht';
 import InruilSnel from '@/components/InruilSnel';
 import ContactCTA from '@/components/ContactCTA';
 import Vragen from '@/components/Vragen';
+import Reviews from '@/components/Reviews';
 import { algemeneVragen } from '@/data/vragen';
 import Stripes from '@/components/Stripes';
 import { IconArrow } from '@/components/icons';
@@ -48,6 +49,7 @@ export default function Home() {
       <Diensten />
       <Garantiepakketten />
       <Waarom />
+      <Reviews />
       {verkocht.length > 0 && <Verkocht autos={verkocht} />}
       <InruilSnel />
       <Vragen vragen={algemeneVragen} titel="Goed om" rood="te weten." />

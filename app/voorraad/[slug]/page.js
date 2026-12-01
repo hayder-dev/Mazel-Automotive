@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Garantiepakketten from '@/components/Garantiepakketten';
+import AfspraakForm from '@/components/AfspraakForm';
 import { garantieVanaf } from '@/data/garantie';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
@@ -182,6 +183,7 @@ export default async function AutoPagina({ params }) {
             <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
               <IconPhone /> Bel {site.telefoon}
             </a>
+            {auto.soort !== 'set' && <AfspraakForm auto={auto.slug} titel={`${titel(auto)}${auto.bouwjaar ? ` (${auto.bouwjaar})` : ''}`} soort={soort} />}
             <Link href="/inruilen/" className="detail-inruil">
               Auto inruilen? Vraag een bod aan <IconArrow />
             </Link>
