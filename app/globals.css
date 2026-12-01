@@ -3521,52 +3521,61 @@ select.veld {
   color: var(--grijs);
   font-size: 14px;
 }
-.reviews-woorden {
-  padding: 30px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
 .reviews-intro {
   margin: 0;
   font-size: 19px;
   line-height: 1.6;
   color: #e6e6ea;
 }
-.steekwoorden {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+
+.reviews-verhaal {
+  padding: 32px 34px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  flex-direction: column;
+  gap: 24px;
 }
-.steekwoorden li {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border: 1px solid var(--lijn2);
-  border-radius: 999px;
-  font-size: 15px;
-  color: #d6d6da;
-  background: rgba(255, 255, 255, 0.03);
+.verhaal-blokken {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 32px;
 }
-.steekwoorden li.top {
-  border-color: rgba(227, 6, 19, 0.55);
+.verhaal-blok {
+  position: relative;
+  padding-left: 20px;
+}
+.verhaal-blok::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, var(--rood), rgba(227, 6, 19, 0.1));
+}
+.verhaal-blok h3 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+.verhaal-blok p {
+  margin: 0;
+  color: #c4c4ca;
+  line-height: 1.7;
+}
+.reviews-slot {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--lijn);
   color: #fff;
-  background: rgba(227, 6, 19, 0.12);
   font-weight: 600;
 }
-.steekwoorden b {
-  font-family: var(--kopfont);
-  font-size: 16px;
-  color: var(--rood-licht);
-}
-.reviews-bron {
-  margin: auto 0 0;
-  color: var(--grijs2);
-  font-size: 13px;
+@media (max-width: 640px) {
+  .verhaal-blokken {
+    grid-template-columns: 1fr;
+  }
+  .reviews-verhaal {
+    padding: 24px 20px;
+  }
 }
 
 /* ── Afspraak plannen ───────────────────────────────────── */
@@ -3695,9 +3704,6 @@ select.veld {
   }
   .review-cijfer {
     font-size: 54px;
-  }
-  .reviews-woorden {
-    padding: 24px 20px;
   }
 }
 

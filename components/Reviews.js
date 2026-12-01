@@ -1,7 +1,7 @@
 import Stripes from './Stripes';
 import Blokken from './Blokken';
 import { site } from '@/data/site';
-import { steekwoorden, reviewTekst } from '@/data/reviews';
+import { reviewIntro, reviewVerhaal, reviewSlot } from '@/data/reviews';
 
 const Sterren = ({ score }) => {
   const n = parseFloat(String(score).replace(',', '.'));
@@ -16,7 +16,7 @@ const Sterren = ({ score }) => {
   );
 };
 
-// Wat klanten over ons zeggen: scores van Marktplaats en Google plus de steekwoorden die het vaakst terugkomen.
+// Wat klanten over ons zeggen: scores van Marktplaats en Google plus een verhaal op basis van hun beoordelingen.
 export default function Reviews() {
   const beoordelingen = site.beoordelingen || [];
   return (
@@ -46,17 +46,17 @@ export default function Reviews() {
             </a>
           ))}
         </div>
-        <div className="reviews-woorden glas" data-reveal style={{ '--d': '0.1s' }}>
-          <p className="reviews-intro">{reviewTekst}</p>
-          <ul className="steekwoorden" aria-label="Wat klanten het vaakst noemen">
-            {steekwoorden.map((s, i) => (
-              <li key={s.woord} className={i < 3 ? 'top' : ''} style={{ '--i': i }}>
-                {s.woord}
-                {s.aantal && <b>{s.aantal}×</b>}
-              </li>
+        <div className="reviews-verhaal glas" data-reveal style={{ '--d': '0.1s' }}>
+          <p className="reviews-intro">{reviewIntro}</p>
+          <div className="verhaal-blokken">
+            {reviewVerhaal.map((b) => (
+              <div key={b.titel} className="verhaal-blok">
+                <h3 className="kop">{b.titel}</h3>
+                <p>{b.tekst}</p>
+              </div>
             ))}
-          </ul>
-          <p className="reviews-bron">Steekwoorden uit de beoordelingen op Marktplaats.</p>
+          </div>
+          <p className="reviews-slot">{reviewSlot}</p>
         </div>
       </div>
     </section>
