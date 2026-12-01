@@ -7,7 +7,7 @@ import Blokken from './Blokken';
 const DIENSTEN = [
   { href: '/voorraad/', nr: '01', titel: 'Voorraad', tekst: 'Direct leverbare occasions, eerlijk omschreven en scherp geprijsd.', knop: 'Bekijk voorraad' },
   { href: '/import/', nr: '02', titel: 'Import', tekst: 'Jouw droomauto niet op voorraad? Wij zoeken en importeren hem op maat.', knop: 'Import aanvragen' },
-  { href: '/inruilen/', nr: '03', titel: 'Inruilen', tekst: 'Vul je kenteken in en ontvang snel een eerlijk bod op je huidige auto.', knop: 'Vraag een bod aan' },
+  { href: '/inruilen/', nr: '03', titel: 'Inruilen', tekst: 'Vul je kenteken in en ontvang een vrijblijvend bod op basis van de handelswaarde.', knop: 'Vraag een bod aan' },
 ];
 
 // Drie panelen met een lichtvlek die de muis volgt.

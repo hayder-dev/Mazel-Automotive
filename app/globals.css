@@ -3461,6 +3461,34 @@ select.veld {
   }
 }
 
+/* ── Prestaties op telefoon en tablet ───────────────────────
+   Wazig glas (backdrop-filter) boven bewegende achtergronden laat telefoons
+   haperen bij het scrollen. Op touchschermen gebruiken we daarom een
+   (bijna) dichte achtergrond en staan de achtergrondblokken stil. */
+@media (hover: none), (max-width: 960px) {
+  .glas,
+  .pijl,
+  .cookie,
+  .kaart-info,
+  .slide-info {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .glas {
+    background: linear-gradient(180deg, rgba(28, 28, 33, 0.96), rgba(18, 18, 22, 0.96));
+  }
+  .slide-info.glas {
+    background: rgba(14, 14, 17, 0.92);
+  }
+  .met-blokken > .blokken .blok {
+    animation: none !important;
+    opacity: 0.6;
+  }
+  .achtergrond {
+    display: none;
+  }
+}
+
 /* ── Cookies ────────────────────────────────────────────── */
 
 .cookie {
