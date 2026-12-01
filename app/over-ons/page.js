@@ -53,8 +53,7 @@ export default function OverOnsPagina() {
               <span className="rood">zit in de familie.</span>
             </h2>
             <p>
-              Samen ondernemen deden de broers al eerder: hun eerste stappen zetten ze met H.A.H. Platinum Travel B.V. Daarna
-              kozen ze voor waar hun hart altijd al lag: auto’s.
+              Samen ondernemen deden de broers al eerder. Daarna kozen ze voor waar hun hart altijd al lag: auto’s.
             </p>
             <p>
               Met Mazel Automotives brengen ze hun ervaring als ondernemers en hun liefde voor auto’s samen. Auto’s zien en
