@@ -3618,10 +3618,7 @@ select.veld {
   padding-bottom: 110px;
 }
 .over-raster {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: 48px;
-  align-items: start;
+  max-width: 820px;
 }
 .over-tekst p:not(.eyebrow) {
   color: #c9c9ce;
@@ -3631,30 +3628,6 @@ select.veld {
 }
 .over-tekst h2 {
   margin-bottom: 26px;
-}
-.over-feiten {
-  padding: 28px;
-  position: sticky;
-  top: calc(var(--header) + 24px);
-}
-.over-feiten dl {
-  margin: 0 0 22px;
-  display: grid;
-  gap: 16px;
-}
-.over-feiten dt {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--grijs);
-}
-.over-feiten .blok-regel {
-  display: block;
-}
-.over-feiten dd {
-  margin: 4px 0 0;
-  color: #fff;
 }
 .waarden {
   display: grid;
@@ -3686,15 +3659,11 @@ select.veld {
   }
 }
 @media (max-width: 960px) {
-  .reviews-raster,
-  .over-raster {
+  .reviews-raster {
     grid-template-columns: 1fr;
   }
   .reviews-scores {
     grid-template-columns: 1fr 1fr;
-  }
-  .over-feiten {
-    position: static;
   }
 }
 @media (max-width: 640px) {

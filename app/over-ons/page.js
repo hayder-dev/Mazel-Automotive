@@ -64,42 +64,10 @@ export default function OverOnsPagina() {
               Persoonlijke service, eerlijk advies en heldere afspraken staan bij ons centraal. Je bent welkom aan de{' '}
               {site.adres.straat} in Zaandam, van maandag tot en met vrijdag en in het weekend op afspraak.
             </p>
-          </div>
-          <aside className="over-feiten glas" data-reveal style={{ '--d': '0.1s' }}>
-            <dl>
-              <div>
-                <dt>Bedrijf</dt>
-                <dd>{site.bedrijf}</dd>
-              </div>
-              <div>
-                <dt>Op Marktplaats</dt>
-                <dd>Al ruim 14 jaar actief</dd>
-              </div>
-              <div>
-                <dt>Locatie</dt>
-                <dd>
-                  {site.adres.straat}, {site.adres.postcodePlaats}
-                </dd>
-              </div>
-              <div>
-                <dt>Openingstijden</dt>
-                <dd>
-                  {site.openingstijden.map((t) => (
-                    <span key={t} className="blok-regel">
-                      {t}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-              <div>
-                <dt>KvK</dt>
-                <dd>{site.kvk}</dd>
-              </div>
-            </dl>
             <Link href="/voorraad/" className="link-pijl">
               Bekijk de voorraad <IconArrow />
             </Link>
-          </aside>
+          </div>
         </div>
       </section>
 
