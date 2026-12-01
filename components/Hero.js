@@ -145,7 +145,7 @@ export default function Hero({ slides = [] }) {
             {slides.length ? (
               slides.map((s, i) => (
                 <div className={`slide${i === actief ? ' actief' : ''}`} key={s.slug} aria-hidden={i !== actief}>
-                  <Foto src={s.fotos?.[0]} alt={`${s.merk} ${s.model}`} className="slide-foto" teken />
+                  <Foto src={s.fotos?.[0]} alt={`${s.merk} ${s.model}`} className="slide-foto" teken sizes="(max-width: 960px) 100vw, 55vw" {...(i === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} />
                 </div>
               ))
             ) : (

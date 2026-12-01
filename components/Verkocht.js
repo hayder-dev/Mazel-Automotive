@@ -100,7 +100,7 @@ export default function Verkocht({ autos }) {
         {autos.map((a, i) => (
           <article className="verkocht-kaart" key={a.slug} data-reveal style={{ '--d': `${i * 0.07}s` }}>
             <div className="verkocht-beeld">
-              <Foto src={a.fotos?.[0]} alt={`${a.merk} ${a.model}`} loading="lazy" />
+              <Foto src={a.fotos?.[0]} alt={`${a.merk} ${a.model}`} loading="lazy" sizes="(max-width: 960px) 80vw, 25vw" />
             </div>
             <span className="lint">Verkocht</span>
             {a.voorbeeld && <span className="badge-voorbeeld">Voorbeeld</span>}

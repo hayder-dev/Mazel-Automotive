@@ -63,7 +63,7 @@ export default function CarCard({ auto: vast, index = 0, groot = false, breed = 
             </div>
           ))
         ) : (
-          <Foto src={auto.fotos?.[0]} alt={`${auto.merk} ${auto.model}`} loading="lazy" />
+          <Foto src={auto.fotos?.[0]} alt={`${auto.merk} ${auto.model}`} loading="lazy" sizes={groot ? '(max-width: 960px) 100vw, 66vw' : '(max-width: 960px) 100vw, 33vw'} />
         )}
       </div>
       <div className="kaart-glans" aria-hidden="true" />

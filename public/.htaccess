@@ -26,12 +26,12 @@ DirectoryIndex index.html index.php
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
   Header always set Cross-Origin-Opener-Policy "same-origin"
   # Alleen scripts van deze site zelf; het inline-script mag op basis van zijn hash (wordt bij de build ingevuld).
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_SCRIPT__; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://opendata.rdw.nl; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_SCRIPT__; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://opendata.rdw.nl; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
   # Geen softwareversies prijsgeven
   Header always unset X-Powered-By
   Header unset X-Powered-By
   # JS/CSS hebben een unieke naam per versie: mag lang bewaard worden
-  <FilesMatch "\.(js|css|woff2)$">
+  <FilesMatch "\.(js|css|woff2?)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   # Foto's een week bewaren (vervang je een foto met dezelfde naam, dan duurt het max. een week)

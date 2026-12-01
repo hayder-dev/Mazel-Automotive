@@ -61,8 +61,8 @@ export default function PrivacyPagina() {
           <li>WhatsApp (Meta): alleen als je zelf via WhatsApp contact met ons opneemt.</li>
         </ul>
         <p>
-          Deze website laadt lettertypes via Google Fonts. Daarbij maakt je browser verbinding met servers van Google, waarbij je
-          IP-adres wordt gedeeld. Google plaatst hiervoor geen cookies.
+          De lettertypes en foto&rsquo;s van deze website staan op onze eigen server. Bij het bekijken van de site worden dus geen
+          gegevens met Google of andere partijen gedeeld.
         </p>
 
         <h2 className="kop">6. Cookies</h2>
