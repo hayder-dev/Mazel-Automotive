@@ -21,7 +21,7 @@ export default function InruilPagina() {
       <PaginaKop
         eyebrow="Inruilen"
         titel="Auto inruilen"
-        rood="zonder gedoe."
+        rood="of verkopen"
         intro="Vul in drie korte stappen je gegevens in. Wij beoordelen je auto en doen je een vrijblijvend bod op basis van de handelswaarde."
       />
       <section className="met-blokken wrap formulier-sectie">

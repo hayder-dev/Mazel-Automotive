@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CarCard from './CarCard';
 import CarOutline from './CarOutline';
 import { IconChevron } from './icons';
@@ -45,6 +45,15 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
   const [brandstof, setBrandstof] = useState('');
   const [tot, setTot] = useState('');
   const [sorteer, setSorteer] = useState('standaard');
+
+  // Filters uit de zoekbalk op de homepage (?merk=…&brandstof=…&tot=…).
+  useEffect(() => {
+    if (!filters) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('merk')) setMerk(q.get('merk'));
+    if (q.get('brandstof')) setBrandstof(q.get('brandstof'));
+    if (q.get('tot')) setTot(q.get('tot'));
+  }, [filters]);
 
   const merken = useMemo(() => [...new Set(autos.map((a) => a.merk))].sort((a, b) => a.localeCompare(b, 'nl')), [autos]);
   const brandstoffen = useMemo(() => [...new Set(autos.map((a) => a.brandstof).filter(Boolean))].sort(), [autos]);

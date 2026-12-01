@@ -14,7 +14,7 @@ export default function PrivacyPagina() {
   const { adres } = site;
   return (
     <>
-      <PaginaKop eyebrow="Privacy" titel="Privacy en cookies" rood="helder geregeld." intro="Wij gaan zorgvuldig om met je gegevens. Hieronder lees je welke gegevens we verwerken, waarom, en welke cookies deze website gebruikt." />
+      <PaginaKop eyebrow="Privacy" titel="Privacy en cookies" intro="Wij gaan zorgvuldig om met je gegevens. Hieronder lees je welke gegevens we verwerken, waarom, en welke cookies deze website gebruikt." />
       <section className="met-blokken wrap tekstpagina">
         <Blokken className="zacht spiegel" />
         <p className="tekst-datum">Laatst bijgewerkt: {BIJGEWERKT}</p>

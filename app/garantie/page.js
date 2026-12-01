@@ -1,7 +1,6 @@
 import PaginaKop from '@/components/PaginaKop';
 import Garantiepakketten from '@/components/Garantiepakketten';
 import ContactCTA from '@/components/ContactCTA';
-import Stripes from '@/components/Stripes';
 import Vragen from '@/components/Vragen';
 import { extraDiensten, behandelingen, vergelijking, dekking, werkwijze, vragen, pakketten } from '@/data/garantie';
 import { site } from '@/data/site';
@@ -13,20 +12,12 @@ export const metadata = {
     'Tot 12 maanden garantie op motor en versnellingsbak bij je occasion van Mazel Automotives in Zaandam. Brons € 495, Zilver € 745, Goud € 1.145, inclusief poets- of detailingbehandeling.',
 };
 
-function SectieKop({ eyebrow, titel, rood, id }) {
+function SectieKop({ titel, id }) {
   return (
     <div className="sectie-kop" data-reveal>
-      <div>
-        <p className="eyebrow">
-          <Stripes className="eyebrow-stripes" />
-          {eyebrow}
-        </p>
-        <h2 id={id} className="kop h2">
-          {titel}
-          <br />
-          <span className="rood">{rood}</span>
-        </h2>
-      </div>
+      <h2 id={id} className="kop h2">
+        {titel}
+      </h2>
     </div>
   );
 }
@@ -55,15 +46,15 @@ export default function GarantiePagina() {
     <>
       <PaginaKop
         eyebrow="Garantie"
-        titel="Garantie en aflevering"
-        rood="zoals het hoort."
-        intro="Kies bij je auto een garantiepakket dat bij je past. Van een frisse auto met drie maanden garantie tot een volledig gedetailleerde auto met een vol jaar garantie op motor en versnellingsbak."
+        titel="Garantie"
+        rood="en aflevering"
+        intro="Bij auto’s vanaf € 6.000 kies je een garantiepakket: 3, 6 of 12 maanden garantie op motor en versnellingsbak, met een poets- of detailingbehandeling."
       />
       <Garantiepakketten kop={false} />
 
       <section className="met-blokken wrap garantie-sectie" aria-labelledby="vergelijk-kop">
         <Blokken className="zacht spiegel" />
-        <SectieKop eyebrow="Vergelijken" titel="Wat zit er" rood="in welk pakket?" id="vergelijk-kop" />
+        <SectieKop titel="Pakketten vergelijken" id="vergelijk-kop" />
         <div className="tabel-wrap" data-reveal>
           <table className="tabel vergelijk">
             <thead>
@@ -100,7 +91,7 @@ export default function GarantiePagina() {
 
       <section className="met-blokken wrap garantie-sectie" aria-labelledby="behandeling-kop">
         <Blokken className="zacht" />
-        <SectieKop eyebrow="Behandelingen" titel="Zo maken wij" rood="je auto klaar." id="behandeling-kop" />
+        <SectieKop titel="Behandelingen" id="behandeling-kop" />
         <div className="behandelingen">
           {behandelingen.map((b, i) => (
             <article key={b.titel} className="behandeling glas" data-reveal style={{ '--d': `${i * 0.08}s` }}>
@@ -114,7 +105,7 @@ export default function GarantiePagina() {
 
       <section className="met-blokken wrap garantie-sectie" aria-labelledby="dekking-kop">
         <Blokken className="zacht spiegel" />
-        <SectieKop eyebrow="Dekking" titel="Waar geldt" rood="de garantie voor?" id="dekking-kop" />
+        <SectieKop titel="Wat valt onder de garantie" id="dekking-kop" />
         <div className="dekking" data-reveal>
           <div className="dekking-kol glas">
             <h3 className="kop">Wel gedekt</h3>
@@ -148,7 +139,7 @@ export default function GarantiePagina() {
 
       <section className="met-blokken wrap extra-diensten" aria-labelledby="extra-kop">
         <Blokken className="zacht" />
-        <SectieKop eyebrow="Service" titel="Wij regelen" rood="de rest." id="extra-kop" />
+        <SectieKop titel="Aflevering en tenaamstelling" id="extra-kop" />
         <ol className="uitleg-stappen extra-lijst">
           {extraDiensten.map((d, i) => (
             <li key={d.titel} data-reveal style={{ '--d': `${i * 0.08}s` }}>
@@ -162,7 +153,7 @@ export default function GarantiePagina() {
         </ol>
       </section>
 
-      <Vragen vragen={vragen} titel="Vragen over" rood="garantie." />
+      <Vragen vragen={vragen} titel="Vragen over garantie" />
       <ContactCTA />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
     </>

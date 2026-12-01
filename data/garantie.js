@@ -7,7 +7,7 @@ export const pakketten = [
     naam: 'Brons',
     maanden: 3,
     prijs: 495,
-    kort: 'De zekere basis: rijklaar, fris en met drie maanden zekerheid.',
+    kort: 'Garantie en een opfrisbeurt.',
     punten: [
       '3 maanden garantie op motor en versnellingsbak',
       'Opfrisbeurt: binnen en buiten netjes schoongemaakt',
@@ -19,7 +19,7 @@ export const pakketten = [
     naam: 'Zilver',
     maanden: 6,
     prijs: 745,
-    kort: 'Een half jaar zekerheid en jij kiest waar je auto extra van opknapt.',
+    kort: 'Garantie, opfrisbeurt en een extra behandeling naar keuze.',
     punten: [
       '6 maanden garantie op motor en versnellingsbak',
       'Opfrisbeurt: binnen en buiten netjes schoongemaakt',
@@ -39,7 +39,7 @@ export const pakketten = [
     maanden: 12,
     prijs: 1145,
     populair: true,
-    kort: 'Een vol jaar zekerheid en een auto die eruitziet als nieuw.',
+    kort: 'De langste garantie en volledige detailing.',
     punten: [
       '12 maanden garantie op motor en versnellingsbak',
       'Volledige detailing: 3-staps polijsten én dieptereiniging van het interieur',
@@ -52,10 +52,10 @@ export const extraDiensten = [
   {
     titel: 'Aflevering aan huis',
     tekst:
-      'Na bezichtiging en betaling kunnen we de auto bij je thuis afleveren. Liever zelf ophalen in Zaandam? Dat kan natuurlijk ook.',
+      'Na bezichtiging en betaling kunnen we de auto bij je thuis afleveren. Zelf ophalen in Zaandam kan ook.',
   },
   {
-    titel: 'Op jouw naam, eerste eigenaar in Nederland',
+    titel: 'Tenaamstelling op jouw naam',
     tekst:
       'Bij een importauto regelen wij de tenaamstelling op jouw naam. Zo ben jij de eerste eigenaar in Nederland.',
   },
@@ -87,7 +87,7 @@ export const behandelingen = [
   {
     titel: 'Volledige detailing',
     pakket: 'Goud',
-    tekst: 'Alles uit Zilver in één keer: de lak 3-staps gepolijst en beschermd, en het interieur volledig dieptereinigd. Daarbovenop krijgen velgen, deurstijlen en details extra aandacht. De auto rijdt bij ons weg zoals hij hoort.',
+    tekst: 'Alles uit Zilver in één keer: de lak 3-staps gepolijst en beschermd, en het interieur volledig dieptereinigd. Daarnaast krijgen velgen, deurstijlen en details extra aandacht.',
   },
 ];
 

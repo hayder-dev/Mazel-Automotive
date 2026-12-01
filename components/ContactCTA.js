@@ -1,36 +1,66 @@
-import Stripes from './Stripes';
-import Magneet from './Magneet';
-import Scramble from './Scramble';
-import { IconChat, IconMail } from './icons';
-import { site, whatsappLink } from '@/data/site';
+import { IconChat, IconMail, IconPhone, IconPin, IconKlok } from './icons';
+import { site, whatsappLink, routeLink } from '@/data/site';
 import Blokken from './Blokken';
 
+// Praktische contactinformatie onderaan de pagina's: adres, openingstijden en contact.
 export default function ContactCTA() {
+  const { adres, openingstijden } = site;
   return (
-    <section id="contact" className="met-blokken cta wrap" aria-labelledby="cta-kop">
+    <section id="contact" className="met-blokken wrap bezoek" aria-labelledby="bezoek-kop">
       <Blokken className="zacht" />
-      <div className="cta-gloed" aria-hidden="true" />
-      <p className="eyebrow" data-reveal>
-        <Stripes className="eyebrow-stripes" />
-        Contact
-      </p>
-      <h2 id="cta-kop" className="kop cta-kop" data-reveal>
-        Klaar voor je
-        <br />
-        volgende auto?
-      </h2>
-      <Scramble as="a" href={site.telefoonLink} tekst={site.telefoon} className="kop cta-nummer" data-reveal />
-      <div className="knoppen" data-reveal>
-        <Magneet>
-          <a href={whatsappLink('Hoi Mazel Automotives! ')} className="knop knop-rood knop-groot" target="_blank" rel="noopener">
-            <IconChat /> App via WhatsApp
+      <div className="sectie-kop" data-reveal>
+        <h2 id="bezoek-kop" className="kop h2">
+          Bezoek ons in Zaandam
+        </h2>
+      </div>
+      <div className="bezoek-raster" data-reveal>
+        <div className="bezoek-kol glas">
+          <IconPin />
+          <h3>Adres</h3>
+          <p>
+            {site.naam}
+            <br />
+            {adres.straat}
+            <br />
+            {adres.postcodePlaats}
+          </p>
+          <a className="link-pijl klein" href={routeLink()} target="_blank" rel="noopener">
+            Route plannen →
           </a>
-        </Magneet>
-        <Magneet>
-          <a href={`mailto:${site.email}`} className="knop knop-glas knop-groot">
-            <IconMail /> {site.email}
-          </a>
-        </Magneet>
+        </div>
+        <div className="bezoek-kol glas">
+          <IconKlok />
+          <h3>Openingstijden</h3>
+          <p>
+            {openingstijden.map((t) => (
+              <span key={t} className="blok-regel">
+                {t}
+              </span>
+            ))}
+          </p>
+          <p className="bezoek-noot">Bezichtiging of proefrit? Maak even een afspraak, dan staat de auto voor je klaar.</p>
+        </div>
+        <div className="bezoek-kol glas">
+          <IconPhone />
+          <h3>Contact</h3>
+          <ul className="bezoek-lijst">
+            <li>
+              <a href={site.telefoonLink}>
+                <IconPhone /> {site.telefoon}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappLink('Hoi Mazel Automotives! ')} target="_blank" rel="noopener">
+                <IconChat /> WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${site.email}`}>
+                <IconMail /> {site.email}
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -15,9 +15,9 @@ export default function VoorraadPagina() {
     <>
       <PaginaKop
         eyebrow="Voorraad"
-        titel="Direct"
-        rood="leverbaar."
-        intro="Al onze auto's op een rij. Filter op merk, brandstof en prijs, en klik door voor alle details."
+        titel="Voorraad"
+        rood="occasions te koop"
+        intro="Alle auto's die nu bij ons te koop staan. Filter op merk, brandstof en prijs."
       />
       <section className="met-blokken wrap aanbod pagina" aria-label="Alle auto's">
         <Blokken className="zacht spiegel" />

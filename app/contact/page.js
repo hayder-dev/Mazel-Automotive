@@ -14,7 +14,7 @@ export default function ContactPagina() {
   const { adres, openingstijden } = site;
   return (
     <>
-      <PaginaKop eyebrow="Contact" titel="Direct contact," rood="zoals het hoort." intro="Bel, app of mail ons. Of laat hieronder een bericht achter, dan reageren we zo snel mogelijk." />
+      <PaginaKop eyebrow="Contact" titel="Contact" rood="en openingstijden" intro="Bel, app of mail ons, of stuur een bericht via het formulier." />
       <section className="met-blokken wrap formulier-sectie">
         <Blokken className="zacht spiegel" />
         <div className="contact-info" data-reveal>

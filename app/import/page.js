@@ -20,9 +20,9 @@ export default function ImportPagina() {
     <>
       <PaginaKop
         eyebrow="Import"
-        titel="Import op maat"
-        rood="zonder omwegen."
-        intro="Staat jouw auto niet in onze voorraad? Vertel ons wat je zoekt, dan gaan wij voor je op zoek. De meeste auto’s die wij importeren zijn jong gebruikt, komen meestal van de eerste eigenaar en zijn volledig dealeronderhouden."
+        titel="Auto importeren"
+        rood="op aanvraag"
+        intro="Staat de auto die je zoekt niet in onze voorraad? Geef je wensen door, dan zoeken wij hem voor je. De auto’s die wij importeren zijn meestal jong gebruikt, afkomstig van de eerste eigenaar en dealeronderhouden."
       />
       <section className="met-blokken wrap formulier-sectie">
         <Blokken className="zacht spiegel" />

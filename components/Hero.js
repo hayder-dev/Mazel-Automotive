@@ -88,18 +88,13 @@ export default function Hero({ slides = [] }) {
       </div>
       <div className="wrap hero-in-wrap">
         <div className="hero-tekst">
-          <p className="eyebrow hero-in" style={{ '--d': '0s' }}>
-            <Stripes className="eyebrow-stripes" />
-            Voorraad · Import · Inruil
-          </p>
           <h1 className="hero-kop">
-            <span className="regel"><span style={{ '--d': '0.05s' }}>Geen gedoe.</span></span>
-            <span className="regel"><span style={{ '--d': '0.15s' }}>Gewoon</span></span>
-            <span className="regel"><span className="rood glim" style={{ '--d': '0.25s' }}>goede auto&apos;s.</span></span>
+            <span className="regel"><span style={{ '--d': '0.05s' }}>Occasions</span></span>
+            <span className="regel"><span className="rood" style={{ '--d': '0.15s' }}>in Zaandam</span></span>
           </h1>
           <p className="intro hero-in" style={{ '--d': '0.5s' }}>
-            Bij Mazel Automotives koop je je volgende auto rechtstreeks, met een eerlijk verhaal en een duidelijke prijs. Staat hij
-            er niet tussen? Dan importeren we hem voor je.
+            Mazel Automotives verkoopt, importeert en koopt occasions. Bekijk onze voorraad, vraag een import aan of laat je huidige
+            auto taxeren.
           </p>
           <div className="knoppen hero-in" style={{ '--d': '0.6s' }}>
             <Magneet>
@@ -114,7 +109,7 @@ export default function Hero({ slides = [] }) {
             </Magneet>
           </div>
           <p className="hero-contact hero-in" style={{ '--d': '0.7s' }}>
-            <span className="live-stip" aria-hidden="true" /> Bel of app: <a href={site.telefoonLink}>{site.telefoon}</a>
+             Bel of app: <a href={site.telefoonLink}>{site.telefoon}</a>
           </p>
           {site.beoordelingen?.length > 0 && (
             <div className="mp-badges hero-in" style={{ '--d': '0.8s' }}>
@@ -196,9 +191,6 @@ export default function Hero({ slides = [] }) {
         </div>
       </div>
 
-      <a href="#aanbod" className="scroll-hint hero-in" style={{ '--d': '0.9s' }} aria-label="Scroll naar beneden">
-        <span />
-      </a>
     </section>
   );
 }

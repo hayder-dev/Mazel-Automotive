@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Stripes from './Stripes';
 import Foto from './Foto';
 import { IconLeft, IconRight } from './icons';
 import { kmVan } from '@/lib/format';
@@ -75,17 +74,11 @@ export default function Verkocht({ autos }) {
     <section id="verkocht" className="met-blokken verkocht" aria-labelledby="verkocht-kop">
       <Blokken className="zacht spiegel" />
       <div className="wrap sectie-kop" data-reveal>
-        <div>
-          <p className="eyebrow">
-            <Stripes className="eyebrow-stripes" />
-            Weggereden
-          </p>
-          <h2 id="verkocht-kop" className="kop h2">
-            Recent verkocht
-          </h2>
-        </div>
+        <h2 id="verkocht-kop" className="kop h2">
+          Recent verkocht
+        </h2>
         <div className="verkocht-acties">
-          <p className="sub smal">Deze auto&apos;s hebben al een nieuwe eigenaar. Zoek je iets vergelijkbaars? Wij vinden hem.</p>
+          <p className="sub smal">Zoek je een vergelijkbare auto? Via onze import zoeken we hem voor je.</p>
           <div className="pijlen">
             <button type="button" className="pijl" onClick={() => schuif(-1)} aria-label="Vorige auto's">
               <IconLeft />

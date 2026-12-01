@@ -1,4 +1,3 @@
-import Stripes from './Stripes';
 import Blokken from './Blokken';
 import { site } from '@/data/site';
 import { reviewIntro, reviewVerhaal, reviewSlot } from '@/data/reviews';
@@ -23,17 +22,9 @@ export default function Reviews() {
     <section className="met-blokken wrap reviews" aria-labelledby="reviews-kop">
       <Blokken className="zacht spiegel" />
       <div className="sectie-kop" data-reveal>
-        <div>
-          <p className="eyebrow">
-            <Stripes className="eyebrow-stripes" />
-            Ervaringen
-          </p>
-          <h2 id="reviews-kop" className="kop h2">
-            Wat klanten
-            <br />
-            <span className="rood">over ons zeggen.</span>
-          </h2>
-        </div>
+        <h2 id="reviews-kop" className="kop h2">
+          Beoordelingen
+        </h2>
       </div>
       <div className="reviews-raster">
         <div className="reviews-scores" data-reveal>
@@ -56,7 +47,7 @@ export default function Reviews() {
               </div>
             ))}
           </div>
-          <p className="reviews-slot">{reviewSlot}</p>
+          {reviewSlot && <p className="reviews-slot">{reviewSlot}</p>}
         </div>
       </div>
     </section>

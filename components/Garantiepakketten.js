@@ -22,20 +22,12 @@ export default function Garantiepakketten({ auto, kop = true, compact = false })
       {!compact && <Blokken className="zacht" />}
       {kop && (
         <div className="sectie-kop" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <Stripes className="eyebrow-stripes" />
-              Garantiepakketten
-            </p>
-            <h2 id="pakketten-kop" className="kop h2">
-              Zorgeloos
-              <br />
-              <span className="rood">wegrijden.</span>
-            </h2>
-          </div>
+          <h2 id="pakketten-kop" className="kop h2">
+            Garantiepakketten
+          </h2>
           {!compact && (
             <Link href="/garantie/" className="link-pijl">
-              Alles over garantie <IconArrow />
+              Meer over garantie <IconArrow />
             </Link>
           )}
         </div>

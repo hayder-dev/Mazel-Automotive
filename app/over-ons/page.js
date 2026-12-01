@@ -2,7 +2,6 @@ import Link from 'next/link';
 import PaginaKop from '@/components/PaginaKop';
 import ContactCTA from '@/components/ContactCTA';
 import Reviews from '@/components/Reviews';
-import Stripes from '@/components/Stripes';
 import Blokken from '@/components/Blokken';
 import { site } from '@/data/site';
 import { IconArrow } from '@/components/icons';
@@ -14,10 +13,10 @@ export const metadata = {
 };
 
 const WAARDEN = [
-  ['Eerlijk en helder', 'Een duidelijke prijs, een eerlijke omschrijving en duidelijke foto’s. Je weet precies wat je koopt, ook de minpunten.'],
-  ['Zorgvuldig', 'We kopen niet zomaar in. Elke auto bekijken we eerst goed, pas als het klopt komt hij in onze voorraad.'],
-  ['Snel en attent', 'We reageren vlot, denken met je mee en komen onze afspraken na. Dat is ook wat klanten het vaakst over ons zeggen.'],
-  ['Makkelijk geregeld', 'Inruil, import, tenaamstelling en aflevering aan huis: we regelen het voor je, zonder gedoe.'],
+  ['Eerlijk en duidelijk', 'Elke auto heeft een duidelijke prijs, een eerlijke omschrijving en goede foto’s. Ook minpunten melden we.'],
+  ['Zorgvuldig', 'Elke auto controleren we voordat hij in de verkoop gaat.'],
+  ['Snel en attent', 'We reageren snel op vragen, denken mee en komen onze afspraken na.'],
+  ['Alles op één adres', 'Inruil, import, tenaamstelling en aflevering aan huis regelen we voor je.'],
 ];
 
 export default function OverOnsPagina() {
@@ -35,7 +34,7 @@ export default function OverOnsPagina() {
       <PaginaKop
         eyebrow="Over ons"
         titel="Over Mazel Automotives"
-        rood="jouw partner in occasions."
+        rood="occasions in Zaandam"
         intro="Mazel Automotives is een autobedrijf in Zaandam, gespecialiseerd in de verkoop, import en inkoop van kwaliteitsoccasions."
       />
 
@@ -43,14 +42,8 @@ export default function OverOnsPagina() {
         <Blokken className="zacht" />
         <div className="over-raster">
           <div className="over-tekst" data-reveal>
-            <p className="eyebrow">
-              <Stripes className="eyebrow-stripes" />
-              Wie wij zijn
-            </p>
             <h2 id="verhaal-kop" className="kop h2">
-              Goede occasions,
-              <br />
-              <span className="rood">eerlijk advies.</span>
+              Wie wij zijn
             </h2>
             <p>
               Bij Mazel Automotives vind je zorgvuldig geselecteerde occasions: van betaalbare dagelijkse auto’s tot elektrische
@@ -74,22 +67,13 @@ export default function OverOnsPagina() {
       <section className="met-blokken wrap over-waarden" aria-labelledby="waarden-kop">
         <Blokken className="zacht spiegel" />
         <div className="sectie-kop" data-reveal>
-          <div>
-            <p className="eyebrow">
-              <Stripes className="eyebrow-stripes" />
-              Zo werken wij
-            </p>
-            <h2 id="waarden-kop" className="kop h2">
-              Waar je
-              <br />
-              <span className="rood">op kunt rekenen.</span>
-            </h2>
-          </div>
+          <h2 id="waarden-kop" className="kop h2">
+            Hoe wij werken
+          </h2>
         </div>
         <div className="waarden">
           {WAARDEN.map(([t, p], i) => (
             <article key={t} className="waarde glas" data-reveal style={{ '--d': `${i * 0.08}s` }}>
-              <span className="waarde-nr">{String(i + 1).padStart(2, '0')}</span>
               <h3 className="kop">{t}</h3>
               <p>{p}</p>
             </article>
