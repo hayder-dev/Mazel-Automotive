@@ -4,7 +4,7 @@ AddCharset UTF-8 .txt .xml .html .css .js
 
 # Mazel Automotives — instellingen voor de webserver van Cloud86
 ErrorDocument 404 /404.html
-Options -Indexes
+Options -Indexes -MultiViews
 DirectoryIndex index.html index.php
 
 # Ontbreekt een autofoto? Toon dan een getekende auto in plaats van een kapot plaatje.
@@ -15,8 +15,21 @@ DirectoryIndex index.html index.php
 </IfModule>
 
 <IfModule mod_headers.c>
+  # --- Beveiligingsheaders ---
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Altijd via https (1 jaar). Subdomeinen bewust niet meegenomen, zodat bijv. webmail blijft werken.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Niet in een frame van een andere site (tegen clickjacking)
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Geen toegang tot camera, microfoon, locatie, betalen enz.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Alleen scripts van deze site zelf; het inline-script mag op basis van zijn hash (wordt bij de build ingevuld).
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' __CSP_SCRIPT__; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://opendata.rdw.nl; frame-src 'none'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+  # Geen softwareversies prijsgeven
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
   # JS/CSS hebben een unieke naam per versie: mag lang bewaard worden
   <FilesMatch "\.(js|css|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
@@ -33,4 +46,16 @@ DirectoryIndex index.html index.php
   <FilesMatch "\.html$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+</IfModule>
+
+# Verborgen bestanden (behalve .well-known) en back-up/configbestanden nooit uitserveren
+<IfModule mod_rewrite.c>
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+  RewriteRule \.(bak|old|orig|save|swp|sql|log|ini|env|sh|zip|tar|gz)$ - [F,L,NC]
+</IfModule>
+
+# Alleen GET, HEAD en POST toestaan
+<IfModule mod_rewrite.c>
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|POST)$
+  RewriteRule .* - [F,L]
 </IfModule>
