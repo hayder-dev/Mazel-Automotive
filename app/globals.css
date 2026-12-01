@@ -4,7 +4,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 :root {
-  --zwart: #f7f5f0;
+  --zwart: #ffffff;
   --vlak: #ffffff;
   --vlak2: #efede8;
   --lijn: rgba(20, 20, 24, 0.1);
@@ -4604,25 +4604,30 @@ select.veld {
   -webkit-backdrop-filter: blur(14px);
   box-shadow: none;
 }
-/* Blokken: rustig grijs in plaats van rode gloed */
-.blokken {
-  filter: grayscale(1);
-  opacity: 0.55;
+/* Blokken: zichtbaar maar zacht op de witte achtergrond */
+.blok-a,
+.blok-f {
+  border: 1px solid rgba(227, 6, 19, 0.3);
+  background: linear-gradient(180deg, rgba(227, 6, 19, 0.14), rgba(227, 6, 19, 0.02));
+}
+.blok-b,
+.blok-e {
+  border: 1px solid rgba(20, 20, 24, 0.16);
+  background: linear-gradient(180deg, rgba(20, 20, 24, 0.08), rgba(20, 20, 24, 0.01));
+}
+.blok-c {
+  background: linear-gradient(180deg, rgba(227, 6, 19, 0.16), rgba(227, 6, 19, 0.05), transparent);
+}
+.blok-d {
+  background: linear-gradient(180deg, rgba(227, 6, 19, 0.12), transparent);
 }
 .blokken.zacht {
-  opacity: 0.35;
-}
-.hero > .blokken {
-  filter: grayscale(0.6);
-  opacity: 0.5;
+  opacity: 0.9;
 }
 .snelheidslijnen {
   display: none;
 }
-.hero,
-.pagina-kop {
-  background: linear-gradient(180deg, #fff 0%, var(--zwart) 100%);
-}
+
 .header.vast {
   background: rgba(255, 255, 255, 0.9);
   box-shadow: 0 1px 0 rgba(20, 20, 24, 0.08);
@@ -4653,7 +4658,7 @@ select.veld {
   border-top: 0;
 }
 .verkocht {
-  background: #efede8;
+  background: #f4f3f0;
 }
 .knop-glas,
 .knop-rand {
