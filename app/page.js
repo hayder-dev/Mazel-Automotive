@@ -13,7 +13,7 @@ import Reviews from '@/components/Reviews';
 import { algemeneVragen } from '@/data/vragen';
 import { IconArrow } from '@/components/icons';
 import { teKoop, verkocht } from '@/data/autos';
-export const metadata = { title: 'Occasions met karakter. Persoonlijk geregeld in Zaandam', description: 'Ontdek het aanbod van Mazel Automotives in Zaandam. Persoonlijk contact, occasions, import op bestelling en inruil. Plan een bezichtiging aan de Zijtocht 1.' };
+export const metadata = { title: 'Occasions met karakter. Persoonlijk geregeld in Zaandam', description: 'Ontdek het aanbod van Mazel Automotives in Zaandam. Persoonlijk contact, occasions, import op maat en inruil. Plan een bezichtiging aan de Zijtocht 1.' };
 export default function Home() {
   const autos = teKoop.filter((a) => !a.soort);
   const extras = teKoop.filter((a) => a.soort);
@@ -23,7 +23,7 @@ export default function Home() {
     <Voordelen />
     <section id="aanbod" className="home-aanbod met-blokken wrap" aria-labelledby="aanbod-kop"><Blokken className="zacht spiegel" />
       <div className="sectie-kop"><h2 id="aanbod-kop" className="kop h2">Vind jouw volgende auto.</h2><Link href="/voorraad/?categorie=auto" className="link-pijl">Bekijk alle auto’s <IconArrow /></Link></div>
-      <p className="home-sectie-intro">Van sportief rijden tot elektrisch onderweg. Bekijk wat direct beschikbaar is of ontdek onze importauto’s op bestelling.</p>
+      <p className="home-sectie-intro">Van sportief rijden tot elektrisch onderweg. Ontdek onze direct leverbare auto’s en plan een bezichtiging in Zaandam.</p>
       <HomeAanbod autos={autos} />
     </section>
     <HomeVerhaal />
