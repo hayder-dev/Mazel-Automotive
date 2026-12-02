@@ -1,0 +1,6 @@
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:600;src:url('/fonts/barlow-condensed-600-v1.woff') format('woff');font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:700;src:url('/fonts/barlow-condensed-700-v1.woff') format('woff');font-display:swap}
+@font-face{font-family:'Barlow Condensed';font-style:normal;font-weight:800;src:url('/fonts/barlow-condensed-800-v1.woff') format('woff');font-display:swap}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;src:url('/fonts/inter-var-v1.woff') format('woff');font-display:swap}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;src:url('/fonts/jost-var-v1.woff') format('woff');font-display:swap}
+:root{--font-kop:'Barlow Condensed';--font-tekst:'Inter';--font-logo:'Jost'}
