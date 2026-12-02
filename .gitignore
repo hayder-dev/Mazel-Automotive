@@ -5,3 +5,8 @@ out
 *.log
 .env*
 next-env.d.ts
+
+# Cloud86 static build
+out-cloud86/
+.cloud86-build/
+.review/

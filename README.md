@@ -48,3 +48,19 @@ Bedrijfsgegevens zoals telefoon, adres, openingstijden en KvK staan in **`data/s
 6. Zorg dat de mailbox **info@mazelautomotive.nl** bestaat. Daar komen de formulieren binnen.
 
 > De formulieren gebruiken `public/api/aanvraag.php`. PHP draait niet bij `npm run dev`, dus test de formulieren op de live site.
+
+
+## Statische publicatie op Cloud86
+
+De bestaande Next.js-site kan ook als zelfstandige HTML/CSS/React-publicatie worden gebouwd:
+
+```sh
+npm install
+npm run build:cloud86
+```
+
+De uitvoer staat in `out-cloud86/` en gebruikt dezelfde pagina’s, gegevens, formulieren en fotogalerij als de Next.js-site. `tools/cloud86-*` levert alleen de koppeling voor gewone HTML-links, statische routes en React-hydratatie. PHP-aanvragen blijven naar `/api/aanvraag.php` gaan.
+
+Bij een inhoudsupdate publiceer je de gegenereerde HTML en nieuwe bestanden in `assets/`. Bestaande `images/`, `fonts/`, `.htaccess` en `api/` op Cloud86 blijven behouden. Maak voor publicatie een reservekopie. De Plesk Git-koppeling volgt `fix-live` en bewaart de broncode buiten de webroot; deze koppeling voert geen build of automatische publicatie uit.
+
+De homepage toont eerst auto’s, met beschikbaarheid op basis van `opBestelling`, en daarna motoren, boten en accessoires. Reviewcitaten in `components/Reviews.js` zijn korte openbare fragmenten met bronverwijzing en controledatum. De schuine glazen achtergrondblokken blijven behouden.
