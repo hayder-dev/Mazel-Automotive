@@ -8,7 +8,7 @@ export default function HomeAanbod({ autos, extra = false }) {
     {autos.map((a) => <Link key={a.slug} href={`/voorraad/${a.slug}/`} className="home-autokaart">
       <div className="home-autokaart-foto">
         <Foto src={a.fotos?.[0]} alt={`${a.merk} ${a.model}`} loading="lazy" sizes="(max-width: 620px) 100vw, (max-width: 1100px) 50vw, 25vw" />
-        {extra ? <span className="home-status home-status-soort">{soorten[a.soort]}</span> : <span className={`home-status${a.opBestelling ? ' home-status-import' : ''}`}>{a.opBestelling ? 'Import op bestelling' : 'Direct beschikbaar'}</span>}
+        {extra ? <span className="home-status home-status-soort">{soorten[a.soort]}</span> : <span className={`home-status${a.opBestelling ? ' home-status-import' : ''}`}>{a.opBestelling ? 'Import op bestelling' : 'Direct leverbaar'}</span>}
       </div>
       <div className="home-autokaart-inhoud">
         <p className="home-autokaart-merk">{a.merk}</p>

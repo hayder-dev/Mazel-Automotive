@@ -17,7 +17,7 @@ export default function Hero({ slides = [] }) {
         <p className="home-hero-intro">Een auto kies je met je gevoel én met een goed verhaal. Bij Mazel nemen we de tijd voor jouw vragen, een bezichtiging en duidelijke afspraken over de aankoop.</p>
         <div className="knoppen">
           <Link className="knop knop-rood" href="#aanbod">Bekijk ons aanbod <IconArrow /></Link>
-          <a className="knop knop-rand" href={whatsappLink('Hoi Hayder, ik wil graag een bezichtiging bij Mazel Automotives plannen.')} target="_blank" rel="noopener">Plan een bezichtiging</a>
+          <a className="knop knop-rand" href={whatsappLink('Hoi Mazel Automotives, ik wil graag een bezichtiging plannen.')} target="_blank" rel="noopener">Plan een bezichtiging</a>
         </div>
         <p className="home-hero-adres">Zijtocht 1, Zaandam <span>·</span> Bezichtiging op afspraak</p>
       </div>
