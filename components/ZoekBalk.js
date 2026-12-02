@@ -39,7 +39,7 @@ export default function ZoekBalk({ autos }) {
 
   const zoek = (e) => {
     e.preventDefault();
-    const q = new URLSearchParams();
+    const q = new URLSearchParams({ categorie: 'auto' });
     if (merk) q.set('merk', merk);
     if (brandstof) q.set('brandstof', brandstof);
     if (tot) q.set('tot', tot);

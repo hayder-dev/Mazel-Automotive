@@ -41,6 +41,7 @@ export function LeegAanbod() {
 }
 
 export default function Aanbod({ autos, filters = true, max, roteer = false }) {
+  const [categorie, setCategorie] = useState('');
   const [merk, setMerk] = useState('');
   const [brandstof, setBrandstof] = useState('');
   const [tot, setTot] = useState('');
@@ -50,6 +51,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
   useEffect(() => {
     if (!filters) return;
     const q = new URLSearchParams(window.location.search);
+    if (['auto', 'motor', 'boot', 'set'].includes(q.get('categorie'))) setCategorie(q.get('categorie'));
     if (q.get('merk')) setMerk(q.get('merk'));
     if (q.get('brandstof')) setBrandstof(q.get('brandstof'));
     if (q.get('tot')) setTot(q.get('tot'));
@@ -62,10 +64,10 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
     return grenzen.filter((g) => autos.some((a) => a.prijs != null && a.prijs <= g));
   }, [autos]);
 
-  const actief = !!(merk || brandstof || tot || sorteer !== 'standaard');
+  const actief = !!(categorie || merk || brandstof || tot || sorteer !== 'standaard');
   const lijst = useMemo(() => {
     let l = autos.filter(
-      (a) => (!merk || a.merk === merk) && (!brandstof || a.brandstof === brandstof) && (!tot || (a.prijs != null && a.prijs <= Number(tot)))
+      (a) => (!categorie || (a.soort || 'auto') === categorie) && (!merk || a.merk === merk) && (!brandstof || a.brandstof === brandstof) && (!tot || (a.prijs != null && a.prijs <= Number(tot)))
     );
     const op = (f, richting = 1) => [...l].sort((a, b) => ((f(a) ?? Infinity) - (f(b) ?? Infinity)) * richting);
     if (sorteer === 'prijs-op') l = op((a) => a.prijs);
@@ -73,7 +75,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
     if (sorteer === 'km') l = op((a) => a.km);
     if (sorteer === 'jaar') l = [...l].sort((a, b) => (b.bouwjaar ?? 0) - (a.bouwjaar ?? 0));
     return max ? l.slice(0, max) : l;
-  }, [autos, merk, brandstof, tot, sorteer, max]);
+  }, [autos, categorie, merk, brandstof, tot, sorteer, max]);
 
   // Eerste auto groot; de laatste auto vult de onderste rij op, zodat er geen gaten in het raster vallen.
   const metGroot = !actief && lijst.length >= 3;
@@ -88,6 +90,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
   const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 2 : 0;
 
   const wis = () => {
+    setCategorie('');
     setMerk('');
     setBrandstof('');
     setTot('');
@@ -100,6 +103,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
     <>
       {filters && (
         <div className="filters" data-reveal>
+          <Keuzelijst label="Categorie" waarde={categorie} onWijzig={setCategorie} opties={[['', 'Alles'], ['auto', 'Auto’s'], ['motor', 'Motoren'], ['boot', 'Boten'], ['set', 'Accessoires']]} />
           <Keuzelijst label="Merk" waarde={merk} onWijzig={setMerk} opties={[['', 'Alle merken'], ...merken.map((m) => [m, m])]} />
           <Keuzelijst label="Brandstof" waarde={brandstof} onWijzig={setBrandstof} opties={[['', 'Alle'], ...brandstoffen.map((b) => [b, b])]} />
           <Keuzelijst
@@ -121,7 +125,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
             ]}
           />
           <div className="filter-teller" aria-live="polite">
-            <span className="kop">{lijst.length}</span> {lijst.length === 1 ? 'auto' : "auto's"}
+            <span className="kop">{lijst.length}</span> {lijst.length === 1 ? 'resultaat' : 'resultaten'}
             {actief && (
               <button type="button" className="filter-wis" onClick={wis}>
                 Wis filters
@@ -131,7 +135,7 @@ export default function Aanbod({ autos, filters = true, max, roteer = false }) {
         </div>
       )}
       {lijst.length ? (
-        <div className="autogrid" key={[merk, brandstof, tot, sorteer].join('|')} data-reveal>
+        <div className="autogrid" key={[categorie, merk, brandstof, tot, sorteer].join('|')} data-reveal>
           {lijst.map((a, i) => (
             <CarCard
               key={a.slug}

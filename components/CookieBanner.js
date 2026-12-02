@@ -68,8 +68,8 @@ export default function CookieBanner() {
   if (!open) return null;
 
   return (
-    <div className="cookie glas" role="dialog" aria-modal="false" aria-labelledby="cookie-kop" aria-describedby="cookie-tekst">
-      <div className="cookie-kop">
+    <div className={`cookie glas${details ? ' cookie--details' : ''}`} role="dialog" aria-modal="false" aria-labelledby="cookie-kop" aria-describedby="cookie-tekst">
+      <div className="cookie-inhoud"><div className="cookie-kop">
         <span className="cookie-icoon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a3 3 0 0 0 3.8 3.8 3 3 0 0 0 4.2 4.2c.6.6 1.2 1.2 1.8 1.8Z" />
@@ -81,9 +81,8 @@ export default function CookieBanner() {
         <h2 id="cookie-kop" className="kop">Cookies</h2>
       </div>
       <p id="cookie-tekst">
-        We gebruiken alleen functionele cookies om de site goed te laten werken. Statistiek- of marketingcookies plaatsen we
-        alleen als je daar toestemming voor geeft. Lees meer in onze <Link href="/privacy/">privacy- en cookieverklaring</Link>.
-      </p>
+        Functionele cookies houden de site werkend. Extra cookies gebruiken we alleen met jouw toestemming. <Link href="/privacy/">Lees ons cookiebeleid</Link>.
+      </p></div>
 
       {details && (
         <div className="cookie-keuzes">
