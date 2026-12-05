@@ -5,12 +5,13 @@ import { garantieVanaf } from '@/data/garantie';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
 import MobileVehicleContact from '@/components/MobileVehicleContact';
+import Vergelijk, { VergelijkKnop } from '@/components/Vergelijk';
 import CarCard from '@/components/CarCard';
 import Stripes from '@/components/Stripes';
 import Magneet from '@/components/Magneet';
 import { IconArrow, IconChat, IconPhone } from '@/components/icons';
 import { teKoop } from '@/data/autos';
-import { site, whatsappLink } from '@/data/site';
+import { site, whatsappLink, routeLink } from '@/data/site';
 import { kmVan, prijs, specs, titel } from '@/lib/format';
 import Blokken from '@/components/Blokken';
 
@@ -41,6 +42,8 @@ export default async function AutoPagina({ params }) {
   if (!auto) notFound();
 
   const soort = auto.soort || 'auto';
+  const vergelijkbaar = soort === 'auto';
+  const heeftGarantie = (!auto.soort || auto.soort === 'auto' || auto.soort === 'motor') && (auto.prijs == null || auto.prijs >= garantieVanaf);
   const anderen = teKoop.filter((a) => a.slug !== slug).slice(0, 3);
   const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar? ${site.url}/voorraad/${auto.slug}/`;
   const rijen = [
@@ -121,6 +124,16 @@ export default async function AutoPagina({ params }) {
           <strong className="kop">{prijs(auto.prijs)}</strong>
           <p>{[auto.bouwjaar, kmVan(auto), auto.transmissie].filter(Boolean).join(' · ')}</p>
         </div>
+        <div className="detail-acties">
+          <span className={`detail-beschikbaar${auto.opBestelling ? ' op-bestelling' : ''}`}>{auto.opBestelling ? 'Op bestelling' : 'Direct leverbaar'}</span>
+          {vergelijkbaar && <VergelijkKnop auto={auto} />}
+        </div>
+        <nav className="detail-snelnav" aria-label="Op deze voertuigpagina">
+          <a href="#gegevens">Gegevens</a>
+          {auto.omschrijving && <a href="#omschrijving">Beschrijving</a>}
+          {!!auto.opties?.length && <a href="#opties">Opties</a>}
+          {heeftGarantie && <a href="#garantie">Garantie</a>}
+        </nav>
       </section>
 
       <section className="met-blokken detail wrap">
@@ -131,7 +144,7 @@ export default async function AutoPagina({ params }) {
         <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
           <div className="detail-kaart glas">
             <span className="prijslabel groot">{prijs(auto.prijs)}</span>
-            <dl className="spec-tegels">
+            <dl className="spec-tegels" id="gegevens">
               {rijen.map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
@@ -151,11 +164,12 @@ export default async function AutoPagina({ params }) {
             <Link href="/inruilen/" className="detail-inruil">
               Auto inruilen? Vraag een bod aan <IconArrow />
             </Link>
+            <div className="detail-locatie"><strong>Bekijk deze {soort} in Zaandam</strong><span>{site.adres.straat} · {site.adres.postcodePlaats}</span><a href={routeLink()} target="_blank" rel="noopener">Plan je route →</a></div>
           </div>
         </aside>
         <div className="detail-links">
           {auto.omschrijving && (
-            <div className="detail-blok" data-reveal>
+            <div className="detail-blok" id="omschrijving" data-reveal>
               <h2 className="kop">Over deze {soort}</h2>
               <div className="omschrijving">
                 {auto.omschrijving.split('\n\n').map((blok, i) => {
@@ -174,7 +188,7 @@ export default async function AutoPagina({ params }) {
             </div>
           )}
           {auto.opties?.length > 0 && (
-            <div className="detail-blok" data-reveal>
+            <div className="detail-blok" id="opties" data-reveal>
               <h2 className="kop">Opties</h2>
               <ul className="opties">
                 {auto.opties.map((o) => (
@@ -186,8 +200,8 @@ export default async function AutoPagina({ params }) {
               </ul>
             </div>
           )}
-          {(!auto.soort || auto.soort === 'motor') && (auto.prijs == null || auto.prijs >= garantieVanaf) && (
-            <div className="detail-blok detail-garantie" data-reveal>
+          {heeftGarantie && (
+            <div className="detail-blok detail-garantie" id="garantie" data-reveal>
               <h2 className="kop">Garantiepakket erbij?</h2>
               <Garantiepakketten auto={auto} kop={false} compact />
               <Link href="/garantie/" className="link-pijl">
@@ -200,6 +214,7 @@ export default async function AutoPagina({ params }) {
       </section>
 
       <MobileVehicleContact auto={auto.slug} titel={titel(auto)} appUrl={whatsappLink(appTekst)} afspraak={auto.soort !== 'set'} />
+      {vergelijkbaar && <Vergelijk />}
 
       {anderen.length > 0 && (
         <section className="met-blokken wrap meer" aria-labelledby="meer-kop">

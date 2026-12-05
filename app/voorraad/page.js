@@ -17,7 +17,7 @@ export default function VoorraadPagina() {
         eyebrow="Voorraad"
         titel="Voorraad"
         rood="occasions te koop"
-        intro="Alle auto's die nu bij ons te koop staan. Filter op merk, brandstof en prijs."
+        intro="Ontdek onze actuele voorraad. Zoek op merk, uitvoering of kleur, verfijn je selectie en vergelijk je favoriete auto’s naast elkaar."
       />
       <section className="met-blokken wrap aanbod pagina" aria-label="Alle auto's">
         <Blokken className="zacht spiegel" />
