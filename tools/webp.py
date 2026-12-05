@@ -1,5 +1,6 @@
 """Maakt WebP-versies van alle JPG-foto's in public/images (groot 1600px en klein 800px).
-Slaat bestaande, actuele versies over. Wordt bij elke build aangeroepen."""
+Slaat foto's over waarvan de WebP-versies al bestaan. Wordt bij elke build aangeroepen.
+Een vervangen foto krijgt via de beheerpagina altijd een nieuwe bestandsnaam."""
 import os, sys
 from PIL import Image, ImageOps
 
@@ -12,7 +13,7 @@ for map_, _, bestanden in os.walk(root):
         bron = os.path.join(map_, b)
         stam = os.path.splitext(bron)[0]
         doelen = [(stam + '.webp', 1600, 78), (stam + '-800.webp', 800, 74)]
-        if all(os.path.exists(d) and os.path.getmtime(d) >= os.path.getmtime(bron) for d, _, _ in doelen):
+        if all(os.path.exists(d) for d, _, _ in doelen):
             continue
         im = ImageOps.exif_transpose(Image.open(bron)).convert('RGB')
         for doel, breed, q in doelen:
