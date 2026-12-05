@@ -4689,3 +4689,36 @@ select.veld {
 .mobiel-menu {
   background: #fff;
 }
+
+
+/* Mobiele voertuigpagina: prijs direct zichtbaar, foto's in één strook. */
+.detail { grid-template-areas: "media contact" "informatie contact"; }
+.detail-media { grid-area: media; min-width: 0; }
+.detail-links { grid-area: informatie; min-width: 0; }
+.detail-rechts { grid-area: contact; min-width: 0; }
+.detail-mobiel-samenvatting, .mobiel-voertuig-contact, .galerij-mobiel-hint { display: none; }
+.afspraak-form { scroll-margin-top: calc(var(--header) + 20px); }
+.afspraak-form:focus-visible { outline: 2px solid var(--rood); outline-offset: 6px; }
+
+@media (max-width: 960px) {
+  .detail-kop { padding-top: calc(var(--header) + 24px); padding-bottom: 22px; gap: 12px; }
+  .detail-titel { font-size: clamp(46px, 8vw, 72px); line-height: .96; }
+  .detail-kop .intro { font-size: 15px; line-height: 1.55; margin: 0; }
+  .detail-mobiel-samenvatting { display: grid; gap: 5px; margin-top: 6px; }
+  .detail-mobiel-samenvatting strong { font-size: 36px; line-height: 1.05; color: var(--rood); }
+  .detail-mobiel-samenvatting p { margin: 0; color: var(--grijs); font-size: 14px; }
+  .detail { grid-template-areas: "media" "contact" "informatie"; gap: 28px; padding-bottom: 56px; }
+  .detail-links { gap: 32px; }
+  .detail-kaart { padding: 22px; }
+  .detail-media .galerij { gap: 10px; min-width: 0; }
+  .detail-media .duimen { position: relative; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: thin; padding: 2px 2px 8px; min-width: 0; }
+  .detail-media .duim { flex: 0 0 88px; width: 88px; scroll-snap-align: center; }
+  .galerij-mobiel-hint { display: block; margin: 0; font-size: 13px; color: var(--grijs); }
+  .mobiel-voertuig-contact { position: fixed; z-index: 1000; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: .6fr 1.05fr 1.35fr; gap: 8px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); background: rgba(255,255,255,.92); border-top: 1px solid rgba(20,20,24,.12); box-shadow: 0 -6px 26px rgba(20,20,30,.08); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .mobiel-voertuig-contact .knop { min-height: 46px; min-width: 0; padding: 11px 6px; justify-content: center; font-size: 14px; white-space: nowrap; }
+  .mobiel-voertuig-contact.zonder-afspraak { grid-template-columns: 1fr 1fr; }
+  body.met-voertuig-contact { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+  .met-voertuig-contact .wa-zwevend { display: none; }
+  .met-voertuig-contact .cookie { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+  html.menu-open .mobiel-voertuig-contact { visibility: hidden; pointer-events: none; }
+}
