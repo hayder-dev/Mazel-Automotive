@@ -445,7 +445,7 @@ if ($actie === 'staat') {
     if (ingelogd() && empty($_SESSION['csrf'])) {
         $_SESSION['csrf'] = bin2hex(random_bytes(32));
     }
-    antwoord(['ingesteld' => !empty($c['hash']), 'ingelogd' => ingelogd(), 'csrf' => ingelogd() ? $_SESSION['csrf'] : null, 'gebruiker' => GEBRUIKER]);
+    antwoord(['ingesteld' => !empty($c['hash']), 'ingelogd' => ingelogd(), 'csrf' => ingelogd() ? $_SESSION['csrf'] : null, 'gebruiker' => GEBRUIKER, 'server' => ['curl' => function_exists('curl_init'), 'zip' => class_exists('ZipArchive'), 'gd' => function_exists('imagecreatefromjpeg')]]);
 }
 
 if ($actie === 'instellen' && $post) {
