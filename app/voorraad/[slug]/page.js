@@ -4,6 +4,7 @@ import AfspraakForm from '@/components/AfspraakForm';
 import { garantieVanaf } from '@/data/garantie';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
+import MobileVehicleContact from '@/components/MobileVehicleContact';
 import CarCard from '@/components/CarCard';
 import Stripes from '@/components/Stripes';
 import Magneet from '@/components/Magneet';
@@ -116,12 +117,43 @@ export default async function AutoPagina({ params }) {
             {auto.ondertitel}
           </p>
         )}
+        <div className="detail-mobiel-samenvatting" aria-label="Prijs en kerngegevens">
+          <strong className="kop">{prijs(auto.prijs)}</strong>
+          <p>{[auto.bouwjaar, kmVan(auto), auto.transmissie].filter(Boolean).join(' · ')}</p>
+        </div>
       </section>
 
       <section className="met-blokken detail wrap">
         <Blokken className="zacht spiegel" />
-        <div className="detail-links hero-in" style={{ '--d': '0.25s' }}>
+        <div className="detail-media hero-in" style={{ '--d': '0.25s' }}>
           <Gallery fotos={auto.fotos} titel={titel(auto)} />
+        </div>
+        <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
+          <div className="detail-kaart glas">
+            <span className="prijslabel groot">{prijs(auto.prijs)}</span>
+            <dl className="spec-tegels">
+              {rijen.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Magneet className="vol-breed">
+              <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
+                <IconChat /> App over deze {soort}
+              </a>
+            </Magneet>
+            <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
+              <IconPhone /> Bel {site.telefoon}
+            </a>
+            {auto.soort !== 'set' && <AfspraakForm auto={auto.slug} titel={`${titel(auto)}${auto.bouwjaar ? ` (${auto.bouwjaar})` : ''}`} soort={soort} />}
+            <Link href="/inruilen/" className="detail-inruil">
+              Auto inruilen? Vraag een bod aan <IconArrow />
+            </Link>
+          </div>
+        </aside>
+        <div className="detail-links">
           {auto.omschrijving && (
             <div className="detail-blok" data-reveal>
               <h2 className="kop">Over deze {soort}</h2>
@@ -164,32 +196,10 @@ export default async function AutoPagina({ params }) {
             </div>
           )}
         </div>
-        <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
-          <div className="detail-kaart glas">
-            <span className="prijslabel groot">{prijs(auto.prijs)}</span>
-            <dl className="spec-tegels">
-              {rijen.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <Magneet className="vol-breed">
-              <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
-                <IconChat /> App over deze {soort}
-              </a>
-            </Magneet>
-            <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
-              <IconPhone /> Bel {site.telefoon}
-            </a>
-            {auto.soort !== 'set' && <AfspraakForm auto={auto.slug} titel={`${titel(auto)}${auto.bouwjaar ? ` (${auto.bouwjaar})` : ''}`} soort={soort} />}
-            <Link href="/inruilen/" className="detail-inruil">
-              Auto inruilen? Vraag een bod aan <IconArrow />
-            </Link>
-          </div>
-        </aside>
+
       </section>
+
+      <MobileVehicleContact auto={auto.slug} titel={titel(auto)} appUrl={whatsappLink(appTekst)} afspraak={auto.soort !== 'set'} />
 
       {anderen.length > 0 && (
         <section className="met-blokken wrap meer" aria-labelledby="meer-kop">
@@ -225,3 +235,4 @@ function Blok({ tekst }) {
   }
   return <p>{tekst}</p>;
 }
+
