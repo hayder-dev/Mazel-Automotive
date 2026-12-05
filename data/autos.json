@@ -194,12 +194,11 @@
         "merk": "Tesla",
         "model": "Model Y Long Range",
         "bouwjaar": 2023,
-        "kmOpAanvraag": true,
+        "km": 67996,
         "brandstof": "Elektrisch",
         "transmissie": "Automaat",
         "kleur": "Zwart",
         "prijs": 37945,
-        "opBestelling": true,
         "fotos": [
             "/images/tesla-model-y-long-range-2023-b/01.jpg",
             "/images/tesla-model-y-long-range-2023-b/02.jpg",
