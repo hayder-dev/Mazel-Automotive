@@ -7,8 +7,20 @@ export default function Gallery({ fotos = [], titel }) {
   const [actief, setActief] = useState(0);
   const [open, setOpen] = useState(false);
   const startX = useRef(null);
+  const strook = useRef(null);
+  const duimen = useRef([]);
   const aantal = fotos.length;
   const ga = (i) => setActief(((i % aantal) + aantal) % aantal);
+
+  useEffect(() => {
+    const rij = strook.current;
+    const duim = duimen.current[actief];
+    if (!rij || !duim || !window.matchMedia('(max-width: 960px)').matches) return;
+    const links = duim.offsetLeft;
+    if (links < rij.scrollLeft || links + duim.offsetWidth > rij.scrollLeft + rij.clientWidth) {
+      rij.scrollTo({ left: Math.max(0, links - (rij.clientWidth - duim.offsetWidth) / 2), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }, [actief]);
 
   useEffect(() => {
     if (!open) return;
@@ -52,14 +64,15 @@ export default function Gallery({ fotos = [], titel }) {
         )}
       </button>
       {aantal > 1 && (
-        <div className="duimen">
+        <div className="duimen" ref={strook} role="group" aria-label="Kies een foto">
           {fotos.map((f, i) => (
-            <button type="button" key={f} className={`duim${i === actief ? ' actief' : ''}`} onClick={() => setActief(i)} aria-label={`Toon foto ${i + 1}`}>
+            <button type="button" key={f} ref={(el) => { duimen.current[i] = el; }} className={`duim${i === actief ? ' actief' : ''}`} onClick={() => setActief(i)} aria-label={`Toon foto ${i + 1}`} aria-pressed={i === actief}>
               <Foto src={f} alt={`${titel}, foto ${i + 1}`} loading="lazy" sizes="160px" />
             </button>
           ))}
         </div>
       )}
+      {aantal > 1 && <p className="galerij-mobiel-hint">Veeg door alle {aantal} foto’s</p>}
       {open && (
         <div className="lichtbak" role="dialog" aria-modal="true" aria-label={`Foto's van ${titel}`} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
           <button type="button" className="lichtbak-sluit" onClick={() => setOpen(false)} aria-label="Sluiten" autoFocus>
@@ -86,3 +99,4 @@ export default function Gallery({ fotos = [], titel }) {
     </div>
   );
 }
+

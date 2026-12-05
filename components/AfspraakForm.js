@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Veld, Tekstvak, Lijst, Keuze } from './Velden';
 import Formcheck from './Formcheck';
 import { IconArrow } from './icons';
@@ -19,6 +19,8 @@ export default function AfspraakForm({ auto, titel, soort = 'auto' }) {
   const [serverFout, setServerFout] = useState(false);
   const [min, setMin] = useState('');
   const [weekend, setWeekend] = useState(false);
+  const formRef = useRef(null);
+  const bezoekGevraagd = useRef(false);
 
   useEffect(() => {
     const morgen = new Date(Date.now() + 864e5);
@@ -28,6 +30,29 @@ export default function AfspraakForm({ auto, titel, soort = 'auto' }) {
       setOpen(true);
     }
   }, []);
+
+  useEffect(() => {
+    const openVanafContactbalk = (event) => {
+      if (event.detail?.auto !== auto) return;
+      bezoekGevraagd.current = true;
+      setOpen(true);
+      // Ook een reeds geopend formulier moet vanaf de contactbalk weer bereikbaar zijn.
+      if (formRef.current) {
+        formRef.current.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        formRef.current.focus({ preventScroll: true });
+        bezoekGevraagd.current = false;
+      }
+    };
+    window.addEventListener('mazel:afspraak-openen', openVanafContactbalk);
+    return () => window.removeEventListener('mazel:afspraak-openen', openVanafContactbalk);
+  }, [auto]);
+
+  useEffect(() => {
+    if (!open || !bezoekGevraagd.current || !formRef.current) return;
+    bezoekGevraagd.current = false;
+    formRef.current.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    formRef.current.focus({ preventScroll: true });
+  }, [open]);
 
   const verstuur = (e) => {
     const el = e.currentTarget.elements;
@@ -57,7 +82,7 @@ export default function AfspraakForm({ auto, titel, soort = 'auto' }) {
   }
 
   return (
-    <form action="/api/aanvraag.php" method="post" className="afspraak-form" onSubmit={verstuur} noValidate>
+    <form ref={formRef} action="/api/aanvraag.php" method="post" className="afspraak-form" aria-label={`Bezichtiging aanvragen voor ${titel}`} tabIndex={-1} onSubmit={verstuur} noValidate>
       <input type="hidden" name="type" value="afspraak" />
       <input type="hidden" name="auto" value={titel} />
       <input type="hidden" name="pagina" value={`/voorraad/${auto}/`} />
@@ -108,3 +133,4 @@ export default function AfspraakForm({ auto, titel, soort = 'auto' }) {
     </form>
   );
 }
+
