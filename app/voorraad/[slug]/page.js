@@ -42,7 +42,7 @@ export default async function AutoPagina({ params }) {
 
   const soort = auto.soort || 'auto';
   const anderen = teKoop.filter((a) => a.slug !== slug).slice(0, 3);
-  const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar?`;
+  const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar? ${site.url}/voorraad/${auto.slug}/`;
   const rijen = [
     ['Bouwjaar', auto.bouwjaar],
     ['Kilometerstand', kmVan(auto)],
