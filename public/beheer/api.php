@@ -181,6 +181,10 @@ function gh(string $methode, string $pad, ?array $json = null): array
     if ($s === 401) {
         fout('De GitHub-sleutel werkt niet (meer). Stel een nieuwe in via Instellingen.', 502);
     }
+    if ($s === 403 && str_contains((string) ($d['message'] ?? ''), 'not accessible by personal access token')) {
+        $wat = str_contains($pad, '/actions/') ? 'Actions op “Read-only”' : 'Contents op “Read and write”';
+        fout('De GitHub-sleutel heeft niet genoeg rechten. Zet bij de sleutel op GitHub ' . $wat . ' (Settings → Developer settings → Fine-grained tokens → Mazel beheer → Edit).', 502);
+    }
     if ($s >= 400) {
         fout('GitHub gaf een fout (' . $s . '): ' . ($d['message'] ?? 'onbekend'), 502);
     }
