@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import CarCard from './CarCard';
+import VoorraadOverzicht from './VoorraadOverzicht';
 import CarOutline from './CarOutline';
 import { IconChevron } from './icons';
 import { getal } from '@/lib/format';
@@ -40,7 +41,11 @@ export function LeegAanbod() {
   );
 }
 
-export default function Aanbod({ autos, filters = true, max, roteer = false }) {
+export default function Aanbod(props) {
+  return props.filters !== false && props.autos.length ? <VoorraadOverzicht autos={props.autos} /> : <UitgelichtAanbod {...props} />;
+}
+
+function UitgelichtAanbod({ autos, filters = false, max, roteer = false }) {
   const [merk, setMerk] = useState('');
   const [brandstof, setBrandstof] = useState('');
   const [tot, setTot] = useState('');
