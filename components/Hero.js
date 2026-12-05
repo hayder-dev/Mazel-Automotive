@@ -20,6 +20,24 @@ export default function Hero({ slides = [] }) {
 
   const ga = useCallback((i) => setActief(((i % aantal) + aantal) % aantal), [aantal]);
 
+  // Niet steeds met dezelfde auto beginnen: eerste bezoek willekeurig, daarna steeds de volgende.
+  useEffect(() => {
+    if (aantal < 2) return;
+    let start;
+    try {
+      const vorige = sessionStorage.getItem('mazel-hero');
+      start = vorige == null ? Math.floor(Math.random() * aantal) : (Number(vorige) + 1) % aantal;
+    } catch {
+      start = Math.floor(Math.random() * aantal);
+    }
+    if (start) setActief(start);
+  }, [aantal]);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('mazel-hero', String(actief));
+    } catch {}
+  }, [actief]);
+
   // Automatisch doorschuiven
   useEffect(() => {
     if (aantal < 2 || pauze) return;
