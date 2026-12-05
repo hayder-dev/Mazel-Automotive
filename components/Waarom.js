@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef } from 'react';
 import Stripes from './Stripes';
+import Blokken from './Blokken';
 
 const PUNTEN = [
   ['Duidelijke prijzen', 'De prijs die je ziet is de prijs waar we over praten. Geen verrassingen achteraf.'],
@@ -39,7 +40,8 @@ export default function Waarom() {
   }, []);
 
   return (
-    <section className="waarom wrap" aria-labelledby="waarom-kop">
+    <section className="met-blokken waarom wrap" aria-labelledby="waarom-kop">
+      <Blokken className="zacht" />
       <div className="waarom-links">
         <div className="plak" data-reveal>
           <p className="eyebrow">

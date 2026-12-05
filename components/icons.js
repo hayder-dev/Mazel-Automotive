@@ -24,3 +24,24 @@ export const IconClose = (p) => (
 export const IconChevron = (p) => (
   <svg {...basis} width="16" height="16" {...p}><path d="m6 9 6 6 6-6" /></svg>
 );
+export const IconSchild = (p) => (
+  <svg {...basis} width="26" height="26" {...p}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><path d="m9 12 2 2 4-4" /></svg>
+);
+export const IconWissel = (p) => (
+  <svg {...basis} width="26" height="26" {...p}><path d="M17 3l4 4-4 4" /><path d="M3 11V9a2 2 0 0 1 2-2h16" /><path d="M7 21l-4-4 4-4" /><path d="M21 13v2a2 2 0 0 1-2 2H3" /></svg>
+);
+export const IconWereld = (p) => (
+  <svg {...basis} width="26" height="26" {...p}><circle cx="12" cy="12" r="10" /><path d="M2 12h20" /><path d="M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z" /></svg>
+);
+export const IconTruck = (p) => (
+  <svg {...basis} width="26" height="26" {...p}><path d="M1 4h14v12H1z" /><path d="M15 9h4l4 4v3h-8z" /><circle cx="6" cy="18.5" r="2" /><circle cx="18" cy="18.5" r="2" /></svg>
+);
+export const IconZoek = (p) => (
+  <svg {...basis} width="18" height="18" {...p}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+);
+export const IconPin = (p) => (
+  <svg {...basis} width="22" height="22" {...p}><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg>
+);
+export const IconKlok = (p) => (
+  <svg {...basis} width="22" height="22" {...p}><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></svg>
+);

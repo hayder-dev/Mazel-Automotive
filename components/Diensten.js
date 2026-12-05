@@ -2,11 +2,12 @@
 import Link from 'next/link';
 import Stripes from './Stripes';
 import { IconArrow } from './icons';
+import Blokken from './Blokken';
 
 const DIENSTEN = [
   { href: '/voorraad/', nr: '01', titel: 'Voorraad', tekst: 'Direct leverbare occasions, eerlijk omschreven en scherp geprijsd.', knop: 'Bekijk voorraad' },
   { href: '/import/', nr: '02', titel: 'Import', tekst: 'Jouw droomauto niet op voorraad? Wij zoeken en importeren hem op maat.', knop: 'Import aanvragen' },
-  { href: '/inruilen/', nr: '03', titel: 'Inruilen', tekst: 'Vul je kenteken in en ontvang snel een eerlijk bod op je huidige auto.', knop: 'Vraag een bod aan' },
+  { href: '/inruilen/', nr: '03', titel: 'Inruilen', tekst: 'Vul je kenteken in en ontvang een vrijblijvend bod op basis van de handelswaarde.', knop: 'Vraag een bod aan' },
 ];
 
 // Drie panelen met een lichtvlek die de muis volgt.
@@ -18,7 +19,8 @@ export default function Diensten() {
     el.style.setProperty('--my', `${e.clientY - r.top}px`);
   };
   return (
-    <section className="diensten wrap" aria-labelledby="diensten-kop">
+    <section className="met-blokken diensten wrap" aria-labelledby="diensten-kop">
+      <Blokken className="zacht spiegel" />
       <div className="sectie-kop" data-reveal>
         <div>
           <p className="eyebrow">

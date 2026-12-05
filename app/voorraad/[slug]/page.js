@@ -1,13 +1,18 @@
 import Link from 'next/link';
+import Garantiepakketten from '@/components/Garantiepakketten';
+import AfspraakForm from '@/components/AfspraakForm';
+import { garantieVanaf } from '@/data/garantie';
 import { notFound } from 'next/navigation';
 import Gallery from '@/components/Gallery';
+import MobileVehicleContact from '@/components/MobileVehicleContact';
 import CarCard from '@/components/CarCard';
 import Stripes from '@/components/Stripes';
 import Magneet from '@/components/Magneet';
 import { IconArrow, IconChat, IconPhone } from '@/components/icons';
 import { teKoop } from '@/data/autos';
 import { site, whatsappLink } from '@/data/site';
-import { km, prijs, specs, titel } from '@/lib/format';
+import { kmVan, prijs, specs, titel } from '@/lib/format';
+import Blokken from '@/components/Blokken';
 
 export const dynamicParams = false;
 
@@ -21,10 +26,12 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const auto = teKoop.find((a) => a.slug === slug);
   if (!auto) return { title: 'Niet gevonden' };
+  const eerste = (auto.omschrijving || '').split('\n')[0].split(/(?<=\.)\s/)[0];
+  const jaar = auto.bouwjaar ? ` ${auto.bouwjaar}` : '';
   return {
-    title: titel(auto),
-    description: `${titel(auto)} · ${specs(auto)} · ${prijs(auto.prijs)}. Bekijk deze auto bij Mazel Automotives.`,
-    openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]] } : undefined,
+    title: `${titel(auto)}${jaar} te koop · ${prijs(auto.prijs)}`,
+    description: `${eerste} ${[specs(auto), prijs(auto.prijs)].filter(Boolean).join(' · ')}. Te koop bij Mazel Automotives in Zaandam.`.slice(0, 300),
+    openGraph: auto.fotos?.[0] ? { images: [auto.fotos[0]], type: 'product' } : undefined,
   };
 }
 
@@ -33,11 +40,12 @@ export default async function AutoPagina({ params }) {
   const auto = teKoop.find((a) => a.slug === slug);
   if (!auto) notFound();
 
+  const soort = auto.soort || 'auto';
   const anderen = teKoop.filter((a) => a.slug !== slug).slice(0, 3);
-  const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar?`;
+  const appTekst = `Hoi! Ik heb interesse in de ${titel(auto)} (${prijs(auto.prijs)}) op mazelautomotive.nl. Is hij nog beschikbaar? ${site.url}/voorraad/${auto.slug}/`;
   const rijen = [
     ['Bouwjaar', auto.bouwjaar],
-    ['Kilometerstand', km(auto.km)],
+    ['Kilometerstand', kmVan(auto)],
     ['Brandstof', auto.brandstof],
     ['Transmissie', auto.transmissie],
     ['Vermogen', auto.vermogen && `${auto.vermogen} pk`],
@@ -45,19 +53,47 @@ export default async function AutoPagina({ params }) {
     ['APK tot', auto.apk],
   ].filter(([, v]) => v);
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'Car',
-    name: titel(auto),
+  const url = `${site.url}/voorraad/${auto.slug}/`;
+  const voertuig = {
+    '@type': auto.soort === 'boot' || auto.soort === 'set' ? 'Product' : auto.soort === 'motor' ? 'Motorcycle' : 'Car',
+    '@id': `${url}#voertuig`,
+    url,
+    name: `${titel(auto)}${auto.bouwjaar ? ` ${auto.bouwjaar}` : ''}`,
+    description: (auto.omschrijving || '').replace(/^## /gm, '').replace(/^- /gm, '').slice(0, 1000),
+    itemCondition: 'https://schema.org/UsedCondition',
+    ...(auto.kleur && { color: auto.kleur }),
+    ...(auto.transmissie && !auto.soort && { vehicleTransmission: auto.transmissie }),
     brand: { '@type': 'Brand', name: auto.merk },
     model: auto.model,
     ...(auto.bouwjaar && { vehicleModelDate: String(auto.bouwjaar) }),
-    ...(auto.km != null && { mileageFromOdometer: { '@type': 'QuantitativeValue', value: auto.km, unitCode: 'KMT' } }),
+    ...(auto.km != null && !auto.kmCa && !auto.kmOpAanvraag && { mileageFromOdometer: { '@type': 'QuantitativeValue', value: auto.km, unitCode: 'KMT' } }),
     ...(auto.brandstof && { fuelType: auto.brandstof }),
     ...(auto.fotos?.length && { image: auto.fotos.map((f) => `${site.url}${f}`) }),
     ...(auto.prijs != null && {
-      offers: { '@type': 'Offer', price: auto.prijs, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+      offers: {
+        '@type': 'Offer',
+        url,
+        price: auto.prijs,
+        priceCurrency: 'EUR',
+        itemCondition: 'https://schema.org/UsedCondition',
+        availability: auto.opBestelling ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock',
+        seller: { '@id': `${site.url}/#bedrijf` },
+      },
     }),
+  };
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      voertuig,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Voorraad', item: `${site.url}/voorraad/` },
+          { '@type': 'ListItem', position: 3, name: voertuig.name, item: url },
+        ],
+      },
+    ],
   };
 
   return (
@@ -81,15 +117,60 @@ export default async function AutoPagina({ params }) {
             {auto.ondertitel}
           </p>
         )}
+        <div className="detail-mobiel-samenvatting" aria-label="Prijs en kerngegevens">
+          <strong className="kop">{prijs(auto.prijs)}</strong>
+          <p>{[auto.bouwjaar, kmVan(auto), auto.transmissie].filter(Boolean).join(' · ')}</p>
+        </div>
       </section>
 
-      <section className="detail wrap">
-        <div className="detail-links hero-in" style={{ '--d': '0.25s' }}>
+      <section className="met-blokken detail wrap">
+        <Blokken className="zacht spiegel" />
+        <div className="detail-media hero-in" style={{ '--d': '0.25s' }}>
           <Gallery fotos={auto.fotos} titel={titel(auto)} />
+        </div>
+        <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
+          <div className="detail-kaart glas">
+            <span className="prijslabel groot">{prijs(auto.prijs)}</span>
+            <dl className="spec-tegels">
+              {rijen.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <Magneet className="vol-breed">
+              <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
+                <IconChat /> App over deze {soort}
+              </a>
+            </Magneet>
+            <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
+              <IconPhone /> Bel {site.telefoon}
+            </a>
+            {auto.soort !== 'set' && <AfspraakForm auto={auto.slug} titel={`${titel(auto)}${auto.bouwjaar ? ` (${auto.bouwjaar})` : ''}`} soort={soort} />}
+            <Link href="/inruilen/" className="detail-inruil">
+              Auto inruilen? Vraag een bod aan <IconArrow />
+            </Link>
+          </div>
+        </aside>
+        <div className="detail-links">
           {auto.omschrijving && (
             <div className="detail-blok" data-reveal>
-              <h2 className="kop">Over deze auto</h2>
-              <p className="omschrijving">{auto.omschrijving}</p>
+              <h2 className="kop">Over deze {soort}</h2>
+              <div className="omschrijving">
+                {auto.omschrijving.split('\n\n').map((blok, i) => {
+                  if (blok.startsWith('## ')) {
+                    const [kop, ...rest] = blok.slice(3).split('\n');
+                    return (
+                      <div key={i}>
+                        <h3 className="omschrijving-kop">{kop}</h3>
+                        {rest.length > 0 && <Blok tekst={rest.join('\n')} />}
+                      </div>
+                    );
+                  }
+                  return <Blok key={i} tekst={blok} />;
+                })}
+              </div>
             </div>
           )}
           {auto.opties?.length > 0 && (
@@ -105,35 +186,24 @@ export default async function AutoPagina({ params }) {
               </ul>
             </div>
           )}
+          {(!auto.soort || auto.soort === 'motor') && (auto.prijs == null || auto.prijs >= garantieVanaf) && (
+            <div className="detail-blok detail-garantie" data-reveal>
+              <h2 className="kop">Garantiepakket erbij?</h2>
+              <Garantiepakketten auto={auto} kop={false} compact />
+              <Link href="/garantie/" className="link-pijl">
+                Garantie, aflevering en tenaamstelling <IconArrow />
+              </Link>
+            </div>
+          )}
         </div>
-        <aside className="detail-rechts hero-in" style={{ '--d': '0.35s' }}>
-          <div className="detail-kaart glas">
-            <span className="prijslabel groot">{prijs(auto.prijs)}</span>
-            <dl className="spec-tegels">
-              {rijen.map(([k, v]) => (
-                <div key={k}>
-                  <dt>{k}</dt>
-                  <dd>{v}</dd>
-                </div>
-              ))}
-            </dl>
-            <Magneet className="vol-breed">
-              <a href={whatsappLink(appTekst)} className="knop knop-rood knop-groot knop-vol" target="_blank" rel="noopener">
-                <IconChat /> App over deze auto
-              </a>
-            </Magneet>
-            <a href={site.telefoonLink} className="knop knop-glas knop-groot knop-vol">
-              <IconPhone /> Bel {site.telefoon}
-            </a>
-            <Link href="/inruilen/" className="detail-inruil">
-              Auto inruilen? Vraag een bod aan <IconArrow />
-            </Link>
-          </div>
-        </aside>
+
       </section>
 
+      <MobileVehicleContact auto={auto.slug} titel={titel(auto)} appUrl={whatsappLink(appTekst)} afspraak={auto.soort !== 'set'} />
+
       {anderen.length > 0 && (
-        <section className="wrap meer" aria-labelledby="meer-kop">
+        <section className="met-blokken wrap meer" aria-labelledby="meer-kop">
+          <Blokken className="zacht" />
           <div className="sectie-kop" data-reveal>
             <h2 id="meer-kop" className="kop h2">
               Meer uit de voorraad
@@ -150,3 +220,19 @@ export default async function AutoPagina({ params }) {
     </>
   );
 }
+
+// Een alinea, of een lijstje als alle regels met "- " beginnen.
+function Blok({ tekst }) {
+  const regels = tekst.split('\n');
+  if (regels.every((r) => r.startsWith('- '))) {
+    return (
+      <ul className="omschrijving-lijst">
+        {regels.map((r) => (
+          <li key={r}>{r.slice(2)}</li>
+        ))}
+      </ul>
+    );
+  }
+  return <p>{tekst}</p>;
+}
+

@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import CarCard from './CarCard';
 import CarOutline from './CarOutline';
 import { IconChevron } from './icons';
@@ -40,11 +40,20 @@ export function LeegAanbod() {
   );
 }
 
-export default function Aanbod({ autos, filters = true, max }) {
+export default function Aanbod({ autos, filters = true, max, roteer = false }) {
   const [merk, setMerk] = useState('');
   const [brandstof, setBrandstof] = useState('');
   const [tot, setTot] = useState('');
   const [sorteer, setSorteer] = useState('standaard');
+
+  // Filters uit de zoekbalk op de homepage (?merk=…&brandstof=…&tot=…).
+  useEffect(() => {
+    if (!filters) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get('merk')) setMerk(q.get('merk'));
+    if (q.get('brandstof')) setBrandstof(q.get('brandstof'));
+    if (q.get('tot')) setTot(q.get('tot'));
+  }, [filters]);
 
   const merken = useMemo(() => [...new Set(autos.map((a) => a.merk))].sort((a, b) => a.localeCompare(b, 'nl')), [autos]);
   const brandstoffen = useMemo(() => [...new Set(autos.map((a) => a.brandstof).filter(Boolean))].sort(), [autos]);
@@ -65,6 +74,18 @@ export default function Aanbod({ autos, filters = true, max }) {
     if (sorteer === 'jaar') l = [...l].sort((a, b) => (b.bouwjaar ?? 0) - (a.bouwjaar ?? 0));
     return max ? l.slice(0, max) : l;
   }, [autos, merk, brandstof, tot, sorteer, max]);
+
+  // Eerste auto groot; de laatste auto vult de onderste rij op, zodat er geen gaten in het raster vallen.
+  const metGroot = !actief && lijst.length >= 3;
+  const rest = (lijst.length - (metGroot ? 3 : 0)) % 3;
+  // Op de homepage wisselt de grote kaart tussen de voertuigen die niet al klein in beeld staan.
+  const spotlight = useMemo(() => {
+    if (!roteer) return undefined;
+    const klein = new Set(lijst.slice(1).map((a) => a.slug));
+    const rest = autos.filter((a) => a.soort !== 'set' && !klein.has(a.slug));
+    return rest.length > 1 ? rest : autos.filter((a) => a.soort !== 'set');
+  }, [roteer, lijst, autos]);
+  const breedLaatste = lijst.length > 1 && rest === 1 ? 3 : lijst.length > 1 && rest === 2 ? 2 : 0;
 
   const wis = () => {
     setMerk('');
@@ -112,7 +133,14 @@ export default function Aanbod({ autos, filters = true, max }) {
       {lijst.length ? (
         <div className="autogrid" key={[merk, brandstof, tot, sorteer].join('|')} data-reveal>
           {lijst.map((a, i) => (
-            <CarCard key={a.slug} auto={a} index={i} groot={!actief && i === 0 && lijst.length >= 3} />
+            <CarCard
+              key={a.slug}
+              auto={a}
+              index={i}
+              groot={metGroot && i === 0}
+              breed={i === lijst.length - 1 ? breedLaatste : 0}
+              rotatie={roteer && metGroot && i === 0 ? spotlight : undefined}
+            />
           ))}
         </div>
       ) : (

@@ -8,6 +8,7 @@ import RevealObserver from '@/components/RevealObserver';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppFloat from '@/components/WhatsAppFloat';
+import CookieBanner from '@/components/CookieBanner';
 import { site } from '@/data/site';
 
 const kop = Barlow_Condensed({ subsets: ['latin'], weight: ['600', '700', '800'], variable: '--font-kop', display: 'swap' });
@@ -17,11 +18,11 @@ const logo = Jost({ subsets: ['latin'], weight: ['300', '500'], variable: '--fon
 export const metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Mazel Automotives | Voorraad, import en inruil',
+    default: 'Mazel Automotives | Occasions, import en inruil in Zaandam',
     template: '%s | Mazel Automotives',
   },
   description:
-    'Mazel Automotives: goede occasions met een eerlijk verhaal en een duidelijke prijs. Import op maat en snel je auto inruilen. Bel of app 06 84 49 13 76.',
+    'Mazel Automotives in Zaandam: goede occasions met een eerlijk verhaal en een duidelijke prijs, import op maat, inruil en garantiepakketten. Bel of app 06 84 49 13 76.',
   openGraph: {
     type: 'website',
     locale: 'nl_NL',
@@ -43,9 +44,17 @@ export default function RootLayout({ children }) {
     url: site.url,
     telephone: '+31684491376',
     email: site.email,
+    legalName: site.bedrijf,
     ...(site.adres.straat && {
-      address: { '@type': 'PostalAddress', streetAddress: site.adres.straat, addressLocality: site.adres.postcodePlaats, addressCountry: 'NL' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: site.adres.straat,
+        postalCode: site.adres.postcodePlaats.slice(0, 7),
+        addressLocality: site.adres.postcodePlaats.slice(8),
+        addressCountry: 'NL',
+      },
     }),
+    ...(site.openingstijdenGoogle?.length && { openingHours: site.openingstijdenGoogle }),
   };
 
   return (
@@ -69,6 +78,7 @@ export default function RootLayout({ children }) {
         <main id="inhoud">{children}</main>
         <Footer />
         <WhatsAppFloat />
+        <CookieBanner />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bedrijf) }} />
       </body>
     </html>

@@ -20,6 +20,24 @@ export default function Hero({ slides = [] }) {
 
   const ga = useCallback((i) => setActief(((i % aantal) + aantal) % aantal), [aantal]);
 
+  // Niet steeds met dezelfde auto beginnen: eerste bezoek willekeurig, daarna steeds de volgende.
+  useEffect(() => {
+    if (aantal < 2) return;
+    let start;
+    try {
+      const vorige = sessionStorage.getItem('mazel-hero');
+      start = vorige == null ? Math.floor(Math.random() * aantal) : (Number(vorige) + 1) % aantal;
+    } catch {
+      start = Math.floor(Math.random() * aantal);
+    }
+    if (start) setActief(start);
+  }, [aantal]);
+  useEffect(() => {
+    try {
+      sessionStorage.setItem('mazel-hero', String(actief));
+    } catch {}
+  }, [actief]);
+
   // Automatisch doorschuiven
   useEffect(() => {
     if (aantal < 2 || pauze) return;
@@ -88,18 +106,13 @@ export default function Hero({ slides = [] }) {
       </div>
       <div className="wrap hero-in-wrap">
         <div className="hero-tekst">
-          <p className="eyebrow hero-in" style={{ '--d': '0s' }}>
-            <Stripes className="eyebrow-stripes" />
-            Voorraad · Import · Inruil
-          </p>
           <h1 className="hero-kop">
-            <span className="regel"><span style={{ '--d': '0.05s' }}>Geen gedoe.</span></span>
-            <span className="regel"><span style={{ '--d': '0.15s' }}>Gewoon</span></span>
-            <span className="regel"><span className="rood glim" style={{ '--d': '0.25s' }}>goede auto&apos;s.</span></span>
+            <span className="regel"><span style={{ '--d': '0.05s' }}>Occasions</span></span>
+            <span className="regel"><span className="rood" style={{ '--d': '0.15s' }}>in Zaandam</span></span>
           </h1>
           <p className="intro hero-in" style={{ '--d': '0.5s' }}>
-            Bij Mazel Automotives koop je je volgende auto rechtstreeks, met een eerlijk verhaal en een duidelijke prijs. Staat hij
-            er niet tussen? Dan importeren we hem voor je.
+            Mazel Automotives verkoopt, importeert en koopt occasions. Bekijk onze voorraad, vraag een import aan of laat je huidige
+            auto taxeren.
           </p>
           <div className="knoppen hero-in" style={{ '--d': '0.6s' }}>
             <Magneet>
@@ -114,8 +127,18 @@ export default function Hero({ slides = [] }) {
             </Magneet>
           </div>
           <p className="hero-contact hero-in" style={{ '--d': '0.7s' }}>
-            <span className="live-stip" aria-hidden="true" /> Bel of app: <a href={site.telefoonLink}>{site.telefoon}</a>
+             Bel of app: <a href={site.telefoonLink}>{site.telefoon}</a>
           </p>
+          {site.beoordelingen?.length > 0 && (
+            <div className="mp-badges hero-in" style={{ '--d': '0.8s' }}>
+              {site.beoordelingen.map((b) => (
+                <a key={b.naam} href={b.url} className="mp-badge" target="_blank" rel="noopener">
+                  <span className="mp-sterren" aria-hidden="true">★</span>
+                  <strong>{b.score}</strong> op {b.naam} · {b.aantal} reviews
+                </a>
+              ))}
+            </div>
+          )}
         </div>
 
         <div
@@ -135,7 +158,7 @@ export default function Hero({ slides = [] }) {
             {slides.length ? (
               slides.map((s, i) => (
                 <div className={`slide${i === actief ? ' actief' : ''}`} key={s.slug} aria-hidden={i !== actief}>
-                  <Foto src={s.fotos?.[0]} alt={`${s.merk} ${s.model}`} className="slide-foto" teken />
+                  <Foto src={s.fotos?.[0]} alt={`${s.merk} ${s.model}`} className="slide-foto" teken sizes="(max-width: 960px) 100vw, 55vw" {...(i === 0 ? { fetchPriority: 'high' } : { loading: 'lazy' })} />
                 </div>
               ))
             ) : (
@@ -186,9 +209,6 @@ export default function Hero({ slides = [] }) {
         </div>
       </div>
 
-      <a href="#aanbod" className="scroll-hint hero-in" style={{ '--d': '0.9s' }} aria-label="Scroll naar beneden">
-        <span />
-      </a>
     </section>
   );
 }
