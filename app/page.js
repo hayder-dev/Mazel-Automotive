@@ -4,14 +4,13 @@ import ZoekBalk from '@/components/ZoekBalk';
 import Voordelen from '@/components/Voordelen';
 import Aanbod from '@/components/Aanbod';
 import Garantiepakketten from '@/components/Garantiepakketten';
-import Verkocht from '@/components/Verkocht';
 import InruilSnel from '@/components/InruilSnel';
 import ContactCTA from '@/components/ContactCTA';
 import Vragen from '@/components/Vragen';
 import Reviews from '@/components/Reviews';
 import { algemeneVragen } from '@/data/vragen';
 import { IconArrow } from '@/components/icons';
-import { teKoop, verkocht } from '@/data/autos';
+import { teKoop } from '@/data/autos';
 import Blokken from '@/components/Blokken';
 
 export default function Home() {
@@ -39,7 +38,6 @@ export default function Home() {
       <InruilSnel />
       <Garantiepakketten />
       <Reviews />
-      {verkocht.length > 0 && <Verkocht autos={verkocht} />}
       <Vragen vragen={algemeneVragen} />
       <ContactCTA />
       <script

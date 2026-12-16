@@ -4,7 +4,7 @@
 //  De auto's staan in autos.json. Die wordt bijgewerkt via de beheerpagina
 //  (mazelautomotive.nl/beheer/). Foto's staan in public/images/<slug>/.
 //
-//  verkocht: true   → de auto verhuist naar "Recent verkocht"
+//  verkocht: true   → de auto verdwijnt van de website
 //  uitgelicht: true → de auto staat groot bovenaan het aanbod
 //
 //  prijs: null → "Prijs op aanvraag"

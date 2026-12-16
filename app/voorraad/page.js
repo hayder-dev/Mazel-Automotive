@@ -1,8 +1,7 @@
 import PaginaKop from '@/components/PaginaKop';
 import Aanbod from '@/components/Aanbod';
-import Verkocht from '@/components/Verkocht';
 import ContactCTA from '@/components/ContactCTA';
-import { teKoop, verkocht } from '@/data/autos';
+import { teKoop } from '@/data/autos';
 import Blokken from '@/components/Blokken';
 
 export const metadata = {
@@ -23,7 +22,6 @@ export default function VoorraadPagina() {
         <Blokken className="zacht spiegel" />
         <Aanbod autos={teKoop} />
       </section>
-      {verkocht.length > 0 && <Verkocht autos={verkocht} />}
       <ContactCTA />
     </>
   );

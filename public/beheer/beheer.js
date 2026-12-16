@@ -237,7 +237,7 @@ async function lijst() {
     ),
     h('h2', {}, 'Te koop'),
     h('div', { class: 'lijst' }, teKoop.map(rij)),
-    verkocht.length > 0 && h('h2', {}, 'Recent verkocht'),
+    verkocht.length > 0 && h('h2', {}, 'Verkocht (niet zichtbaar op de website)'),
     h('div', { class: 'lijst' }, verkocht.map(rij))
   );
 }
@@ -398,7 +398,7 @@ function bewerken(auto) {
       h('h2', { style: 'margin-top:0' }, 'Weergave'),
       vink('uitgelicht', 'Uitgelicht', 'Groot bovenaan de voorraad. Kan maar bij één auto tegelijk.'),
       vink('opBestelling', 'Op bestelling (import)', 'Laat zien dat de auto nog geïmporteerd moet worden.'),
-      vink('verkocht', 'Verkocht', 'De auto verdwijnt uit de voorraad en komt bij “Recent verkocht”.')
+      vink('verkocht', 'Verkocht', 'De auto verdwijnt van de website, maar blijft hier bewaard.')
     )
   );
 
@@ -453,7 +453,7 @@ function bewerken(auto) {
   });
 
   async function verwijderen() {
-    if (!confirm('Weet je zeker dat je ' + titel(a) + ' helemaal wilt verwijderen, met alle foto’s?\n\nTip: zet een verkochte auto liever op “Verkocht”, dan blijft hij zichtbaar bij “Recent verkocht”.')) return;
+    if (!confirm('Weet je zeker dat je ' + titel(a) + ' helemaal wilt verwijderen, met alle foto’s?\n\nTip: zet een verkochte auto liever op “Verkocht”, dan verdwijnt hij van de website maar blijft hij hier bewaard.')) return;
     try {
       const d = await api('verwijderen', { body: { slug: a.slug } });
       staat.gewijzigd = false;
