@@ -10,7 +10,14 @@ function Band({ items, variant, richting }) {
     const el = track.current;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let x = 0, raf, vorigeY = window.scrollY, extra = 0, dir = 1, inBeeld = true;
-    const io = new IntersectionObserver(([e]) => (inBeeld = e.isIntersecting));
+    const io = new IntersectionObserver(([e]) => {
+      const was = inBeeld;
+      inBeeld = e.isIntersecting;
+      if (inBeeld && !was) {
+        vorigeY = window.scrollY;
+        raf = requestAnimationFrame(lus);
+      }
+    });
     io.observe(el);
     const lus = () => {
       const y = window.scrollY;
@@ -25,7 +32,7 @@ function Band({ items, variant, richting }) {
         if (x > 0) x -= helft;
         el.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
       }
-      raf = requestAnimationFrame(lus);
+      raf = inBeeld ? requestAnimationFrame(lus) : null;
     };
     lus();
     return () => {

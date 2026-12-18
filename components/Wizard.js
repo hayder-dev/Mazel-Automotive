@@ -5,6 +5,7 @@ const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayout
 import Magneet from './Magneet';
 import { IconArrow } from './icons';
 import { site } from '@/data/site';
+import Formcheck from './Formcheck';
 
 // Formulier in stappen. Alle velden blijven in één <form>, zodat alles in één keer wordt verstuurd.
 export default function Wizard({ type, stappen, knopTekst = 'Versturen', className = '' }) {
@@ -81,6 +82,7 @@ export default function Wizard({ type, stappen, knopTekst = 'Versturen', classNa
       noValidate
     >
       <input type="hidden" name="type" value={type} />
+      <Formcheck />
       <div className="wizard-kop">
         <ol className="wizard-stappen">
           {stappen.map((s, i) => (

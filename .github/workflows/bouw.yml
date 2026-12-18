@@ -1,0 +1,64 @@
+# Bouwt de website bij elke wijziging op fix-live (ook als de beheerpagina iets opslaat)
+# en zet het resultaat als mazel-live.zip op de branch "live".
+# De beheerpagina op mazelautomotive.nl haalt die zip daarna op en zet hem live.
+name: Website bouwen
+
+on:
+  push:
+    branches: [fix-live]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bouw
+  cancel-in-progress: true
+
+jobs:
+  bouw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Pillow installeren
+        run: pip install pillow
+
+      - name: Bouwpakketten installeren
+        working-directory: bouw
+        run: npm install --no-audit --no-fund
+
+      - name: Website bouwen
+        run: node bouw/build.mjs
+
+      - name: Zip op branch live zetten
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          (cd out && zip -qr -X ../mazel-live.zip .)
+          mkdir /tmp/live && cp mazel-live.zip /tmp/live/
+          cd /tmp/live
+          echo "${GITHUB_SHA}" > versie.txt
+          printf '# Live build\n\nAutomatisch gebouwd uit %s. Niet handmatig aanpassen.\n' "${GITHUB_SHA}" > README.md
+          git init -q -b live
+          git config user.name "mazel-bouw"
+          git config user.email "bouw@mazelautomotive.nl"
+          git add -A
+          git commit -qm "Build ${GITHUB_SHA}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" live:live
+          echo "LIVE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Website laten bijwerken
+        # De beheerpagina op de server controleert zelf bij GitHub of dit echt de nieuwste build is.
+        run: |
+          sleep 5
+          curl -fsS -X POST "https://mazelautomotive.nl/beheer/api.php?actie=ophalen&live=${LIVE_SHA}" || echo "Server nog niet bereikbaar of nog niet ingesteld; de beheerpagina zet de build later live."

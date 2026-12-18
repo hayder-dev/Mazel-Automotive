@@ -6,6 +6,7 @@ import Magneet from './Magneet';
 import { IconArrow } from './icons';
 import { formatKenteken, kaal } from '@/lib/kenteken';
 import { whatsappLink } from '@/data/site';
+import Blokken from './Blokken';
 
 // Rode inruil-sectie op de homepagina: kenteken invullen → door naar het inruilformulier.
 export default function InruilSnel() {
@@ -17,22 +18,18 @@ export default function InruilSnel() {
     router.push(k ? `/inruilen/?kenteken=${k}` : '/inruilen/');
   };
   return (
-    <section id="inkoop" className="inruil-snel" aria-labelledby="inruil-kop">
+    <section id="inkoop" className="met-blokken inruil-snel" aria-labelledby="inruil-kop">
+      <Blokken className="zacht spiegel" />
       <Stripes kleur="#0B0B0C" className="inruil-bg" />
       <div className="wrap inruil-in">
         <div className="inruil-tekst" data-reveal>
-          <p className="eyebrow licht">/// Inruilen &amp; inkoop</p>
           <h2 id="inruil-kop" className="kop inruil-kop">
-            Auto
-            <br />
-            verkopen?
+            Wat is je auto waard?
           </h2>
-          <p className="inruil-intro">Vul je kenteken in. We zoeken je auto direct op bij de RDW en doen je snel een eerlijk bod.</p>
-          <ol className="inruil-stappen">
-            <li><span>01</span>Kenteken invullen</li>
-            <li><span>02</span>Wij doen een bod</li>
-            <li><span>03</span>Deal is deal</li>
-          </ol>
+          <p className="inruil-intro">
+            Vul je kenteken in en vul de gegevens van je auto aan. Wij beoordelen de auto en doen je een vrijblijvend bod. Inruilen
+            tegen een auto uit onze voorraad kan ook.
+          </p>
         </div>
         <form className="inruil-kaart" onSubmit={verder} data-reveal style={{ '--d': '0.15s' }}>
           <label htmlFor="snel-kenteken" className="veld-label">

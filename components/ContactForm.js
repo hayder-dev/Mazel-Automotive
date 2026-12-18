@@ -4,6 +4,7 @@ import Magneet from './Magneet';
 import { Veld, Tekstvak } from './Velden';
 import { IconArrow } from './icons';
 import { site } from '@/data/site';
+import Formcheck from './Formcheck';
 
 export default function ContactForm() {
   const [fout, setFout] = useState('');
@@ -30,6 +31,7 @@ export default function ContactForm() {
   return (
     <form action="/api/aanvraag.php" method="post" className="contact-form glas" onSubmit={verstuur} noValidate>
       <input type="hidden" name="type" value="contact" />
+      <Formcheck />
       {serverFout && (
         <p className="melding" role="alert">
           Er ging iets mis bij het versturen. Probeer het opnieuw, of bel of app ons op {site.telefoon}.

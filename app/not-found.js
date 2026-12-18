@@ -1,10 +1,12 @@
 import Link from 'next/link';
 import CarOutline from '@/components/CarOutline';
 import { IconArrow } from '@/components/icons';
+import Blokken from '@/components/Blokken';
 
 export default function NietGevonden() {
   return (
-    <section className="wrap simpel">
+    <section className="met-blokken wrap simpel">
+      <Blokken className="zacht" />
       <CarOutline className="simpel-auto teken" />
       <h1 className="kop pagina-titel">
         <span className="regel"><span style={{ '--d': '0.05s' }}>404 · Deze is</span></span>

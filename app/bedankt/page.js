@@ -2,12 +2,14 @@ import Link from 'next/link';
 import Stripes from '@/components/Stripes';
 import { IconArrow } from '@/components/icons';
 import { site, whatsappLink } from '@/data/site';
+import Blokken from '@/components/Blokken';
 
 export const metadata = { title: 'Bedankt', robots: { index: false } };
 
 export default function Bedankt() {
   return (
-    <section className="wrap simpel">
+    <section className="met-blokken wrap simpel">
+      <Blokken className="zacht" />
       <Stripes className="simpel-stripes hero-in" style={{ '--d': '0s' }} />
       <h1 className="kop pagina-titel">
         <span className="regel"><span style={{ '--d': '0.05s' }}>Top, je aanvraag</span></span>
